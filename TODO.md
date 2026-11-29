@@ -8,3 +8,6 @@
 - [x] Replace Axios with native fetch and restore the app smoke test.
 - [ ] Embed a map in the Location panel for artwork with geolocation data. Evaluate Google Maps and other suitable map providers.
 - [ ] Check that accordion panels appear only when their content applies to the current artwork or album. Verify that switching works removes panels that no longer apply.
+- [ ] Move the "All Albums" button from below album list to the right side, after the last ablum.
+- [ ] Resize the ImageDisplay panel so displayed image is larger
+- [ ] Refactor components

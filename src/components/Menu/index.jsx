@@ -13,19 +13,19 @@ import './menu.scss';
 const menuNavs = [
   {
     name: "Home",
-    location: "home",
+    location: "/home",
   },
   {
     name: "Artwork",
-    location: "artwork"
+    location: "/artwork"
   },
   {
     name: "About",
-    location: "about",
+    location: "/about",
   },
   {
     name: "Connect",
-    location: "connect"
+    location: "/connect"
   },
   {
     name: "Shop",
@@ -78,7 +78,7 @@ const DropdownMenu = () => {
           key={index}
           eventKey={nav.name}
           active={nav.name === activeKey} 
-          href={nav.external ? nav.location : `#/${nav.location}`}>
+          href={nav.external ? nav.location : `#${nav.location}`}>
             {nav.name}
         </Dropdown.Item>
       ))}

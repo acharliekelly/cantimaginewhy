@@ -66,7 +66,12 @@ it('shows album covers before fetching and returns to them from a gallery', asyn
   expect(fetchGallery).toHaveBeenCalledWith('plein-air-acrylic');
   expect(container.querySelector('.album-overview')).toBeNull();
 
-  act(() => { link('All albums').click(); });
+  const overviewLink = link('All albums');
+  const picker = container.querySelector('.album-bar.albums');
+  expect(picker.lastElementChild).toBe(overviewLink);
+  expect(overviewLink.previousElementSibling.classList.contains('album-btn')).toBe(true);
+
+  act(() => { overviewLink.click(); });
   expect(container.querySelector('.album-overview')).not.toBeNull();
 });
 

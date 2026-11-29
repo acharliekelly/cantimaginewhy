@@ -180,13 +180,15 @@ const ArtworkPage = () => {
           updateNavSwitch={navSwitch}
         />
       ) : (
-        <AlbumNav albumPath={albumPath} selectedTag={album.tag} updateNavSwitch={navSwitch} />
+        <AlbumNav
+          albumPath={albumPath}
+          overviewPath={OVERVIEW_PATH}
+          selectedTag={album.tag}
+          updateNavSwitch={navSwitch}
+        />
       )}
       
       <Container className="my-2">
-        {!useFilter && (
-          <Button as={Link} to={OVERVIEW_PATH} variant="outline-dark">All albums</Button>
-        )}
         {galleryFeedback}
       </Container>
 

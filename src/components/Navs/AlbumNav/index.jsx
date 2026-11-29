@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
+import Button from 'react-bootstrap/Button';
 import Container from 'react-bootstrap/Container';
 import Navbar from 'react-bootstrap/Navbar';
 import NavButton from '../NavButton';
@@ -13,7 +15,7 @@ import '../nav.scss';
 const AlbumNav = props => {
   const [ selectedNav, setSelectedNav ] = useState(null);
 
-  const { albumPath, selectedTag, thumbnailHeight, updateSelectNav } = props;
+  const { albumPath, overviewPath, selectedTag, thumbnailHeight, updateSelectNav } = props;
 
   const selectItem = navObj => {
     setSelectedNav(navObj);
@@ -28,7 +30,7 @@ const AlbumNav = props => {
       'justify-content-around': !albumPath && !updateSelectNav
     }
   )
-  const navBtnCls = classNames('album-bar', 'justify-content-center', 'albums');
+  const navBtnCls = 'album-bar albums d-flex flex-wrap justify-content-center align-items-start';
 
   return (
       <>
@@ -54,6 +56,11 @@ const AlbumNav = props => {
               />
             );
           })}
+          {overviewPath && (
+            <Button as={Link} to={overviewPath} variant="outline-dark" className="align-self-center m-1">
+              All albums
+            </Button>
+          )}
         </Container>
       </>
     );
@@ -62,6 +69,7 @@ const AlbumNav = props => {
 
 AlbumNav.propTypes = {
   albumPath: PropTypes.func,
+  overviewPath: PropTypes.string,
   selectedTag: PropTypes.string,
   updateSelectNav: PropTypes.func,
   updateClearGallery: PropTypes.func,

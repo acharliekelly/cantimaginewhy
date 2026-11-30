@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
+import Button from 'react-bootstrap/Button';
 import Navbar from 'react-bootstrap/Navbar';
 import ListGroup from 'react-bootstrap/ListGroup';
 import Container from 'react-bootstrap/Container';
@@ -12,7 +13,7 @@ import HelpButton from '../../Buttons/HelpButton/';
 import NavSwitch from '../NavSwitch';
 import '../nav.scss';
 
-const FilterNav = ({ filter, selectedOption, filterPath, updateNavSwitch, thumbSize }) => {
+const FilterNav = ({ filter, selectedOption, filterPath, overviewPath, updateNavSwitch, thumbSize }) => {
   const [preview, setPreview] = useState(null);
   const description = preview?.filter === filter ? preview.description : filter.description;
   const showPreview = description => setPreview({ filter, description: description || filter.description });
@@ -66,6 +67,11 @@ const FilterNav = ({ filter, selectedOption, filterPath, updateNavSwitch, thumbS
             />
           ))}
         </div>
+        {overviewPath && (
+          <div className="text-center mt-2">
+            <Button as={Link} to={overviewPath} variant="outline-dark">All filters</Button>
+          </div>
+        )}
       </Container>
     </>
   );
@@ -75,6 +81,7 @@ FilterNav.propTypes = {
   filter: PropTypes.object.isRequired,
   selectedOption: PropTypes.object,
   filterPath: PropTypes.func.isRequired,
+  overviewPath: PropTypes.string,
   thumbSize: PropTypes.number,
   updateNavSwitch: PropTypes.func
 };

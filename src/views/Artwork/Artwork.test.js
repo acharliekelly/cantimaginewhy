@@ -108,7 +108,7 @@ it('retries a failed album without leaving its URL', async () => {
 it('provides a way back from an unknown album without fetching it', () => {
   renderAt('/artwork/album/unknown');
   expect(container.textContent).toContain('Album not found');
-  expect(link('All albums').getAttribute('href')).toBe('/artwork');
+  expect(link('Browse by album').getAttribute('href')).toBe('/artwork');
   expect(fetchGallery).not.toHaveBeenCalled();
 });
 
@@ -130,6 +130,15 @@ it('ignores an earlier album response after a newer selection', async () => {
 
 it('links to a category and opens a filtered gallery from the overview', async () => {
   act(() => { link('Browse by filter').click(); });
+  const overview = container.querySelector('.filter-overview');
+  expect(overview.querySelectorAll('.row a')).toHaveLength(7);
+  expect(overview.querySelector('[href="/artwork/filter/subject"]').textContent)
+    .toContain('For example: Places, Animals, Plants');
+  const seasonCard = overview.querySelector('[href="/artwork/filter/season"]');
+  expect(seasonCard.textContent).toContain('Summer, Fall, Winter, Spring');
+  expect(seasonCard.textContent).not.toContain('For example');
+  expect(fetchGallery).not.toHaveBeenCalled();
+
   act(() => { link('Location').click(); });
   expect(history.location.pathname).toBe('/artwork/filter/location');
   expect(fetchGallery).not.toHaveBeenCalled();
@@ -138,6 +147,16 @@ it('links to a category and opens a filtered gallery from the overview', async (
   await act(async () => { link('Boston').click(); });
   expect(history.location.pathname).toBe('/artwork/filter/location/downtown-boston');
   expect(fetchGallery).toHaveBeenCalledWith('downtown-boston');
+
+  const selector = container.querySelector('.filter-selector');
+  expect(selector.querySelector('h1').textContent).toBe('Location:');
+  expect(selector.querySelector('h1 svg').getAttribute('data-icon')).toBe('map-marker-alt');
+  const allFilters = link('All Filters');
+  expect(selector.lastElementChild.contains(allFilters)).toBe(true);
+  act(() => { allFilters.click(); });
+  expect(history.location.pathname).toBe('/artwork/filter');
+  expect(container.querySelector('.filter-overview')).not.toBeNull();
+  expect(fetchGallery).toHaveBeenCalledTimes(1);
 });
 
 it('restores a directly linked filter and follows Back and Forward', async () => {

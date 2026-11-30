@@ -40,7 +40,6 @@ $selected-album-text: #fff;
     text-align: center;
 
     .filters.list-group {
-      margin-left: 0.5em;
 
       .navbar-text.lbl {
         // line-height: 1;
@@ -200,12 +199,9 @@ $selected-album-text: #fff;
   }
 }
 
-.filter-bar .filter-wrapper {
-  flex: 1 1 20rem;
-}
-
 .filter-bar .filters .list-group-item {
   width: auto;
+  padding: 0.5rem 0.75rem;
 }
 
 .filter-description {

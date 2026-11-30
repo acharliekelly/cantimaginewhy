@@ -5,6 +5,10 @@ import Col from 'react-bootstrap/Col';
 import Button from 'react-bootstrap/Button';
 import { Link, matchPath, useHistory, useLocation } from 'react-router-dom';
 import { Image, Transformation } from 'cloudinary-react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import {
+  faShapes, faMapMarkerAlt, faPalette, faLeaf, faCalendarAlt, faPaintBrush, faTag
+} from '@fortawesome/free-solid-svg-icons';
 import { albums } from '../../config/albums';
 import { filters } from '../../config/filters';
 import { lookupGeo } from '../../utils/geoUtils';
@@ -24,6 +28,15 @@ const filterPath = (category, option) =>
   `${FILTER_PATH}/${category.slug}${option ? `/${option.tag}` : ''}`;
 const albumPath = album => `${OVERVIEW_PATH}/album/${album.tag}`;
 const EMPTY_IMAGES = [];
+const FILTER_ICONS = {
+  subject: faShapes,
+  location: faMapMarkerAlt,
+  style: faPalette,
+  season: faLeaf,
+  period: faCalendarAlt,
+  medium: faPaintBrush,
+  availability: faTag
+};
 
 const ArtworkPage = () => {
   const history = useHistory();
@@ -31,11 +44,13 @@ const ArtworkPage = () => {
   const overview = matchPath(pathname, { path: OVERVIEW_PATH, exact: true });
   const useFilter = Boolean(matchPath(pathname, { path: FILTER_PATH }));
   const filterMatch = matchPath(pathname, { path: `${FILTER_PATH}/:category?/:tag?`, exact: true });
-  const filterSlug = filterMatch?.params.category ?? filters[0].slug;
+  const filterSlug = filterMatch?.params.category;
+  const filterOverview = Boolean(filterMatch && !filterSlug);
   const filter = filters.find(item => item.slug === filterSlug);
   const optionTag = filterMatch?.params.tag;
   const filterOption = filter?.options.find(item => item.tag === optionTag);
-  const invalidFilter = useFilter && (!filterMatch || !filter || (optionTag && !filterOption));
+  const invalidFilter = useFilter && !filterOverview &&
+    (!filterMatch || !filter || (optionTag && !filterOption));
   const albumMatch = matchPath(pathname, { path: `${OVERVIEW_PATH}/album/:tag`, exact: true });
   const album = albums.find(item => item.tag === albumMatch?.params.tag);
 
@@ -131,7 +146,7 @@ const ArtworkPage = () => {
         <Container className="py-4">
           <h1>{invalidFilter ? 'Filter not found' : 'Album not found'}</h1>
           <Button as={Link} to={invalidFilter ? FILTER_PATH : OVERVIEW_PATH} variant="outline-dark">
-            {invalidFilter ? 'Browse by filter' : 'All albums'}
+            {invalidFilter ? 'Browse by filter' : 'Browse by album'}
           </Button>
         </Container>
       </main>
@@ -143,7 +158,7 @@ const ArtworkPage = () => {
       <main className="content">
         <Container className="album-overview py-4">
           <div className="d-flex flex-wrap align-items-center justify-content-between mb-3">
-            <h1 className="mb-0">Artwork</h1>
+            <h1 className="mb-0">Albums</h1>
             <Button as={Link} to={FILTER_PATH} variant="outline-dark">Browse by filter</Button>
           </div>
           <Row xs={2} md={3} lg={4} className="justify-content-center">
@@ -170,13 +185,52 @@ const ArtworkPage = () => {
     );
   }
 
+  if (filterOverview) {
+    return (
+      <main className="content">
+        <Container className="filter-overview py-4">
+          <div className="d-flex flex-wrap align-items-center justify-content-between mb-3">
+            <h1 className="mb-0">Filters</h1>
+            <Button as={Link} to={OVERVIEW_PATH} variant="outline-dark">Browse by album</Button>
+          </div>
+          <Row xs={2} md={3} lg={4} className="justify-content-center">
+            {filters.map(category => {
+              const hasMoreOptions = category.options.length > 4;
+              const displayedOptions = hasMoreOptions ? category.options.slice(0, 3) : category.options;
+
+              return (
+                <Col key={category.slug} className="mb-3">
+                  <Button
+                    as={Link}
+                    to={filterPath(category)}
+                    variant="outline-dark"
+                    className="w-100 h-100 p-2 text-left text-wrap"
+                  >
+                    <FontAwesomeIcon icon={FILTER_ICONS[category.slug]} size="2x" aria-hidden="true" />
+                    <strong className="d-block mt-2">{category.name}</strong>
+                    <span>
+                      {hasMoreOptions && 'For example: '}
+                      {displayedOptions.map(option => option.name).join(', ')}
+                    </span>
+                  </Button>
+                </Col>
+              );
+            })}
+          </Row>
+        </Container>
+      </main>
+    );
+  }
+
   return (
     <div className="content artwork-gallery">
       {useFilter ? (
         <FilterNav
           filter={filter}
+          categoryIcon={FILTER_ICONS[filter.slug]}
           selectedOption={filterOption}
           filterPath={filterPath}
+          overviewPath={FILTER_PATH}
           updateNavSwitch={navSwitch}
         />
       ) : (

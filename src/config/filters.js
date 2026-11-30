@@ -49,14 +49,6 @@ export const filters = [
         "sortField": ".year",
         "sortDir": "desc"
       },
-      // {
-      //   "name": "Abstract",
-      //   "tag": "subj-abstract",
-      //   "thumbnail": "art/knotwork_square_2",
-      //   "description": "Abstract shapes & designs",
-      //   "sortField": ".year",
-      //   "sortDir": "desc"
-      // },
       {
         "name": "Political",
         "tag": "subj-politic",
@@ -73,13 +65,6 @@ export const filters = [
         "sortField": ".year",
         "sortDir": "desc"
       },
-      // {
-      //   "name": "Love",
-      //   "tag": "eros",
-      //   "thumbnail": "nfs/susanna-valentine",
-      //   "description": "Inspired by love",
-      //   "sortField": ".completed"
-      // }
       {
         "name": "Fairies",
         "tag": "fairies",

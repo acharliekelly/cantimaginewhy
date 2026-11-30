@@ -1,0 +1,64 @@
+{
+ [
+  {
+   "id": "nfs/yosemite.jpg",
+   "title": "Yosemite in Winter",
+   "completed": "2024-02-20",
+   "medium": "acrylic",
+   "dimensions": {
+     "length": 10,
+     "width": 8
+    },
+    "location": "Yosemite, CA",
+    "primary-subject": "places",
+    "season": "winter",
+    "description": {
+     "alt-text": "A snow-covered mountain rises above an evergreen forest and reflective river, framed by frost-laden trees beneath a pale blue sky.",
+     "subject-and-composition": [
+      "A winter mountain landscape unfolds in several layers. In the foreground, dark water reflects the snowy banks and surrounding trees. Snow-covered branches extend inward from both sides, framing the view.",
+      "A dense forest of dark evergreens stretches across the middle distance, interspersed with slender deciduous trees. Beyond the forest, a massive rounded granite mountain rises prominently against a pale blue sky. Its steep, shadowed face is rendered in deep blue, while snow covers its sloping upper surfaces.",
+      "The foreground trees form a natural frame that directs attention across the water and toward the distant mountain."
+     ],
+     "visual-style": [
+      "The landscape is representational but loosely impressionistic in its treatment of detail. Thick, visible paint strokes create a richly textured surface, particularly in the snow-covered branches and mountain slopes.",
+      "The palette is dominated by cool blues, whites and dark greens, with subtle cream and lavender tones introducing warmth into the snowy foreground. Short, irregular dabs of paint suggest foliage and accumulated snow, while broader horizontal strokes describe the sky and water. The contrast between the dark forest and luminous snow creates a strong sense of depth, winter light and stillness."
+     ]
+    }
+   },
+   {
+    "id": "nfs/hand-gears.jpg",
+    "title": "Something Different",
+    "completed": "2024-02-01",
+    "description": {
+     "alt-text": "A vivid red handprint overlays a dense arrangement of mechanical gears in yellow, silver, gray and black.",
+     "subject-and-composition": [
+      "A large red handprint dominates the center of a vertically oriented composition, its fingers spread upward and its thumb extending toward the lower left. Surrounding and partially visible through the handprint are overlapping mechanical gears, toothed wheels and circular forms of varying sizes.",
+      "The mechanical imagery is particularly dense across the middle and lower portions of the artwork, becoming less distinct toward the top. Fragments of dark Gothic-style lettering run across the lower section, partially obscured by paint and other visual elements."
+     ],
+     "visual-style": [
+      "The artwork combines recognizable imagery with abstract, heavily layered paintwork. Metallic-looking grays, black, white and bright yellow form a complex background against which the saturated red handprint stands out.",
+      "Scraped-looking surfaces, irregular brush marks, fragmented patterns and areas of thick paint create a distressed, industrial aesthetic. The organic contours of the hand contrast with the rigid geometry of the mechanical components. The overlapping layers produce a sense of visual tension, movement and disorder."
+     ]
+    }
+   },
+   {
+    "id": "nfs/candlemas-front.jpg",
+    "title": "Candlemas",
+    "completed": "2024-02-02",
+    "medium": "stencil",
+    "dimensions": {
+     "length": 6,
+     "width": 4
+    },
+    "description": {
+     "alt-text": "Three golden candles with orange flames stand among green grass beneath a crescent moon in a deep purple night sky.",
+     "subject-and-composition": [
+      "Three burning candles rise from a foreground of tall, pointed blades of grass. The central candle is substantially taller than the two flanking it, creating a roughly triangular arrangement. Each flame surrounds a dark wick and is framed by a large, rounded area of pale light. These illuminated areas merge behind the candles. A small golden crescent moon occupies the upper-right corner of the otherwise dark sky."
+     ],
+     "visual-style": [
+      "Bold, simplified silhouettes and distinct layers of color give the artwork a graphic, stencil-based appearance. Warm gold and vivid orange contrast with the deep purple background and olive-green grass. The paint has a pronounced, irregular surface texture, adding tactile richness to the otherwise flat shapes. The rounded halos of light contrast with the sharp points of the flames and grass, creating a quiet, almost ceremonial atmosphere."
+     ]
+    }
+   }
+ ]
+}

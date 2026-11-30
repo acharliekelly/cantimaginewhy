@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom';
 import Navbar from 'react-bootstrap/Navbar';
 import ListGroup from 'react-bootstrap/ListGroup';
 import Container from 'react-bootstrap/Container';
+import Row from 'react-bootstrap/Row';
+import Col from 'react-bootstrap/Col';
 import NavButton from '../NavButton';
 import { filters, navDescription } from '../../../config/filters';
 import HelpButton from '../../Buttons/HelpButton/';
@@ -18,29 +20,35 @@ const FilterNav = ({ filter, selectedOption, filterPath, updateNavSwitch, thumbS
 
   return (
     <>
-      <Navbar className="category-bar filter-bar justify-content-between">
-        <NavSwitch type="filter" updateNavSwitch={updateNavSwitch} />
-        <Container className="filter-wrapper justify-content-center">
-          <ListGroup className="filters flex-row flex-wrap justify-content-center">
-            {filters.map(category => (
-              <ListGroup.Item
-                key={category.slug}
-                as={Link}
-                to={filterPath(category)}
-                action
-                active={category === filter}
-                aria-current={category === filter}
-                onMouseEnter={() => showPreview(category.description)}
-                onMouseLeave={clearPreview}
-                onFocus={() => showPreview(category.description)}
-                onBlur={clearPreview}
-              >
-                {category.name}
-              </ListGroup.Item>
-            ))}
-          </ListGroup>
-        </Container>
-        <HelpButton header="Filters" content={navDescription} size="2x" />
+      <Navbar className="category-bar filter-bar px-2 px-lg-4">
+        <Row noGutters className="w-100 align-items-center justify-content-between">
+          <Col xs="auto">
+            <NavSwitch type="filter" updateNavSwitch={updateNavSwitch} />
+          </Col>
+          <Col xs={12} lg className="filter-wrapper order-3 order-lg-2 mt-2 mt-lg-0">
+            <ListGroup className="filters flex-row flex-wrap justify-content-center">
+              {filters.map(category => (
+                <ListGroup.Item
+                  key={category.slug}
+                  as={Link}
+                  to={filterPath(category)}
+                  action
+                  active={category === filter}
+                  aria-current={category === filter}
+                  onMouseEnter={() => showPreview(category.description)}
+                  onMouseLeave={clearPreview}
+                  onFocus={() => showPreview(category.description)}
+                  onBlur={clearPreview}
+                >
+                  {category.name}
+                </ListGroup.Item>
+              ))}
+            </ListGroup>
+          </Col>
+          <Col xs="auto" className="order-2 order-lg-3">
+            <HelpButton header="Filters" content={navDescription} size="2x" />
+          </Col>
+        </Row>
       </Navbar>
 
       <Container className="album-bar">

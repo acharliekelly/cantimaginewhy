@@ -148,7 +148,12 @@ it('links to a category and opens a filtered gallery from the overview', async (
   expect(history.location.pathname).toBe('/artwork/filter/location/downtown-boston');
   expect(fetchGallery).toHaveBeenCalledWith('downtown-boston');
 
-  act(() => { link('All filters').click(); });
+  const selector = container.querySelector('.filter-selector');
+  expect(selector.querySelector('h1').textContent).toBe('Location:');
+  expect(selector.querySelector('h1 svg').getAttribute('data-icon')).toBe('map-marker-alt');
+  const allFilters = link('All Filters');
+  expect(selector.lastElementChild.contains(allFilters)).toBe(true);
+  act(() => { allFilters.click(); });
   expect(history.location.pathname).toBe('/artwork/filter');
   expect(container.querySelector('.filter-overview')).not.toBeNull();
   expect(fetchGallery).toHaveBeenCalledTimes(1);

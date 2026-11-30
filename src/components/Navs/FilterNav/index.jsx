@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Button from 'react-bootstrap/Button';
 import Navbar from 'react-bootstrap/Navbar';
 import ListGroup from 'react-bootstrap/ListGroup';
@@ -13,7 +14,7 @@ import HelpButton from '../../Buttons/HelpButton/';
 import NavSwitch from '../NavSwitch';
 import '../nav.scss';
 
-const FilterNav = ({ filter, selectedOption, filterPath, overviewPath, updateNavSwitch, thumbSize }) => {
+const FilterNav = ({ filter, categoryIcon, selectedOption, filterPath, overviewPath, updateNavSwitch, thumbSize }) => {
   const [preview, setPreview] = useState(null);
   const description = preview?.filter === filter ? preview.description : filter.description;
   const showPreview = description => setPreview({ filter, description: description || filter.description });
@@ -54,24 +55,32 @@ const FilterNav = ({ filter, selectedOption, filterPath, overviewPath, updateNav
 
       <Container className="album-bar">
         <p className="filter-description">{description}</p>
-        <div className="albums">
-          {filter.options.map(option => (
-            <NavButton
-              key={option.tag}
-              navTag={option}
-              to={filterPath(filter, option)}
-              isSelected={selectedOption === option}
-              thumbnailHeight={thumbSize}
-              onHover={() => showPreview(option.description)}
-              onOut={clearPreview}
-            />
-          ))}
-        </div>
-        {overviewPath && (
-          <div className="text-center mt-2">
-            <Button as={Link} to={overviewPath} variant="outline-dark">All filters</Button>
-          </div>
-        )}
+        <Row className="filter-selector align-items-center justify-content-between">
+          <Col xs="auto">
+            <h1 className="h5 mb-0">
+              {categoryIcon && <FontAwesomeIcon icon={categoryIcon} className="mr-2" aria-hidden="true" />}
+              {filter.name}:
+            </h1>
+          </Col>
+          <Col xs={12} lg className="albums order-3 order-lg-2 mt-2 mt-lg-0">
+            {filter.options.map(option => (
+              <NavButton
+                key={option.tag}
+                navTag={option}
+                to={filterPath(filter, option)}
+                isSelected={selectedOption === option}
+                thumbnailHeight={thumbSize}
+                onHover={() => showPreview(option.description)}
+                onOut={clearPreview}
+              />
+            ))}
+          </Col>
+          {overviewPath && (
+            <Col xs="auto" className="order-2 order-lg-3">
+              <Button as={Link} to={overviewPath} variant="outline-dark">All Filters</Button>
+            </Col>
+          )}
+        </Row>
       </Container>
     </>
   );
@@ -79,6 +88,7 @@ const FilterNav = ({ filter, selectedOption, filterPath, overviewPath, updateNav
 
 FilterNav.propTypes = {
   filter: PropTypes.object.isRequired,
+  categoryIcon: PropTypes.object,
   selectedOption: PropTypes.object,
   filterPath: PropTypes.func.isRequired,
   overviewPath: PropTypes.string,

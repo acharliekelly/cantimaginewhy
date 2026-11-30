@@ -227,6 +227,7 @@ const ArtworkPage = () => {
       {useFilter ? (
         <FilterNav
           filter={filter}
+          categoryIcon={FILTER_ICONS[filter.slug]}
           selectedOption={filterOption}
           filterPath={filterPath}
           overviewPath={FILTER_PATH}

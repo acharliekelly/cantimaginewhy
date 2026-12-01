@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom';
 import { act } from 'react-dom/test-utils';
 import { MemoryRouter, useHistory } from 'react-router-dom';
 import ArtworkPage from './index';
+import archiveAliases from '../../catalog/archive-image-aliases.json';
 import { fetchGallery } from '../../utils/cloudinaryApi';
 import { initializeLibrary } from '../../utils/faLibrary';
 
@@ -321,20 +322,17 @@ it.each([
   expect(details.textContent).toContain('Visual style');
 });
 
-it.each([
-  'blue-dragon_26745185592_o_y5vkbu',
-  'buddha',
-  'buddleia',
-  'celtic-cross_26804738076_o_dzhbbd'
-])('resolves old and new Archive links for %s before and after the rename', async name => {
-  for (const deliveredFolder of ['nfs', 'artwork']) {
-    const deliveredId = `${deliveredFolder}/${name}`;
-    fetchGallery.mockResolvedValue([{ public_id: deliveredId }]);
+it.each(Object.entries(archiveAliases))(
+  'resolves Archive links for %s and %s before and after the rename',
+  async (oldId, newId) => {
+    for (const deliveredId of [oldId, newId]) {
+      fetchGallery.mockResolvedValue([{ public_id: deliveredId }]);
 
-    for (const requestedFolder of ['nfs', 'artwork']) {
-      renderAt(`/artwork/album/archive?work=${encodeURIComponent(`${requestedFolder}/${name}`)}`);
-      await act(async () => {});
-      expect(visibleWork()).toBe(deliveredId);
+      for (const requestedId of [oldId, newId]) {
+        renderAt(`/artwork/album/archive?work=${encodeURIComponent(requestedId)}`);
+        await act(async () => {});
+        expect(visibleWork()).toBe(deliveredId);
+      }
     }
   }
-});
+);

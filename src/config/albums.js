@@ -49,13 +49,13 @@ export const albums = [
     "description": "Like name tags, but bigger",
     "sortField": ".alb-order"
   },
-  {
-    "name": "Knotwork",
-    "tag": "woven",
-    "thumbnail": "art/lotus",
-    "description": "Classic Celtic knotwork, and some other types of woven designs",
-    "sortField": ".caption"
-  },
+  // {
+  //   "name": "Knotwork",
+  //   "tag": "woven",
+  //   "thumbnail": "art/lotus",
+  //   "description": "Classic Celtic knotwork, and some other types of woven designs",
+  //   "sortField": ".caption"
+  // },
   {
     "name": "Cards",
     "tag": "cards",
@@ -63,6 +63,14 @@ export const albums = [
     "description": "Designs for various holidays and special occaisions",
     "sortField": '.year'
   },
+  // {
+  //   "name": "Stencils",
+  //   "tag": "stencils",
+  //   "thumbnail": "artwork/pride-24",
+  //   "description": "Mass-produced stencil artwork",
+  //   "sortField": ".completed",
+  //   "sortDir": "desc"
+  // },
   {
     "name": "Woke",
     "tag": "subj-politic",

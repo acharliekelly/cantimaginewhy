@@ -320,3 +320,21 @@ it.each([
   expect(details.textContent).toContain('The card uses the same six rainbow colors across three faces.');
   expect(details.textContent).toContain('Visual style');
 });
+
+it.each([
+  'blue-dragon_26745185592_o_y5vkbu',
+  'buddha',
+  'buddleia',
+  'celtic-cross_26804738076_o_dzhbbd'
+])('resolves old and new Archive links for %s before and after the rename', async name => {
+  for (const deliveredFolder of ['nfs', 'artwork']) {
+    const deliveredId = `${deliveredFolder}/${name}`;
+    fetchGallery.mockResolvedValue([{ public_id: deliveredId }]);
+
+    for (const requestedFolder of ['nfs', 'artwork']) {
+      renderAt(`/artwork/album/archive?work=${encodeURIComponent(`${requestedFolder}/${name}`)}`);
+      await act(async () => {});
+      expect(visibleWork()).toBe(deliveredId);
+    }
+  }
+});

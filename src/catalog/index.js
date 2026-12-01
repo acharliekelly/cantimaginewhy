@@ -1,3 +1,4 @@
+import archiveAliases from './archive-image-aliases.json';
 import throughAWillow from './through-a-willow.json';
 import pride2024 from './pride-2024.json';
 
@@ -18,3 +19,8 @@ for (const artwork of artworks) {
 }
 
 export const findCatalogImage = publicId => catalogByImage.get(publicId);
+
+const archiveIdMap = new Map(Object.entries(archiveAliases));
+
+export const canonicalImageId = publicId =>
+  findCatalogImage(publicId)?.image.publicId ?? archiveIdMap.get(publicId) ?? publicId;

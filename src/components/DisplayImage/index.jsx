@@ -1,3 +1,4 @@
+import { findCatalogImage } from '../../catalog';
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import Container from 'react-bootstrap/Container';
@@ -24,6 +25,7 @@ const DisplayImage = props => {
       {currentImage && currentImage.public_id ? (
         <Image cloudName="cantimaginewhy" 
           publicId={currentImage.public_id}
+          alt={findCatalogImage(currentImage.public_id)?.image.altText}
           onClick={imageZoom}>
             {isFullWidth ? (
               <Transformation width={300} height={200} crop="pad" background={bgColor} />

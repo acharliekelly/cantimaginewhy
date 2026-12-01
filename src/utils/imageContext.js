@@ -1,4 +1,4 @@
-// imageContext.js
+import { findCatalogImage } from '../catalog';
 
 /**
  * Returns object to use for image detail
@@ -20,22 +20,26 @@
  */
 export const loadImageProps = imageObj => {
   const imgId = imageObj.public_id;
+  const catalogEntry = findCatalogImage(imgId);
+  const artwork = catalogEntry?.artwork;
     const infoObj = {
       id: imgId,
       moreInfo: true,
-      hasContext: imageObj.hasOwnProperty('context'),
-      title: getPictureProperty(imageObj, 'caption', 'Untitled'),
+      hasContext: Boolean(artwork || imageObj.hasOwnProperty('context')),
+      title: artwork?.title ?? getPictureProperty(imageObj, 'caption', 'Untitled'),
       description: getPictureProperty(imageObj, 'alt'),
+      visualDescription: artwork?.description,
+      viewLabel: catalogEntry?.image.label,
       location: getPictureProperty(imageObj, 'location'),
       medium: getPictureProperty(imageObj, 'medium'),
       size: getPictureProperty(imageObj, 'size'),
       year: getPictureProperty(imageObj, 'year'),
       completed: getPictureProperty(imageObj, 'completed'),
-      forSale: ((getPictureProperty(imageObj, 'original')) === 'available'),
-      forPrint: hasProperty(imageObj, 'faa'),
-      productKey: getPictureProperty(imageObj, 'faa'),
+      forSale: artwork ? artwork.purchase?.originalAvailable === true : getPictureProperty(imageObj, 'original') === 'available',
+      forPrint: artwork ? Boolean(artwork.purchase?.printReference) : hasProperty(imageObj, 'faa'),
+      productKey: artwork ? artwork.purchase?.printReference : getPictureProperty(imageObj, 'faa'),
       productLookup: getPictureProperty(imageObj, 'key', '-'),
-      price: getPictureProperty(imageObj, 'price', 'NFS'),
+      price: artwork ? artwork.purchase?.originalPrice : getPictureProperty(imageObj, 'price', 'NFS'),
       materialInfo: hasProperty(imageObj, 'medium') && hasProperty(imageObj, 'size'),
     }
     // determine if image has any info beyond title

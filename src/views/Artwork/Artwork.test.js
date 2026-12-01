@@ -287,3 +287,54 @@ it('leaves modified shortcuts, editable fields and dialogs alone', async () => {
     input.remove();
   }
 });
+
+it.each(['art/through_a_willow', 'artwork/through_a_willow'])(
+  'opens Through a Willow with catalog purchase details from %s',
+  async publicId => {
+    fetchGallery.mockResolvedValue([{
+      public_id: 'artwork/through_a_willow',
+      context: { custom: { caption: 'Through a Willow', original: 'sold', price: '999' } }
+    }]);
+    renderAt(`/artwork/album/plein-air-acrylic?work=${encodeURIComponent(publicId)}`);
+    await act(async () => {});
+
+    expect(visibleWork()).toBe('artwork/through_a_willow');
+    expect(container.querySelector('.image-info').textContent).toContain('$300');
+    expect(container.querySelector('.image-info').textContent).not.toContain('$999');
+  }
+);
+
+it.each([
+  ['artwork/pride-24', 'Front', 'outlines a heart'],
+  ['artwork/pride-24_IN', 'Inside', 'white calligraphic letters'],
+  ['artwork/pride-24_BK', 'Back', 'rainbow-colored diamond']
+])('shows the shared Pride 2024 description and the alt text for %s', async (publicId, label, alt) => {
+  fetchGallery.mockResolvedValue([{ public_id: publicId }]);
+  renderAt(`/artwork/album/cards?work=${encodeURIComponent(publicId)}`);
+  await act(async () => {});
+
+  expect(visibleWork()).toBe(publicId);
+  expect(container.querySelector('.image-detail [data-public-id]').alt).toContain(alt);
+  const details = container.querySelector('.image-info');
+  expect(details.textContent).toContain(label);
+  expect(details.textContent).toContain('The card uses the same six rainbow colors across three faces.');
+  expect(details.textContent).toContain('Visual style');
+});
+
+it.each([
+  'blue-dragon_26745185592_o_y5vkbu',
+  'buddha',
+  'buddleia',
+  'celtic-cross_26804738076_o_dzhbbd'
+])('resolves old and new Archive links for %s before and after the rename', async name => {
+  for (const deliveredFolder of ['nfs', 'artwork']) {
+    const deliveredId = `${deliveredFolder}/${name}`;
+    fetchGallery.mockResolvedValue([{ public_id: deliveredId }]);
+
+    for (const requestedFolder of ['nfs', 'artwork']) {
+      renderAt(`/artwork/album/archive?work=${encodeURIComponent(`${requestedFolder}/${name}`)}`);
+      await act(async () => {});
+      expect(visibleWork()).toBe(deliveredId);
+    }
+  }
+});

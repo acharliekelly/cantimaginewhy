@@ -29,7 +29,7 @@ const ImageInfo = props => {
             </div>
           )}
           <div className="title">{info.title}</div>
-          <p className="mb-2 text-muted">{info.description}</p>
+          <p className="mb-2 text-muted">{info.viewLabel || info.description}</p>
           {/* {info.completed && (
             <div className="info completed-field">
               <span className="label">Completed: </span>
@@ -60,7 +60,21 @@ const ImageInfo = props => {
               <span className="data">${info.price}</span>
             </div>
           )}
-          
+
+          {info.visualDescription && (
+            <section className="mt-3">
+              <h2 className="h6"><strong>
+                Subject and composition</strong></h2>
+              {info.visualDescription.subjectAndComposition.map(paragraph => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+              <h2 className="h6"><strong>
+                Visual style</strong></h2>
+              {info.visualDescription.visualStyle.map(paragraph => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </section>
+          )}
         </Container>
       )
     }

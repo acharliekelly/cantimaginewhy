@@ -134,6 +134,28 @@ const ArtworkPage = () => {
     selectWork(prev);
   }
 
+  useEffect(() => {
+    if (!currentImage || artImages.length < 2) return;
+
+    const handleArrowKey = event => {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+
+      const target = event.target;
+      if (target instanceof HTMLElement && (
+        target.isContentEditable || target.closest('input, textarea, select, [role="textbox"]')
+      )) return;
+      if (document.querySelector('[role="dialog"]')) return;
+
+      event.preventDefault();
+      if (event.key === 'ArrowLeft') movePrev();
+      else moveNext();
+    };
+
+    window.addEventListener('keydown', handleArrowKey);
+    return () => window.removeEventListener('keydown', handleArrowKey);
+  });
+
   const galleryMoves = {
     moveNext: moveNext,
     movePrevious: movePrev

@@ -271,10 +271,10 @@ export const filters = [
         "sortField": ".year"
       },
       {
-        "name": "Colored Pencil",
+        "name": "Clr Pencil",
         "tag": "colored-pencil",
         "thumbnail": "nfs/winter-yosemite",
-        "description": "Colored Pencil",
+        "description": "Clr Pencil",
         "sortField": ".year"
       },
       {

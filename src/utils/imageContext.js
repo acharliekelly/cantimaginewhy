@@ -22,24 +22,26 @@ export const loadImageProps = imageObj => {
   const imgId = imageObj.public_id;
   const catalogEntry = findCatalogImage(imgId);
   const artwork = catalogEntry?.artwork;
+  const image = catalogEntry?.image;
+  const purchase = image?.purchase ?? artwork?.purchase;
     const infoObj = {
       id: imgId,
       moreInfo: true,
       hasContext: Boolean(artwork || imageObj.hasOwnProperty('context')),
-      title: artwork?.title ?? getPictureProperty(imageObj, 'caption', 'Untitled'),
+      title: image?.title ?? artwork?.title ?? getPictureProperty(imageObj, 'caption', 'Untitled'),
       description: getPictureProperty(imageObj, 'alt'),
       visualDescription: artwork?.description,
-      viewLabel: catalogEntry?.image.label,
+      viewLabel: [image?.label, image?.variantLabel].filter(Boolean).join(' · '),
       location: getPictureProperty(imageObj, 'location'),
       medium: getPictureProperty(imageObj, 'medium'),
       size: getPictureProperty(imageObj, 'size'),
       year: getPictureProperty(imageObj, 'year'),
       completed: getPictureProperty(imageObj, 'completed'),
-      forSale: artwork ? artwork.purchase?.originalAvailable === true : getPictureProperty(imageObj, 'original') === 'available',
-      forPrint: artwork ? Boolean(artwork.purchase?.printReference) : hasProperty(imageObj, 'faa'),
-      productKey: artwork ? artwork.purchase?.printReference : getPictureProperty(imageObj, 'faa'),
+      forSale: artwork ? purchase?.originalAvailable === true : getPictureProperty(imageObj, 'original') === 'available',
+      forPrint: artwork ? Boolean(purchase?.printReference) : hasProperty(imageObj, 'faa'),
+      productKey: artwork ? purchase?.printReference : getPictureProperty(imageObj, 'faa'),
       productLookup: getPictureProperty(imageObj, 'key', '-'),
-      price: artwork ? artwork.purchase?.originalPrice : getPictureProperty(imageObj, 'price', 'NFS'),
+      price: artwork ? purchase?.originalPrice : getPictureProperty(imageObj, 'price', 'NFS'),
       materialInfo: hasProperty(imageObj, 'medium') && hasProperty(imageObj, 'size'),
     }
     // determine if image has any info beyond title

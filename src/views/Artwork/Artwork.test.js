@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom';
 import { act } from 'react-dom/test-utils';
 import { MemoryRouter, useHistory } from 'react-router-dom';
 import ArtworkPage from './index';
+import cardMigrationBatch from '../../catalog/card-migration-batch.json';
 import archiveAliases from '../../catalog/archive-image-aliases.json';
 import { fetchGallery } from '../../utils/cloudinaryApi';
 import { initializeLibrary } from '../../utils/faLibrary';
@@ -341,13 +342,33 @@ it.each([
   ['art/fathers-24_v1', 'silhouetted in grass'],
   ['art/fathers-24_IN', 'blackletter-style lettering']
 ])('shows the Father’s Day card description and face alt text for %s', async (publicId, alt) => {
-  fetchGallery.mockResolvedValue([{ public_id: publicId }]);
-  renderAt(`/artwork/album/cards?work=${encodeURIComponent(publicId)}`);
+  const movedId = publicId.replace('art/', 'artwork/');
+  fetchGallery.mockResolvedValue([{ public_id: movedId }]);
+  renderAt(`/artwork/album/stencil?work=${encodeURIComponent(publicId)}`);
   await act(async () => {});
 
-  expect(visibleWork()).toBe(publicId);
+  expect(visibleWork()).toBe(movedId);
   expect(container.querySelector('.image-detail img').alt).toContain(alt);
   const details = container.querySelector('.image-info');
   expect(details.textContent).toContain('Father’s Day 2024');
   expect(details.textContent).toContain('an adult and child stand side by side');
+});
+
+it.each(cardMigrationBatch)('resolves both IDs for each face of $title before and after moving', async card => {
+  const album = ['mothers-day-2024', 'eclipse-2024', 'resist-2025'].includes(card.id) ? 'stencil' : 'cards';
+  for (const face of card.images) {
+    const ids = [...face.legacyPublicIds, face.publicId];
+    for (const deliveredId of ids) {
+      fetchGallery.mockResolvedValue([{ public_id: deliveredId }]);
+      for (const requestedId of ids) {
+        renderAt(`/artwork/album/${album}?work=${encodeURIComponent(requestedId)}`);
+        await act(async () => {});
+        expect(visibleWork()).toBe(deliveredId);
+        const details = container.querySelector('.image-info');
+        expect(details.textContent).toContain(face.label);
+        if (face.variantLabel) expect(details.textContent).toContain(face.variantLabel);
+        expect(Boolean(details.querySelector('a'))).toBe(Boolean(face.purchase?.printReference));
+      }
+    }
+  }
 });

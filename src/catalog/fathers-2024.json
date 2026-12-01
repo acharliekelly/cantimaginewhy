@@ -11,8 +11,10 @@
   },
   "images": [
     {
-      "publicId": "art/fathers-24_v1",
-      "legacyPublicIds": [],
+      "publicId": "artwork/fathers-24_v1",
+      "legacyPublicIds": [
+        "art/fathers-24_v1"
+      ],
       "role": "primary",
       "order": 1,
       "label": "Front",
@@ -20,8 +22,10 @@
       "watermark": false
     },
     {
-      "publicId": "art/fathers-24_IN",
-      "legacyPublicIds": [],
+      "publicId": "artwork/fathers-24_IN",
+      "legacyPublicIds": [
+        "art/fathers-24_IN"
+      ],
       "role": "alternate",
       "order": 2,
       "label": "Inside",

@@ -4,6 +4,7 @@ import { act } from 'react-dom/test-utils';
 import { MemoryRouter, useHistory } from 'react-router-dom';
 import ArtworkPage from './index';
 import cardMigrationBatch from '../../catalog/card-migration-batch.json';
+import cardMigrationBatch2 from '../../catalog/card-migration-batch-2.json';
 import archiveAliases from '../../catalog/archive-image-aliases.json';
 import { fetchGallery } from '../../utils/cloudinaryApi';
 import { initializeLibrary } from '../../utils/faLibrary';
@@ -354,7 +355,7 @@ it.each([
   expect(details.textContent).toContain('an adult and child stand side by side');
 });
 
-it.each(cardMigrationBatch)('resolves both IDs for each face of $title before and after moving', async card => {
+it.each([...cardMigrationBatch, ...cardMigrationBatch2])('resolves both IDs for each face of $title before and after moving', async card => {
   const album = ['mothers-day-2024', 'eclipse-2024', 'resist-2025'].includes(card.id) ? 'stencil' : 'cards';
   for (const face of card.images) {
     const ids = [...face.legacyPublicIds, face.publicId];

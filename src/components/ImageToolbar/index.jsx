@@ -16,19 +16,15 @@ const ImageToolbar = props => {
   }
 
   const keyDown = event => {
-    switch (event.keyCode) {
-      case 37:
-      // left arrow
-        prevImageFn();
-      break;
-      case 39:
-      // right arrow
-        nextImageFn();
-      break;
-      default:
-        // do nothing
-    }
-  }
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+
+    event.preventDefault();
+    if (disableCarousel) return;
+
+    const move = event.key === 'ArrowLeft' ? prevImageFn : nextImageFn;
+    move?.();
+  };
 
   return (
     <Container className="toolbar" style={mStyle}>

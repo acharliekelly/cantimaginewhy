@@ -3,8 +3,9 @@ import throughAWillow from './through-a-willow.json';
 import pride2024 from './pride-2024.json';
 import fathers2024 from './fathers-2024.json';
 import cardMigrationBatch from './card-migration-batch.json';
+import cardMigrationBatch2 from './card-migration-batch-2.json';
 
-const artworks = [throughAWillow, pride2024, fathers2024, ...cardMigrationBatch];
+const artworks = [throughAWillow, pride2024, fathers2024, ...cardMigrationBatch, ...cardMigrationBatch2];
 const catalogByImage = new Map();
 
 for (const artwork of artworks) {

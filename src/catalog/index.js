@@ -1,6 +1,7 @@
 import throughAWillow from './through-a-willow.json';
+import pride2024 from './pride-2024.json';
 
-const artworks = [throughAWillow];
+const artworks = [throughAWillow, pride2024];
 const catalogByImage = new Map();
 
 for (const artwork of artworks) {

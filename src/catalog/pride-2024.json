@@ -1,0 +1,41 @@
+{
+  "id": "pride-2024",
+  "title": "Pride 2024",
+  "description": {
+    "subjectAndComposition": [
+      "The card uses the same six rainbow colors across three faces. On the front, broad bands form the outline of a heart on white paper. Inside, the word “Pride” appears in large white lettering across six vertical rainbow stripes. On the back, white angular strokes cross a small rainbow diamond."
+    ],
+    "visualStyle": [
+      "Saturated red, orange, yellow, green, blue, and violet contrast with the white paper. The front and inside use distinct blocks of color, while the colors on the back blend into one another. The paint and paper texture remain visible, and the shapes have slightly uneven edges."
+    ]
+  },
+  "images": [
+    {
+      "publicId": "artwork/pride-24",
+      "legacyPublicIds": [],
+      "role": "primary",
+      "order": 1,
+      "label": "Front",
+      "altText": "A broad rainbow band outlines a heart on textured white paper.",
+      "watermark": false
+    },
+    {
+      "publicId": "artwork/pride-24_IN",
+      "legacyPublicIds": [],
+      "role": "alternate",
+      "order": 2,
+      "label": "Inside",
+      "altText": "The word “Pride” appears in large white calligraphic letters across six vertical rainbow stripes.",
+      "watermark": false
+    },
+    {
+      "publicId": "artwork/pride-24_BK",
+      "legacyPublicIds": [],
+      "role": "alternate",
+      "order": 3,
+      "label": "Back",
+      "altText": "White angular strokes cross a rainbow-colored diamond on textured white paper.",
+      "watermark": false
+    }
+  ]
+}

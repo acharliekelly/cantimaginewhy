@@ -303,3 +303,20 @@ it.each(['art/through_a_willow', 'artwork/through_a_willow'])(
     expect(container.querySelector('.image-info').textContent).not.toContain('$999');
   }
 );
+
+it.each([
+  ['artwork/pride-24', 'Front', 'outlines a heart'],
+  ['artwork/pride-24_IN', 'Inside', 'white calligraphic letters'],
+  ['artwork/pride-24_BK', 'Back', 'rainbow-colored diamond']
+])('shows the shared Pride 2024 description and the alt text for %s', async (publicId, label, alt) => {
+  fetchGallery.mockResolvedValue([{ public_id: publicId }]);
+  renderAt(`/artwork/album/cards?work=${encodeURIComponent(publicId)}`);
+  await act(async () => {});
+
+  expect(visibleWork()).toBe(publicId);
+  expect(container.querySelector('.image-detail [data-public-id]').alt).toContain(alt);
+  const details = container.querySelector('.image-info');
+  expect(details.textContent).toContain(label);
+  expect(details.textContent).toContain('The card uses the same six rainbow colors across three faces.');
+  expect(details.textContent).toContain('Visual style');
+});

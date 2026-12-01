@@ -20,13 +20,16 @@ import { findCatalogImage } from '../catalog';
  */
 export const loadImageProps = imageObj => {
   const imgId = imageObj.public_id;
-  const artwork = findCatalogImage(imgId)?.artwork;
+  const catalogEntry = findCatalogImage(imgId);
+  const artwork = catalogEntry?.artwork;
     const infoObj = {
       id: imgId,
       moreInfo: true,
       hasContext: Boolean(artwork || imageObj.hasOwnProperty('context')),
       title: artwork?.title ?? getPictureProperty(imageObj, 'caption', 'Untitled'),
       description: getPictureProperty(imageObj, 'alt'),
+      visualDescription: artwork?.description,
+      viewLabel: catalogEntry?.image.label,
       location: getPictureProperty(imageObj, 'location'),
       medium: getPictureProperty(imageObj, 'medium'),
       size: getPictureProperty(imageObj, 'size'),

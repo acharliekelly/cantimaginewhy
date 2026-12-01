@@ -9,6 +9,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faShapes, faMapMarkerAlt, faPalette, faLeaf, faCalendarAlt, faPaintBrush, faTag
 } from '@fortawesome/free-solid-svg-icons';
+import { findCatalogImage } from '../../catalog';
 import { albums } from '../../config/albums';
 import { filters } from '../../config/filters';
 import { lookupGeo } from '../../utils/geoUtils';
@@ -60,7 +61,10 @@ const ArtworkPage = () => {
   const currentResult = result && result.album === selectedAlbum && result.attempt === attempt ? result : null;
   const artImages = currentResult?.images || EMPTY_IMAGES;
   const workId = new URLSearchParams(search).get('work');
-  const currentIndex = workId === null ? 0 : artImages.findIndex(image => image.public_id === workId);
+  const requestedImage = findCatalogImage(workId)?.image;
+  const currentIndex = workId === null ? 0 : artImages.findIndex(image =>
+    image.public_id === workId || (requestedImage && findCatalogImage(image.public_id)?.image === requestedImage)
+  );
   const currentImage = artImages[currentIndex];
   const missingWork = Boolean(currentResult?.images && workId !== null && !currentImage);
   const thumbSize = getThumbnailSize(artImages.length);

@@ -1,0 +1,18 @@
+{
+  "id": "through-a-willow",
+  "title": "Through a Willow",
+  "images": [
+    {
+      "publicId": "artwork/through_a_willow",
+      "legacyPublicIds": ["art/through_a_willow"],
+      "role": "primary",
+      "order": 1,
+      "watermark": true
+    }
+  ],
+  "purchase": {
+    "originalAvailable": true,
+    "originalPrice": 300,
+    "printReference": "through-a-willow"
+  }
+}

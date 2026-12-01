@@ -287,3 +287,19 @@ it('leaves modified shortcuts, editable fields and dialogs alone', async () => {
     input.remove();
   }
 });
+
+it.each(['art/through_a_willow', 'artwork/through_a_willow'])(
+  'opens Through a Willow with catalog purchase details from %s',
+  async publicId => {
+    fetchGallery.mockResolvedValue([{
+      public_id: 'artwork/through_a_willow',
+      context: { custom: { caption: 'Through a Willow', original: 'sold', price: '999' } }
+    }]);
+    renderAt(`/artwork/album/plein-air-acrylic?work=${encodeURIComponent(publicId)}`);
+    await act(async () => {});
+
+    expect(visibleWork()).toBe('artwork/through_a_willow');
+    expect(container.querySelector('.image-info').textContent).toContain('$300');
+    expect(container.querySelector('.image-info').textContent).not.toContain('$999');
+  }
+);

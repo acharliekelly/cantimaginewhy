@@ -1,3 +1,5 @@
+import { findCatalogImage } from '../catalog';
+
 // PUBLIC CONSTANTS 
 export const cloudName = 'cantimaginewhy';
 
@@ -15,7 +17,8 @@ const addDefault = `d_${defaultCPI}.jpg/`;
 const addCopyright = `l_text:courier_80_bold:${copyrightText},y_50,o_30/`;
 const imgSrc = `https://res.cloudinary.com/${cloudName}/`;
 
-const addCopyrightIf = publicId => publicId.startsWith('art/') ? addCopyright : '';
+const needsWatermark = publicId =>
+  findCatalogImage(publicId)?.image.watermark ?? publicId.startsWith('art/');
 
 export const cloudUrl = imgSrc;
 
@@ -52,7 +55,7 @@ export const cleanImageSrc = (publicId, wd = 0) => {
  */
 export const getImageSrc = (publicId, width = 0, protect = true) => {
   let srcUrl = imgSrc + (width ? `w_${width}/` : '');
-  if (protect && publicId.startsWith('art/')) {
+  if (protect && needsWatermark(publicId)) {
     srcUrl += addCopyright;
   }
   srcUrl += addDefault + publicId + '.jpg';
@@ -92,7 +95,7 @@ export const zoomImageSrc = imgObj => {
     // square
     srcUrl += 'w_800/';
   }
-  srcUrl += addCopyrightIf(publicId);
+  if (needsWatermark(publicId)) srcUrl += addCopyright;
   srcUrl += addDefault;
   srcUrl += publicId + '.jpg';
   return srcUrl;

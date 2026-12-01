@@ -63,11 +63,13 @@ const ImageInfo = props => {
 
           {info.visualDescription && (
             <section className="mt-3">
-              <h2 className="h6">Subject and composition</h2>
+              <h2 className="h6"><strong>
+                Subject and composition</strong></h2>
               {info.visualDescription.subjectAndComposition.map(paragraph => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
-              <h2 className="h6">Visual style</h2>
+              <h2 className="h6"><strong>
+                Visual style</strong></h2>
               {info.visualDescription.visualStyle.map(paragraph => (
                 <p key={paragraph}>{paragraph}</p>
               ))}

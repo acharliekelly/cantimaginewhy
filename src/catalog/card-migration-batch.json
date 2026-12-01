@@ -1,0 +1,295 @@
+[
+  {
+    "id": "mothers-day-2024",
+    "title": "Mother’s Day 2024",
+    "images": [
+      {
+        "publicId": "artwork/mothers-24",
+        "legacyPublicIds": [
+          "art/mothers-24"
+        ],
+        "role": "primary",
+        "order": 1,
+        "label": "Front",
+        "watermark": false,
+        "title": "Mothers Day 2024"
+      },
+      {
+        "publicId": "artwork/mothers-24_IN",
+        "legacyPublicIds": [
+          "art/mothers-24_IN"
+        ],
+        "role": "alternate",
+        "order": 2,
+        "label": "Inside",
+        "watermark": false,
+        "title": "Mothers Day 2024, inside"
+      }
+    ]
+  },
+  {
+    "id": "eclipse-2024",
+    "title": "Eclipse 2024",
+    "images": [
+      {
+        "publicId": "artwork/eclipse_front",
+        "legacyPublicIds": [
+          "nfs/eclipse_front"
+        ],
+        "role": "primary",
+        "order": 1,
+        "label": "Front",
+        "watermark": false,
+        "title": "Eclipse 2024 front"
+      },
+      {
+        "publicId": "artwork/eclipse_inside",
+        "legacyPublicIds": [
+          "nfs/eclipse_inside"
+        ],
+        "role": "alternate",
+        "order": 2,
+        "label": "Inside",
+        "watermark": false,
+        "title": "Eclipse 2024 inside"
+      }
+    ]
+  },
+  {
+    "id": "inauguration-day-1",
+    "title": "Inauguration Day #1",
+    "images": [
+      {
+        "publicId": "artwork/inaug1-front",
+        "legacyPublicIds": [
+          "nfs/inaug1-front"
+        ],
+        "role": "primary",
+        "order": 1,
+        "label": "Front",
+        "watermark": false,
+        "purchase": {
+          "printReference": "washington-monument-1"
+        }
+      },
+      {
+        "publicId": "artwork/inaug1-back",
+        "legacyPublicIds": [
+          "nfs/inaug1-back"
+        ],
+        "role": "alternate",
+        "order": 2,
+        "label": "Back",
+        "watermark": false
+      }
+    ]
+  },
+  {
+    "id": "inauguration-day-2",
+    "title": "Inauguration Day #2",
+    "images": [
+      {
+        "publicId": "artwork/inaug2-front",
+        "legacyPublicIds": [
+          "nfs/inaug2-front"
+        ],
+        "role": "primary",
+        "order": 1,
+        "label": "Front",
+        "watermark": false,
+        "purchase": {
+          "printReference": "washington-monument-2"
+        }
+      },
+      {
+        "publicId": "artwork/inaug2-back",
+        "legacyPublicIds": [
+          "nfs/inaug2-back"
+        ],
+        "role": "alternate",
+        "order": 2,
+        "label": "Back",
+        "watermark": false
+      }
+    ]
+  },
+  {
+    "id": "inauguration-day-3",
+    "title": "Inauguration Day #3",
+    "images": [
+      {
+        "publicId": "artwork/inaug3-front",
+        "legacyPublicIds": [
+          "nfs/inaug3-front"
+        ],
+        "role": "primary",
+        "order": 1,
+        "label": "Front",
+        "watermark": false,
+        "purchase": {
+          "printReference": "1-capitol"
+        }
+      },
+      {
+        "publicId": "artwork/inaug3-back",
+        "legacyPublicIds": [
+          "nfs/inaug3-back"
+        ],
+        "role": "alternate",
+        "order": 2,
+        "label": "Back",
+        "watermark": false
+      }
+    ]
+  },
+  {
+    "id": "inauguration-day-4",
+    "title": "Inauguration Day #4",
+    "images": [
+      {
+        "publicId": "artwork/inaug4-front",
+        "legacyPublicIds": [
+          "nfs/inaug4-front"
+        ],
+        "role": "primary",
+        "order": 1,
+        "label": "Front",
+        "watermark": false,
+        "purchase": {
+          "printReference": "washington-monument-3"
+        }
+      },
+      {
+        "publicId": "artwork/inaug4-back",
+        "legacyPublicIds": [
+          "nfs/inaug4-back"
+        ],
+        "role": "alternate",
+        "order": 2,
+        "label": "Back",
+        "watermark": false,
+        "purchase": {
+          "printReference": "inauguration-day"
+        }
+      }
+    ]
+  },
+  {
+    "id": "equality-day",
+    "title": "Equality Day",
+    "images": [
+      {
+        "publicId": "artwork/equality-front",
+        "legacyPublicIds": [
+          "nfs/equality-front"
+        ],
+        "role": "primary",
+        "order": 1,
+        "label": "Front",
+        "watermark": false,
+        "title": "190 Moody St",
+        "purchase": {
+          "printReference": "190-moody-street"
+        }
+      },
+      {
+        "publicId": "artwork/equality-back",
+        "legacyPublicIds": [
+          "nfs/equality-back"
+        ],
+        "role": "alternate",
+        "order": 2,
+        "label": "Back",
+        "watermark": false
+      }
+    ]
+  },
+  {
+    "id": "ampersand-day",
+    "title": "Ampersand Day",
+    "images": [
+      {
+        "publicId": "artwork/ampersand-front",
+        "legacyPublicIds": [
+          "nfs/ampersand-front"
+        ],
+        "role": "primary",
+        "order": 1,
+        "label": "Front",
+        "watermark": false,
+        "title": "Falls Bridge",
+        "purchase": {
+          "printReference": "falls-bridge"
+        }
+      },
+      {
+        "publicId": "artwork/ampersand-back",
+        "legacyPublicIds": [
+          "nfs/ampersand-back"
+        ],
+        "role": "alternate",
+        "order": 2,
+        "label": "Back",
+        "watermark": false
+      }
+    ]
+  },
+  {
+    "id": "aviation-day",
+    "title": "Aviation Day",
+    "images": [
+      {
+        "publicId": "artwork/aviation_front",
+        "legacyPublicIds": [
+          "nfs/aviation_front"
+        ],
+        "role": "primary",
+        "order": 1,
+        "label": "Front",
+        "watermark": false,
+        "title": "Blue Heron Bridge",
+        "purchase": {
+          "printReference": "blue-heron-bridge"
+        }
+      },
+      {
+        "publicId": "artwork/aviation_back",
+        "legacyPublicIds": [
+          "nfs/aviation_back"
+        ],
+        "role": "alternate",
+        "order": 2,
+        "label": "Back",
+        "watermark": false
+      }
+    ]
+  },
+  {
+    "id": "resist-2025",
+    "title": "Resist 2025",
+    "images": [
+      {
+        "publicId": "artwork/resist-25_v1",
+        "legacyPublicIds": [
+          "art/resist-25_v1"
+        ],
+        "role": "primary",
+        "order": 1,
+        "label": "Inside",
+        "watermark": false,
+        "variantLabel": "Rainbow Fist"
+      },
+      {
+        "publicId": "artwork/resist-25_v2",
+        "legacyPublicIds": [
+          "art/resist-25_v2"
+        ],
+        "role": "alternate",
+        "order": 2,
+        "label": "Inside",
+        "watermark": false,
+        "variantLabel": "Black Fist"
+      }
+    ]
+  }
+]

@@ -40,8 +40,8 @@ art/esplanade-sunset_2018,artwork/esplanade-sunset_2018,jpg,reference-review,,sr
 art/exiting-osborn_2015,artwork/exiting-osborn_2015,jpg,reference-review,,src/utils/geoUtils.js:68,data/scenery.json:526,artwork2; landscape; new-england; paper; period:sabbatical; pointillist; products; reality; sabbatical; scenery; scenery-old; style:pointillist; subj-place; subject:place
 art/fall_colors,artwork/fall_colors,jpg,reference-review,,src/utils/geoUtils.js:8,data/acrylic.json:120; data/plein-air-acrylic.json:80,acrylic; album:plein-air; artwork; autumn; boston-area; canvas; charles-river; en plein air; era-current; green; new-england; orange; orient-landscape; period:mid; place:charles-river; place:waltham; plein-air-acrylic; season:autumn; subj-place; subject:place; waltham; yellow
 art/fall_footbridge,artwork/fall_footbridge,jpg,reference-review,,src/utils/geoUtils.js:7,data/acrylic.json:96; data/plein-air-acrylic.json:54,acrylic; album:plein-air; artwork; autumn; boston-area; canvas; charles-river; en plein air; era-current; favorite; flag:favorite; green; new-england; orange; orient-landscape; period:mid; place:charles-river; plein-air-acrylic; season:autumn; subj-place; subject:place; yellow
-art/fathers-24_IN,artwork/fathers-24_IN,jpg,pending,,,,album:cards; card-inside; cards; holiday; stencil; style:stencil; summer
-art/fathers-24_v1,artwork/fathers-24_v1,jpg,pending,,,,album:cards; cards; holiday; stencil; style:stencil; summer
+art/fathers-24_IN,artwork/fathers-24_IN,jpg,renamed,,,,album:cards; card-inside; cards; holiday; stencil; style:stencil; summer
+art/fathers-24_v1,artwork/fathers-24_v1,jpg,renamed,,,,album:cards; cards; holiday; stencil; style:stencil; summer
 art/fathers-day-card-2012,artwork/fathers-day-card-2012,jpg,pending,,,,album:cards; artwork2; blue; cards; early-work; holiday; medium:watercolor-pencil; period:early; products; subj-place; subject:place; watercolor pencil
 art/ferry-beach_2017,artwork/ferry-beach_2017,jpg,reference-review,,src/utils/geoUtils.js:69,data/scenery.json:547,album:scenery; artwork2; beach; blue; era-recent; ferry-beach; landscape; maine; medium:watercolor; new-england; orient-landscape; paper; place:maine; pointillist; products; reality; scenery; scenery-loc; scenery-new; style:pointillist; subj-place; subject:place; summer; water; watercolor
 art/first_parish,artwork/first_parish,jpg,reference-review,,src/utils/geoUtils.js:5,data/acrylic.json:50; data/plein-air-acrylic.json:4; src/components/GeoView/GeoView.stories.js:10,acrylic; album:plein-air; artwork; autumn; blue; boston-area; en plein air; era-current; favorite; flag:favorite; green; orange; orient-landscape; panel; period:mid; place:waltham; plein-air-acrylic; red; season:autumn; subj-place; subject:place; waltham; yellow
@@ -76,8 +76,8 @@ art/midwinter,artwork/midwinter,jpg,reference-review,,src/config/albums.js:26; s
 art/migration_2014,artwork/migration_2014,jpg,pending,,,data/acrylic.json:932; data/scenery.json:389,acrylic; artwork2; autumn; blue; landscape; medium:watercolor; orange; orient-panoramic; panorama; paper; pastel; period:sabbatical; products; sabbatical; scenery; scenery-noloc; scenery-old; season:autumn; style:panorama; subj-place; subject:place; water; watercolor
 art/mit_sunset,artwork/mit_sunset,jpg,reference-review,,src/utils/geoUtils.js:36,data/acrylic.json:784; data/plein-air-acrylic.json:789,acrylic; album:plein-air; artwork; blue; boston-area; cambridge; canvas; charles-river; cityscape; downtown-boston; en plein air; era-current; for-print; for-sale; landscape; miniature; orient-landscape; period:mid; place:cambridge; place:charles-river; place:downtown-boston; plein-air-acrylic; products; reality; reflections; style:miniature; subj-place; subject:place; summer; sunset; water
 art/moody_st,artwork/moody_st,jpg,pending,,,,acrylic; album:plein-air; album:scenery; autumn; place:waltham; plein-air-acrylic; scenery-loc; scenery-new; season:autumn; subj-place; subject:place; waltham
-art/mothers-24,artwork/mothers-24,jpg,pending,,,,album:cards; card-front; cards; holiday; spring; stencil; style:stencil
-art/mothers-24_IN,artwork/mothers-24_IN,jpg,pending,,,,album:cards; card-inside; cards; holiday; spring; stencil; style:stencil
+art/mothers-24,artwork/mothers-24,jpg,alias-prepared,,,,album:cards; card-front; cards; holiday; spring; stencil; style:stencil
+art/mothers-24_IN,artwork/mothers-24_IN,jpg,alias-prepared,,,,album:cards; card-inside; cards; holiday; spring; stencil; style:stencil
 art/mothers-day-card-2012,artwork/mothers-day-card-2012,jpg,pending,,,,album:cards; artwork2; cards; early-work; holiday; medium:watercolor-pencil; paper; period:early; products; subj-flowers; subject:flowers; watercolor pencil
 art/mothers-day-card-2016,artwork/mothers-day-card-2016,jpg,pending,,,,album:cards; artwork2; cards; era-recent; holiday; medium:watercolor-pencil; products; subj-flowers; subject:flowers; watercolor pencil
 art/mt-hood-view,artwork/mt-hood-view,jpg,pending,,,,acrylic; album:plein-air; boston-area; era-melrose; favorite; flag:favorite; period:melrose; plein-air-acrylic; subj-place; subject:place; summer
@@ -96,8 +96,8 @@ art/raystown-lake_2014,artwork/raystown-lake_2014,unknown,pending,,,,
 art/rbg_flag,artwork/rbg_flag,jpg,reference-review,,src/config/albums.js:69,,colored-pencil; era-quarantine; medium:colored-pencil; period:quarantine; subj-politic
 art/rebel-24_COMP,artwork/rebel-24_COMP,jpg,pending,,,,album:cards; cards; stencil; style:stencil; subj-politic
 art/reflections_2012,artwork/reflections_2012,jpg,reference-review,,src/utils/geoUtils.js:61,data/scenery.json:296,artwork2; blue; landscape; medium:watercolor-pencil; new-england; paper; products; reality; reflections; scenery; scenery-old; subj-place; subject:place; summer; water; watercolor pencil
-art/resist-25_v1,artwork/resist-25_v1,jpg,pending,,,,album:cards; card-inside; cards; stencil; style:stencil; subj-politic
-art/resist-25_v2,artwork/resist-25_v2,jpg,pending,,,,album:cards; card-inside; cards; stencil; style:stencil; subj-politic
+art/resist-25_v1,artwork/resist-25_v1,jpg,alias-prepared,,,,album:cards; card-inside; cards; stencil; style:stencil; subj-politic
+art/resist-25_v2,artwork/resist-25_v2,jpg,alias-prepared,,,,album:cards; card-inside; cards; stencil; style:stencil; subj-politic
 art/riparian_balcony,artwork/riparian_balcony,jpg,reference-review,,src/config/filters.js:297; src/utils/geoUtils.js:28,data/acrylic.json:594; data/plein-air-acrylic.json:590,acrylic; album:plein-air; artwork; blue; boston-area; charles-river; en plein air; era-current; for-print; for-sale; green; landscape; orient-landscape; paper; period:mid; place:charles-river; place:waltham; plein-air-acrylic; products; reality; reflections; sold; subj-place; subject:place; summer; waltham; water
 art/salisbury-pond-2015,artwork/salisbury-pond-2015,jpg,reference-review,,src/utils/geoUtils.js:58,data/scenery.json:243,album:scenery; artwork2; era-recent; landscape; new-england; orient-landscape; paper; products; reality; reflections; scenery; scenery-loc; scenery-new; subj-place; subject:place; summer; water
 art/salisbury-pond_2011,artwork/salisbury-pond_2011,jpg,reference-review,,src/utils/geoUtils.js:60,data/scenery.json:279,artwork2; clay; landscape; medium:watercolor-pencil; new-england; panel; products; reality; reflections; scenery; scenery-old; subj-place; subject:place; summer; water; watercolor pencil
@@ -165,15 +165,15 @@ nfs/alicia-keys,artwork/alicia-keys,jpg,alias-prepared,,,,album:people; artwork;
 nfs/amazon_boy,artwork/amazon_boy,jpg,alias-prepared,,,,album:people; artwork; early-work; graphite; nfs; pencil; period:early; portrait; portrait-old; subj-people; subject:people
 nfs/amelia_2011,artwork/amelia_2011,jpg,reference-review,,src/config/filters.js:32,,album:illuminations; artwork; cust-family; illumination; nameplate; nominart; subj-animals; subject:animals
 nfs/amo_odi,artwork/amo_odi,jpg,collision,art/amo_odi,,,artwork; era-quarantine; graphite; period:quarantine; subj-religion; subj-text; subject:text
-nfs/ampersand-back,artwork/ampersand-back,jpg,pending,,,,album:cards; card-back; cards; era-quarantine; obscure-holiday; period:quarantine
-nfs/ampersand-front,artwork/ampersand-front,jpg,pending,,,,album:cards; album:scenery; card-front; cards; era-quarantine; obscure-holiday; period:quarantine; scenery-loc; scenery-new; subj-place; subject:place
+nfs/ampersand-back,artwork/ampersand-back,jpg,alias-prepared,,,,album:cards; card-back; cards; era-quarantine; obscure-holiday; period:quarantine
+nfs/ampersand-front,artwork/ampersand-front,jpg,alias-prepared,,,,album:cards; album:scenery; card-front; cards; era-quarantine; obscure-holiday; period:quarantine; scenery-loc; scenery-new; subj-place; subject:place
 nfs/amy_37671079846_o_ayc43q,artwork/amy_37671079846_o_ayc43q,jpg,alias-prepared,,,,album:nametag; artwork; nametag; nametag-bh; nominart
 nfs/ann-ross_38817391231_o_pnaw9b,artwork/ann-ross_38817391231_o_pnaw9b,jpg,alias-prepared,,,,album:nametag; artwork; nametag; nametag-fpw; nominart; subj-religion
 nfs/anne-l-kelly_2011,artwork/anne-l-kelly_2011,jpg,alias-prepared,,,,album:illuminations; artwork; cust-family; illumination; nameplate; nominart
 nfs/arsenal_front,artwork/arsenal_front,jpg,pending,,,,album:cards; album:scenery; artwork; card-front; cards; charles-river; era-quarantine; medium:watercolor; period:quarantine; place:charles-river; scenery-loc; scenery-new; watercolor
 nfs/autumn,artwork/autumn,jpg,pending,,,,artwork; autumn; medium:watercolor; orient-panoramic; panorama; period:sabbatical; pointillist; sabbatical; scenery-old; season:autumn; style:panorama; style:pointillist; subj-place; subject:place; watercolor
-nfs/aviation_back,artwork/aviation_back,jpg,pending,,,,album:cards; card-back; cards; era-quarantine; graphite; obscure-holiday; period:quarantine
-nfs/aviation_front,artwork/aviation_front,jpg,pending,,,,album:cards; album:scenery; card-front; cards; era-quarantine; medium:watercolor; obscure-holiday; period:quarantine; scenery-loc; scenery-new; subj-place; subject:place; summer; watercolor
+nfs/aviation_back,artwork/aviation_back,jpg,alias-prepared,,,,album:cards; card-back; cards; era-quarantine; graphite; obscure-holiday; period:quarantine
+nfs/aviation_front,artwork/aviation_front,jpg,alias-prepared,,,,album:cards; album:scenery; card-front; cards; era-quarantine; medium:watercolor; obscure-holiday; period:quarantine; scenery-loc; scenery-new; subj-place; subject:place; summer; watercolor
 nfs/azure,artwork/azure,jpg,pending,,,,colored-pencil; era-romantic; medium:colored-pencil; portrait-new; subj-people; subject:people
 nfs/back-cala_lily,artwork/back-cala_lily,jpg,pending,,,,album:cards; artwork; cant-imagine; card-back; card-front; cards; era-quarantine; medium:watercolor; obscure-holiday; period:quarantine; subj-flowers; subject:flowers; watercolor
 nfs/back-flower,artwork/back-flower,jpg,pending,,,,album:cards; artwork; cant-imagine; card-back; cards; era-quarantine; medium:watercolor; obscure-holiday; period:quarantine; subj-flowers; subject:flowers; watercolor
@@ -299,16 +299,16 @@ nfs/dragon_26804738026_o_knekc5,artwork/dragon_26804738026_o_knekc5,jpg,pending,
 nfs/drew_covergirl,artwork/drew_covergirl,jpg,pending,,,,album:people; artwork; early-work; graphite; nfs; pencil; period:early; portrait; portrait-old; subj-people; subject:people
 nfs/early_bridge_snow,artwork/early_bridge_snow,jpg,pending,,,,album:cards; album:scenery; card-front; cards; medium:watercolor; place:waltham; scenery-loc; scenery-new; subj-place; subject:place; waltham; watercolor; winter
 nfs/easter_26804538926_o_plyhvk,artwork/easter_26804538926_o_plyhvk,jpg,renamed,,,,album:archive; archive; artwork; nfs; period:sabbatical; sabbatical; subj-animals; subj-place; subject:animals; subject:place
-nfs/eclipse_front,artwork/eclipse_front,jpg,pending,,,,acrylic; album:cards; card-front; cards; stencil; style:stencil
-nfs/eclipse_inside,artwork/eclipse_inside,jpg,pending,,,,album:cards; card-inside; cards; era-fya; stencil; style:stencil
+nfs/eclipse_front,artwork/eclipse_front,jpg,alias-prepared,,,,acrylic; album:cards; card-front; cards; stencil; style:stencil
+nfs/eclipse_inside,artwork/eclipse_inside,jpg,alias-prepared,,,,album:cards; card-inside; cards; era-fya; stencil; style:stencil
 nfs/edith,artwork/edith,jpg,pending,,,,album:illuminations; gild; illumination; nameplate; nominart; style:gilt
 nfs/elisse-ghitelman_26749082048_o_dp0do2,artwork/elisse-ghitelman_26749082048_o_dp0do2,jpg,pending,,,,album:nametag; artwork; nametag; nametag-fpw; nominart
 nfs/emerald,artwork/emerald,jpg,pending,,,,era-romantic
 nfs/eminem,artwork/eminem,jpg,pending,,,,album:people; artwork; celebrity-portrait; early-work; pencil; period:early; portrait; portrait-old; subj-people; subject:people
 nfs/emma-stone,artwork/emma-stone,jpg,pending,,,,album:people; artwork; celebrity-portrait; early-work; pencil; period:early; portrait; portrait-old; subj-people; subject:people
 nfs/emrys_2011,artwork/emrys_2011,jpg,reference-review,,src/config/albums.js:48,,album:illuminations; artwork; cust-family; illumination; nameplate; nominart; subj-animals; subject:animals
-nfs/equality-back,artwork/equality-back,jpg,pending,,,,album:cards; card-back; cards; era-quarantine; graphite; obscure-holiday; period:quarantine; subj-politic
-nfs/equality-front,artwork/equality-front,jpg,pending,,,,album:cards; album:scenery; card-front; cards; era-quarantine; period:quarantine; scenery-loc; scenery-new; subj-place; subject:place
+nfs/equality-back,artwork/equality-back,jpg,alias-prepared,,,,album:cards; card-back; cards; era-quarantine; graphite; obscure-holiday; period:quarantine; subj-politic
+nfs/equality-front,artwork/equality-front,jpg,alias-prepared,,,,album:cards; album:scenery; card-front; cards; era-quarantine; period:quarantine; scenery-loc; scenery-new; subj-place; subject:place
 nfs/erica-remi_2018,artwork/erica-remi_2018,jpg,pending,,,,album:illuminations; artwork; cust-aane; illumination; nameplate; nominart; subj-place; subject:place
 nfs/erika-drezner_2011,artwork/erika-drezner_2011,jpg,pending,,,,album:illuminations; artwork; cust-aane; illumination; nameplate; nominart; subj-animals; subject:animals
 nfs/erin_2012,artwork/erin_2012,jpg,pending,,,,album:illuminations; artwork; cust-other; illumination; nameplate; nominart; subj-animals; subject:animals
@@ -367,14 +367,14 @@ nfs/honeybee_back,artwork/honeybee_back,jpg,pending,,,,album:cards; card-back; c
 nfs/honeybee_front,artwork/honeybee_front,jpg,pending,,,,album:cards; album:scenery; card-front; cards; era-quarantine; medium:watercolor; obscure-holiday; period:quarantine; scenery-loc; scenery-new; summer; watercolor
 nfs/hyacinth-rock,artwork/hyacinth-rock,jpg,pending,,,,acrylic; era-melrose; holiday; painted-rock; period:melrose; spring; style:painted-rock; subj-flowers; subj-religion; subject:flowers; winter; xmas
 nfs/illustrated,artwork/illustrated,jpg,pending,,,,aane; artwork; early-work; period:early
-nfs/inaug1-back,artwork/inaug1-back,jpg,pending,,,,album:cards; cant-imagine; card-front; cards; era-quarantine; medium:watercolor; period:quarantine; subj-politic; watercolor
-nfs/inaug1-front,artwork/inaug1-front,jpg,pending,,,,album:cards; card-front; cards; elsewhere; era-quarantine; medium:watercolor; period:quarantine; place:elsewhere; scenery-new; scenery-noloc; subj-place; subject:place; watercolor
-nfs/inaug2-back,artwork/inaug2-back,jpg,pending,,,,album:cards; cant-imagine; card-front; cards; era-quarantine; medium:watercolor; period:quarantine; subj-politic; watercolor
-nfs/inaug2-front,artwork/inaug2-front,jpg,pending,,,,album:cards; card-front; cards; elsewhere; era-quarantine; medium:watercolor; period:quarantine; place:elsewhere; scenery-new; scenery-noloc; subj-place; subject:place; watercolor
-nfs/inaug3-back,artwork/inaug3-back,jpg,pending,,,,album:cards; cant-imagine; card-front; cards; era-quarantine; medium:watercolor; period:quarantine; subj-politic; watercolor
-nfs/inaug3-front,artwork/inaug3-front,jpg,pending,,,,album:cards; card-front; cards; elsewhere; era-quarantine; medium:watercolor; period:quarantine; place:elsewhere; scenery-new; scenery-noloc; subj-place; subject:place; watercolor
-nfs/inaug4-back,artwork/inaug4-back,jpg,pending,,,,album:cards; cant-imagine; card-front; cards; era-quarantine; medium:watercolor; period:quarantine; subj-politic; watercolor
-nfs/inaug4-front,artwork/inaug4-front,jpg,pending,,,,album:cards; card-front; cards; elsewhere; era-quarantine; medium:watercolor; period:quarantine; place:elsewhere; scenery-new; scenery-noloc; subj-place; subject:place; watercolor
+nfs/inaug1-back,artwork/inaug1-back,jpg,alias-prepared,,,,album:cards; cant-imagine; card-front; cards; era-quarantine; medium:watercolor; period:quarantine; subj-politic; watercolor
+nfs/inaug1-front,artwork/inaug1-front,jpg,alias-prepared,,,,album:cards; card-front; cards; elsewhere; era-quarantine; medium:watercolor; period:quarantine; place:elsewhere; scenery-new; scenery-noloc; subj-place; subject:place; watercolor
+nfs/inaug2-back,artwork/inaug2-back,jpg,alias-prepared,,,,album:cards; cant-imagine; card-front; cards; era-quarantine; medium:watercolor; period:quarantine; subj-politic; watercolor
+nfs/inaug2-front,artwork/inaug2-front,jpg,alias-prepared,,,,album:cards; card-front; cards; elsewhere; era-quarantine; medium:watercolor; period:quarantine; place:elsewhere; scenery-new; scenery-noloc; subj-place; subject:place; watercolor
+nfs/inaug3-back,artwork/inaug3-back,jpg,alias-prepared,,,,album:cards; cant-imagine; card-front; cards; era-quarantine; medium:watercolor; period:quarantine; subj-politic; watercolor
+nfs/inaug3-front,artwork/inaug3-front,jpg,alias-prepared,,,,album:cards; card-front; cards; elsewhere; era-quarantine; medium:watercolor; period:quarantine; place:elsewhere; scenery-new; scenery-noloc; subj-place; subject:place; watercolor
+nfs/inaug4-back,artwork/inaug4-back,jpg,alias-prepared,,,,album:cards; cant-imagine; card-front; cards; era-quarantine; medium:watercolor; period:quarantine; subj-politic; watercolor
+nfs/inaug4-front,artwork/inaug4-front,jpg,alias-prepared,,,,album:cards; card-front; cards; elsewhere; era-quarantine; medium:watercolor; period:quarantine; place:elsewhere; scenery-new; scenery-noloc; subj-place; subject:place; watercolor
 nfs/iris,artwork/iris,jpg,pending,,,,album:illuminations; gild; illumination; nameplate; nominart; style:gilt
 nfs/iris_bd,artwork/iris_bd,jpg,pending,,,,album:cards; artwork; cards; colored-pencil; era-quarantine; holiday; medium:colored-pencil; period:quarantine; subj-flowers; subject:flowers
 nfs/iris_day1,artwork/iris_day1,jpg,pending,,,,album:cards; artwork; card-front; cards; era-quarantine; medium:watercolor; obscure-holiday; period:quarantine; subj-flowers; subject:flowers; watercolor

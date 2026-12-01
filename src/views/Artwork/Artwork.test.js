@@ -238,3 +238,52 @@ it('offers the gallery URL when the linked work is missing', async () => {
   expect(history.location.search).toBe('');
   expect(visibleWork()).toBe(works[0].public_id);
 });
+
+const pressArrow = (target, key, modifiers = {}) => {
+  act(() => {
+    target.dispatchEvent(new KeyboardEvent('keydown', {
+      key, bubbles: true, cancelable: true, ...modifiers
+    }));
+  });
+};
+
+it('navigates with arrow keys before the toolbar receives focus and only advances once on the toolbar', async () => {
+  fetchGallery.mockResolvedValue(works);
+  renderAt('/artwork/album/plein-air-acrylic');
+  await act(async () => {});
+
+  pressArrow(document.body, 'ArrowRight');
+  expect(visibleWork()).toBe(works[1].public_id);
+  expect(history.length).toBe(2);
+
+  const previous = container.querySelector('.image-detail button[title="Previous Image"]');
+  previous.focus();
+  pressArrow(previous, 'ArrowLeft');
+  expect(visibleWork()).toBe(works[0].public_id);
+  expect(history.length).toBe(3);
+});
+
+it('leaves modified shortcuts, editable fields and dialogs alone', async () => {
+  fetchGallery.mockResolvedValue(works);
+  renderAt('/artwork/album/plein-air-acrylic');
+  await act(async () => {});
+
+  pressArrow(document.body, 'ArrowRight', { altKey: true });
+  const input = document.createElement('input');
+  document.body.appendChild(input);
+  const dialog = document.createElement('div');
+  dialog.setAttribute('role', 'dialog');
+
+  try {
+    input.focus();
+    pressArrow(input, 'ArrowRight');
+    expect(history.length).toBe(1);
+
+    document.body.appendChild(dialog);
+    pressArrow(document.body, 'ArrowRight');
+    expect(history.length).toBe(1);
+  } finally {
+    dialog.remove();
+    input.remove();
+  }
+});

@@ -1,8 +1,9 @@
 import archiveAliases from './archive-image-aliases.json';
 import throughAWillow from './through-a-willow.json';
 import pride2024 from './pride-2024.json';
+import fathers2024 from './fathers-2024.json';
 
-const artworks = [throughAWillow, pride2024];
+const artworks = [throughAWillow, pride2024, fathers2024];
 const catalogByImage = new Map();
 
 for (const artwork of artworks) {

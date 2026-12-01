@@ -1,0 +1,32 @@
+{
+  "id": "fathers-2024",
+  "title": "Father’s Day 2024",
+  "description": {
+    "subjectAndComposition": [
+      "On the front, an adult and child stand side by side in a strip of grass, silhouetted against a sky that fades from bright yellow to pink and violet. The inside reads “Happy Fathers Day” on three lines, with the initial of each word set in a dark green square amid blue and turquoise flourishes."
+    ],
+    "visualStyle": [
+      "The front pairs bold black silhouettes with a mottled sky and a narrow paper border. The inside combines blackletter-style lettering, high-contrast initials, and flat ornamental shapes on cream paper."
+    ]
+  },
+  "images": [
+    {
+      "publicId": "art/fathers-24_v1",
+      "legacyPublicIds": [],
+      "role": "primary",
+      "order": 1,
+      "label": "Front",
+      "altText": "An adult and child stand silhouetted in grass against a yellow, pink, and violet sky.",
+      "watermark": false
+    },
+    {
+      "publicId": "art/fathers-24_IN",
+      "legacyPublicIds": [],
+      "role": "alternate",
+      "order": 2,
+      "label": "Inside",
+      "altText": "“Happy Fathers Day” in blackletter-style lettering with white initials in dark green squares and blue and turquoise flourishes.",
+      "watermark": false
+    }
+  ]
+}

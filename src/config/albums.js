@@ -63,14 +63,14 @@ export const albums = [
     "description": "Designs for various holidays and special occaisions",
     "sortField": '.year'
   },
-  // {
-  //   "name": "Stencils",
-  //   "tag": "stencils",
-  //   "thumbnail": "artwork/pride-24",
-  //   "description": "Mass-produced stencil artwork",
-  //   "sortField": ".completed",
-  //   "sortDir": "desc"
-  // },
+  {
+    "name": "Stencils",
+    "tag": "stencil",
+    "thumbnail": "artwork/pride-24",
+    "description": "Mass-produced stencil artwork",
+    "sortField": ".completed",
+    "sortDir": "desc"
+  },
   {
     "name": "Woke",
     "tag": "subj-politic",

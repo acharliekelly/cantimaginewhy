@@ -336,3 +336,18 @@ it.each(Object.entries(archiveAliases))(
     }
   }
 );
+
+it.each([
+  ['art/fathers-24_v1', 'silhouetted in grass'],
+  ['art/fathers-24_IN', 'blackletter-style lettering']
+])('shows the Father’s Day card description and face alt text for %s', async (publicId, alt) => {
+  fetchGallery.mockResolvedValue([{ public_id: publicId }]);
+  renderAt(`/artwork/album/cards?work=${encodeURIComponent(publicId)}`);
+  await act(async () => {});
+
+  expect(visibleWork()).toBe(publicId);
+  expect(container.querySelector('.image-detail img').alt).toContain(alt);
+  const details = container.querySelector('.image-info');
+  expect(details.textContent).toContain('Father’s Day 2024');
+  expect(details.textContent).toContain('an adult and child stand side by side');
+});

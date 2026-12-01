@@ -139,37 +139,37 @@ art/xmas-24,artwork/xmas-24,jpg,pending,,,,acrylic; album:cards; card-front; car
 nfs/11-linden-pl,artwork/11-linden-pl,jpg,reference-review,,src/utils/geoUtils.js:83,,artwork; en plein air; era-recent; medium:graphite; pencil; plein-air-graphite; sketch
 nfs/1705-mass-ave,artwork/1705-mass-ave,jpg,reference-review,,src/utils/geoUtils.js:82,,artwork; en plein air; era-recent; medium:graphite; pencil; plein-air-graphite; sketch
 nfs/17prom2,artwork/17prom2,unknown,pending,,,,
-nfs/17prom3,artwork/17prom3,jpg,pending,,,,album:people; artwork; early-work; graphite; nfs; pencil; period:early; portrait; portrait-old; subj-people; subject:people
-nfs/17prom4,artwork/17prom4,jpg,pending,,,,album:people; artwork; early-work; graphite; nfs; pencil; period:early; portrait; portrait-old; subj-people; subject:people
-nfs/20190930_170559_rebecca2,artwork/20190930_170559_rebecca2,jpg,pending,,,,album:nametag; artwork; nametag; nominart; subj-hobby; subject:hobby
-nfs/20190930_170636_rebecca1,artwork/20190930_170636_rebecca1,jpg,pending,,,,album:nametag; artwork; nametag; nametag-bh; nominart; subj-hobby; subject:hobby
+nfs/17prom3,artwork/17prom3,jpg,alias-prepared,,,,album:people; artwork; early-work; graphite; nfs; pencil; period:early; portrait; portrait-old; subj-people; subject:people
+nfs/17prom4,artwork/17prom4,jpg,alias-prepared,,,,album:people; artwork; early-work; graphite; nfs; pencil; period:early; portrait; portrait-old; subj-people; subject:people
+nfs/20190930_170559_rebecca2,artwork/20190930_170559_rebecca2,jpg,alias-prepared,,,,album:nametag; artwork; nametag; nominart; subj-hobby; subject:hobby
+nfs/20190930_170636_rebecca1,artwork/20190930_170636_rebecca1,jpg,alias-prepared,,,,album:nametag; artwork; nametag; nametag-bh; nominart; subj-hobby; subject:hobby
 nfs/21,artwork/21,jpg,pending,,,,album:cards; card-front; cards; medium:watercolor; watercolor
 nfs/31-parker-point,artwork/31-parker-point,jpg,reference-review,,src/utils/geoUtils.js:84,,artwork; en plein air; era-recent; medium:graphite; pencil; plein-air-graphite; sketch
 nfs/CS,artwork/CS,jpg,pending,,,,colored-pencil; era-melrose; eros; medium:colored-pencil; monogram; period:melrose; style:monogram; subj-text; subject:text
 nfs/JW,artwork/JW,jpg,pending,,,,era-melrose; julia-set; medium:watercolor-pencil; monogram; nominart; period:melrose; style:monogram; subj-text; subject:text; watercolor pencil
-nfs/Natalie_Portman_cosmo,artwork/Natalie_Portman_cosmo,jpg,pending,,,,album:people; artwork; early-work; graphite; nfs; pencil; period:early; portrait; portrait-old; subj-people; subject:people
-nfs/Olivia_Munn_maxim,artwork/Olivia_Munn_maxim,jpg,pending,,,,album:people; artwork; early-work; graphite; nfs; pencil; period:early; portrait; portrait-old; subj-people; subject:people
+nfs/Natalie_Portman_cosmo,artwork/Natalie_Portman_cosmo,jpg,alias-prepared,,,,album:people; artwork; early-work; graphite; nfs; pencil; period:early; portrait; portrait-old; subj-people; subject:people
+nfs/Olivia_Munn_maxim,artwork/Olivia_Munn_maxim,jpg,alias-prepared,,,,album:people; artwork; early-work; graphite; nfs; pencil; period:early; portrait; portrait-old; subj-people; subject:people
 nfs/a-mountain-rock,artwork/a-mountain-rock,jpg,pending,,,,monogram; painted-rock; style:monogram; style:painted-rock; subj-text; subject:text
 nfs/a-star-rock,artwork/a-star-rock,jpg,pending,,,,monogram; painted-rock; style:monogram; style:painted-rock; subj-text; subject:text
-nfs/abram-kelly-air_2012,artwork/abram-kelly-air_2012,jpg,pending,,,,album:illuminations; artwork; cust-aane; illumination; nameplate; nominart; subj-animals; subject:animals
-nfs/abram-kelly-earth_2012,artwork/abram-kelly-earth_2012,jpg,pending,,,,album:illuminations; artwork; cust-aane; illumination; nameplate; nominart; subj-animals; subject:animals
-nfs/abram-kelly-fire_2011,artwork/abram-kelly-fire_2011,jpg,pending,,,,album:illuminations; artwork; cust-aane; illumination; nameplate; nominart; subj-animals; subject:animals
-nfs/abram-kelly-water_2011,artwork/abram-kelly-water_2011,jpg,pending,,,,album:illuminations; artwork; cust-aane; illumination; nameplate; nominart; subj-animals; subject:animals
+nfs/abram-kelly-air_2012,artwork/abram-kelly-air_2012,jpg,alias-prepared,,,,album:illuminations; artwork; cust-aane; illumination; nameplate; nominart; subj-animals; subject:animals
+nfs/abram-kelly-earth_2012,artwork/abram-kelly-earth_2012,jpg,alias-prepared,,,,album:illuminations; artwork; cust-aane; illumination; nameplate; nominart; subj-animals; subject:animals
+nfs/abram-kelly-fire_2011,artwork/abram-kelly-fire_2011,jpg,alias-prepared,,,,album:illuminations; artwork; cust-aane; illumination; nameplate; nominart; subj-animals; subject:animals
+nfs/abram-kelly-water_2011,artwork/abram-kelly-water_2011,jpg,alias-prepared,,,,album:illuminations; artwork; cust-aane; illumination; nameplate; nominart; subj-animals; subject:animals
 nfs/acadia_rock,artwork/acadia_rock,jpg,pending,,,,acrylic; era-quarantine; painted-rock; period:quarantine; style:painted-rock; subj-place; subject:place
 nfs/ace,artwork/ace,jpg,pending,,,,album:cards; artwork; cards; era-quarantine; medium:watercolor; monogram; nominart; obscure-holiday; period:quarantine; style:monogram; subj-text; subject:text; watercolor
 nfs/ak-blue-heart-monogram,artwork/ak-blue-heart-monogram,jpg,pending,,,data/monogram.json:268,ak; artwork; image-intersect; monogram; monogram-ak; nominart; style:monogram; subj-text; subject:text
 nfs/ak-knotwork-butterfly-monogram,artwork/ak-knotwork-butterfly-monogram,jpg,pending,,,data/monogram.json:192,ak; artwork; image-intersect; monogram; monogram-ak; style:monogram; subj-text; subject:text
 nfs/ak_26805427586_o_a4ragv,artwork/ak_26805427586_o_a4ragv,jpg,pending,,,data/monogram.json:277,album:archive; archive; artwork; image-intersect; monogram-ak; nfs; pencil; period:sabbatical; sabbatical
-nfs/alexa-duane_32220497418_o_jd2moo,artwork/alexa-duane_32220497418_o_jd2moo,jpg,pending,,,,album:nametag; artwork; nametag; nametag-fpw; nominart
-nfs/alicia-keys,artwork/alicia-keys,jpg,pending,,,,album:people; artwork; celebrity-portrait; era-learning; pencil; portrait; portrait-old; subj-people; subject:people
-nfs/amazon_boy,artwork/amazon_boy,jpg,pending,,,,album:people; artwork; early-work; graphite; nfs; pencil; period:early; portrait; portrait-old; subj-people; subject:people
+nfs/alexa-duane_32220497418_o_jd2moo,artwork/alexa-duane_32220497418_o_jd2moo,jpg,alias-prepared,,,,album:nametag; artwork; nametag; nametag-fpw; nominart
+nfs/alicia-keys,artwork/alicia-keys,jpg,alias-prepared,,,,album:people; artwork; celebrity-portrait; era-learning; pencil; portrait; portrait-old; subj-people; subject:people
+nfs/amazon_boy,artwork/amazon_boy,jpg,alias-prepared,,,,album:people; artwork; early-work; graphite; nfs; pencil; period:early; portrait; portrait-old; subj-people; subject:people
 nfs/amelia_2011,artwork/amelia_2011,jpg,reference-review,,src/config/filters.js:32,,album:illuminations; artwork; cust-family; illumination; nameplate; nominart; subj-animals; subject:animals
 nfs/amo_odi,artwork/amo_odi,jpg,collision,art/amo_odi,,,artwork; era-quarantine; graphite; period:quarantine; subj-religion; subj-text; subject:text
 nfs/ampersand-back,artwork/ampersand-back,jpg,pending,,,,album:cards; card-back; cards; era-quarantine; obscure-holiday; period:quarantine
 nfs/ampersand-front,artwork/ampersand-front,jpg,pending,,,,album:cards; album:scenery; card-front; cards; era-quarantine; obscure-holiday; period:quarantine; scenery-loc; scenery-new; subj-place; subject:place
-nfs/amy_37671079846_o_ayc43q,artwork/amy_37671079846_o_ayc43q,jpg,pending,,,,album:nametag; artwork; nametag; nametag-bh; nominart
-nfs/ann-ross_38817391231_o_pnaw9b,artwork/ann-ross_38817391231_o_pnaw9b,jpg,pending,,,,album:nametag; artwork; nametag; nametag-fpw; nominart; subj-religion
-nfs/anne-l-kelly_2011,artwork/anne-l-kelly_2011,jpg,pending,,,,album:illuminations; artwork; cust-family; illumination; nameplate; nominart
+nfs/amy_37671079846_o_ayc43q,artwork/amy_37671079846_o_ayc43q,jpg,alias-prepared,,,,album:nametag; artwork; nametag; nametag-bh; nominart
+nfs/ann-ross_38817391231_o_pnaw9b,artwork/ann-ross_38817391231_o_pnaw9b,jpg,alias-prepared,,,,album:nametag; artwork; nametag; nametag-fpw; nominart; subj-religion
+nfs/anne-l-kelly_2011,artwork/anne-l-kelly_2011,jpg,alias-prepared,,,,album:illuminations; artwork; cust-family; illumination; nameplate; nominart
 nfs/arsenal_front,artwork/arsenal_front,jpg,pending,,,,album:cards; album:scenery; artwork; card-front; cards; charles-river; era-quarantine; medium:watercolor; period:quarantine; place:charles-river; scenery-loc; scenery-new; watercolor
 nfs/autumn,artwork/autumn,jpg,pending,,,,artwork; autumn; medium:watercolor; orient-panoramic; panorama; period:sabbatical; pointillist; sabbatical; scenery-old; season:autumn; style:panorama; style:pointillist; subj-place; subject:place; watercolor
 nfs/aviation_back,artwork/aviation_back,jpg,pending,,,,album:cards; card-back; cards; era-quarantine; graphite; obscure-holiday; period:quarantine
@@ -181,10 +181,10 @@ nfs/back-horn_triskelion,artwork/back-horn_triskelion,jpg,pending,,,,album:cards
 nfs/back-pink_flower,artwork/back-pink_flower,jpg,reference-review,,src/config/filters.js:39,,album:cards; artwork; cant-imagine; card-back; cards; era-quarantine; medium:watercolor; obscure-holiday; period:quarantine; subj-flowers; subject:flowers; watercolor
 nfs/back-rebel_alliance,artwork/back-rebel_alliance,jpg,pending,,,,album:cards; artwork; cant-imagine; card-back; cards; era-quarantine; medium:watercolor; obscure-holiday; period:quarantine; subj-text; subject:text; watercolor
 nfs/back-strawberry,artwork/back-strawberry,jpg,pending,,,,album:cards; artwork; cant-imagine; card-back; cards; era-quarantine; medium:watercolor; obscure-holiday; period:quarantine; subj-text; subject:text; watercolor
-nfs/barry-stearns-3_45928702021_o_ssd3fl,artwork/barry-stearns-3_45928702021_o_ssd3fl,jpg,pending,,,,album:nametag; artwork; nametag; nametag-fpw; nominart; subj-religion
+nfs/barry-stearns-3_45928702021_o_ssd3fl,artwork/barry-stearns-3_45928702021_o_ssd3fl,jpg,alias-prepared,,,,album:nametag; artwork; nametag; nametag-fpw; nominart; subj-religion
 nfs/bars_31279175312_o_atc1er,artwork/bars_31279175312_o_atc1er,jpg,pending,,,data/monogram.json:303,album:archive; archive; artwork; image-intersect; medium:watercolor; monogram-ak; nfs; period:sabbatical; sabbatical; watercolor
 nfs/bd_card,artwork/bd_card,jpg,pending,,,,artwork; watchmen
-nfs/bekan-knox_2011,artwork/bekan-knox_2011,jpg,pending,,,,album:illuminations; artwork; cust-aane; illumination; nameplate; nominart; subj-animals; subject:animals
+nfs/bekan-knox_2011,artwork/bekan-knox_2011,jpg,alias-prepared,,,,album:illuminations; artwork; cust-aane; illumination; nameplate; nominart; subj-animals; subject:animals
 nfs/bethlehem1-back,artwork/bethlehem1-back,jpg,pending,,,,album:cards; cant-imagine; card-back; cards; era-quarantine; holiday; medium:watercolor; period:quarantine; watercolor
 nfs/bethlehem2-back,artwork/bethlehem2-back,jpg,pending,,,,album:cards; cant-imagine; card-back; cards; era-quarantine; holiday; medium:watercolor; period:quarantine; watercolor
 nfs/bethlehem_21,artwork/bethlehem_21,jpg,pending,,,,acrylic; era-melrose; holiday; period:melrose; subj-religion; winter; xmas
@@ -245,8 +245,8 @@ nfs/charlie-kelly-8_43690317605_o_foesf4,artwork/charlie-kelly-8_43690317605_o_f
 nfs/charlie-kelly-9_45928703321_o_xh9mlo,artwork/charlie-kelly-9_45928703321_o_xh9mlo,jpg,pending,,,,album:nametag; artwork; nametag; nametag-fpw; nominart; subj-religion
 nfs/christian-science-plaza,artwork/christian-science-plaza,jpg,reference-review,,src/config/filters.js:269; src/utils/geoUtils.js:87,,artwork; en plein air; era-recent; medium:graphite; pencil; plein-air-graphite; sketch; subj-religion
 nfs/christina-ricci,artwork/christina-ricci,jpg,pending,,,,album:people; artwork; celebrity-portrait; early-work; pencil; period:early; portrait; portrait-old; subj-people; subject:people
-nfs/christmas-ribbons_26804738186_o_zzvdjx,artwork/christmas-ribbons_26804738186_o_zzvdjx,jpg,alias-prepared,,,,album:archive; archive; artwork; era-learning; medium:watercolor-pencil; nfs; subj-abstract; watercolor pencil
-nfs/circle_26745185452_o_aafxse,artwork/circle_26745185452_o_aafxse,jpg,alias-prepared,,,,album:archive; archive; artwork; era-learning; nfs; subj-abstract
+nfs/christmas-ribbons_26804738186_o_zzvdjx,artwork/christmas-ribbons_26804738186_o_zzvdjx,jpg,renamed,,,,album:archive; archive; artwork; era-learning; medium:watercolor-pencil; nfs; subj-abstract; watercolor pencil
+nfs/circle_26745185452_o_aafxse,artwork/circle_26745185452_o_aafxse,jpg,renamed,,,,album:archive; archive; artwork; era-learning; nfs; subj-abstract
 nfs/ck-rhomboid-color_monogram,artwork/ck-rhomboid-color_monogram,jpg,pending,,,data/monogram.json:21,artwork; era-recent; logo; medium:watercolor; monogram; monogram-ck; nominart; style:monogram; subj-text; subject:text; watercolor
 nfs/ck-square,artwork/ck-square,jpg,pending,,,data/monogram.json:237,artwork; era-recent; letter-intersect; medium:watercolor; monogram; monogram-ck; nominart; style:monogram; subj-text; subject:text; watercolor
 nfs/ck-tulip-6,artwork/ck-tulip-6,jpg,pending,,,,card-back; monogram; monogram-ck; style:monogram; subj-text; subject:text
@@ -276,7 +276,7 @@ nfs/cs5,artwork/cs5,jpg,pending,,,,card-back; monogram; monogram-cs; style:monog
 nfs/cynthia-salamanis_46801438985_o_wdeyhj,artwork/cynthia-salamanis_46801438985_o_wdeyhj,jpg,pending,,,,album:nametag; artwork; nametag; nametag-fpw; nominart; subj-religion
 nfs/daffodil_back,artwork/daffodil_back,jpg,pending,,,,album:cards; card-back; cards; era-quarantine; medium:watercolor; obscure-holiday; period:quarantine; subj-flowers; subject:flowers; summer; watercolor
 nfs/daffodil_front,artwork/daffodil_front,jpg,pending,,,,album:cards; album:scenery; card-front; cards; downtown-boston; era-quarantine; medium:watercolor; obscure-holiday; period:quarantine; place:downtown-boston; scenery-loc; scenery-new; summer; watercolor
-nfs/dahlias,artwork/dahlias,jpg,alias-prepared,,,,album:archive; archive; artwork; era-learning; medium:watercolor-pencil; subj-flowers; subject:flowers; watercolor pencil
+nfs/dahlias,artwork/dahlias,jpg,renamed,,,,album:archive; archive; artwork; era-learning; medium:watercolor-pencil; subj-flowers; subject:flowers; watercolor pencil
 nfs/dan-dehainaut_26749082208_o_qcfvar,artwork/dan-dehainaut_26749082208_o_qcfvar,jpg,pending,,,,album:nametag; artwork; nametag; nametag-fpw; nominart; subj-hobby; subject:hobby
 nfs/dan-taylor-2_26749082108_o_dyjpgz,artwork/dan-taylor-2_26749082108_o_dyjpgz,jpg,pending,,,,album:nametag; artwork; nametag; nametag-fpw; nominart; subj-religion
 nfs/dania_2011,artwork/dania_2011,jpg,pending,,,,album:illuminations; artwork; cust-aane; illumination; nameplate; nominart; subj-flowers; subject:flowers
@@ -285,7 +285,7 @@ nfs/darryl-simpson_2011,artwork/darryl-simpson_2011,jpg,pending,,,,album:illumin
 nfs/davis-sq-rite-aid,artwork/davis-sq-rite-aid,jpg,reference-review,,src/utils/geoUtils.js:88,,artwork; en plein air; era-recent; medium:graphite; pencil; plein-air-graphite; sketch
 nfs/davis-square,artwork/davis-square,jpg,reference-review,,src/utils/geoUtils.js:91,,artwork; en plein air; era-recent; medium:graphite; pencil; plein-air-graphite; sketch
 nfs/davis-t,artwork/davis-t,jpg,reference-review,,src/utils/geoUtils.js:92,,artwork; en plein air; era-recent; medium:graphite; pencil; plein-air-graphite; sketch
-nfs/daylilly,artwork/daylilly,jpg,alias-prepared,,,,album:archive; archive; artwork; era-learning; pencil; subj-flowers; subject:flowers
+nfs/daylilly,artwork/daylilly,jpg,renamed,,,,album:archive; archive; artwork; era-learning; pencil; subj-flowers; subject:flowers
 nfs/deb-jose_37814612764_o_xxzch0,artwork/deb-jose_37814612764_o_xxzch0,jpg,pending,,,,album:nametag; artwork; nametag; nametag-fpw; nominart; subj-religion
 nfs/debbie-curtiss_2018,artwork/debbie-curtiss_2018,jpg,pending,,,,album:illuminations; artwork; cust-aane; illumination; nameplate; nominart; subj-hobby; subject:hobby
 nfs/deer,artwork/deer,jpg,pending,,,,artwork; colored-pencil; medium:colored-pencil; pencil; period:sabbatical; sabbatical; scenery-old; subj-animals; subj-place; subject:animals; subject:place
@@ -298,7 +298,7 @@ nfs/dove_hands2,artwork/dove_hands2,jpg,pending,,,,artwork; era-quarantine; grap
 nfs/dragon_26804738026_o_knekc5,artwork/dragon_26804738026_o_knekc5,jpg,pending,,,,artwork; early-work; knotwork; nfs; period:early; style:knotwork; subj-abstract; woven
 nfs/drew_covergirl,artwork/drew_covergirl,jpg,pending,,,,album:people; artwork; early-work; graphite; nfs; pencil; period:early; portrait; portrait-old; subj-people; subject:people
 nfs/early_bridge_snow,artwork/early_bridge_snow,jpg,pending,,,,album:cards; album:scenery; card-front; cards; medium:watercolor; place:waltham; scenery-loc; scenery-new; subj-place; subject:place; waltham; watercolor; winter
-nfs/easter_26804538926_o_plyhvk,artwork/easter_26804538926_o_plyhvk,jpg,alias-prepared,,,,album:archive; archive; artwork; nfs; period:sabbatical; sabbatical; subj-animals; subj-place; subject:animals; subject:place
+nfs/easter_26804538926_o_plyhvk,artwork/easter_26804538926_o_plyhvk,jpg,renamed,,,,album:archive; archive; artwork; nfs; period:sabbatical; sabbatical; subj-animals; subj-place; subject:animals; subject:place
 nfs/eclipse_front,artwork/eclipse_front,jpg,pending,,,,acrylic; album:cards; card-front; cards; stencil; style:stencil
 nfs/eclipse_inside,artwork/eclipse_inside,jpg,pending,,,,album:cards; card-inside; cards; era-fya; stencil; style:stencil
 nfs/edith,artwork/edith,jpg,pending,,,,album:illuminations; gild; illumination; nameplate; nominart; style:gilt
@@ -327,7 +327,7 @@ nfs/floral_30421257486_o_lshuyg,artwork/floral_30421257486_o_lshuyg,jpg,pending,
 nfs/four,artwork/four,jpg,pending,,,,aane; artwork; early-work; period:early
 nfs/frank-medlar_2018,artwork/frank-medlar_2018,jpg,pending,,,,album:illuminations; artwork; cust-aane; illumination; nameplate; nominart; subj-hobby; subject:hobby
 nfs/friday_group,artwork/friday_group,jpg,pending,,,,
-nfs/garden,artwork/garden,jpg,alias-prepared,,,,album:archive; archive; artwork; early-work; medium:watercolor-pencil; period:early; subj-flowers; subject:flowers; watercolor pencil
+nfs/garden,artwork/garden,jpg,renamed,,,,album:archive; archive; artwork; early-work; medium:watercolor-pencil; period:early; subj-flowers; subject:flowers; watercolor pencil
 nfs/garden_buddha,artwork/garden_buddha,jpg,pending,,,,album:cards; artwork; card-front; cards; era-quarantine; holiday; medium:watercolor; obscure-holiday; period:quarantine; subj-flowers; subj-religion; subject:flowers; watercolor
 nfs/genser_xmas,artwork/genser_xmas,jpg,pending,,,,album:cards; cant-imagine; card-back; cards; era-quarantine; holiday; medium:watercolor; period:quarantine; watercolor
 nfs/gild-d,artwork/gild-d,jpg,pending,,,,card-front; era-melrose; gild; monogram; period:melrose; style:gilt; style:monogram; subj-text; subject:text
@@ -362,7 +362,7 @@ nfs/hdon_cma_church,artwork/hdon_cma_church,jpg,pending,,,,album:cards; album:sc
 nfs/heart_26804737926_o_sig35e,artwork/heart_26804737926_o_sig35e,jpg,pending,,,,artwork; early-work; holiday; knotwork; nfs; period:early; style:knotwork; subj-abstract; valentines; woven
 nfs/heat,artwork/heat,jpg,pending,,,,aane; artwork; early-work; period:early
 nfs/herter-park,artwork/herter-park,jpg,reference-review,,src/utils/geoUtils.js:89,,artwork; en plein air; era-recent; medium:graphite; pencil; plein-air-graphite; sketch
-nfs/holly,artwork/holly,jpg,alias-prepared,,,,album:archive; archive; artwork; early-work; pencil; period:early; subj-flowers; subject:flowers
+nfs/holly,artwork/holly,jpg,renamed,,,,album:archive; archive; artwork; early-work; pencil; period:early; subj-flowers; subject:flowers
 nfs/honeybee_back,artwork/honeybee_back,jpg,pending,,,,album:cards; card-back; cards; era-quarantine; medium:watercolor; obscure-holiday; period:quarantine; subj-animals; subject:animals; summer; watercolor
 nfs/honeybee_front,artwork/honeybee_front,jpg,pending,,,,album:cards; album:scenery; card-front; cards; era-quarantine; medium:watercolor; obscure-holiday; period:quarantine; scenery-loc; scenery-new; summer; watercolor
 nfs/hyacinth-rock,artwork/hyacinth-rock,jpg,pending,,,,acrylic; era-melrose; holiday; painted-rock; period:melrose; spring; style:painted-rock; subj-flowers; subj-religion; subject:flowers; winter; xmas
@@ -379,8 +379,8 @@ nfs/iris,artwork/iris,jpg,pending,,,,album:illuminations; gild; illumination; na
 nfs/iris_bd,artwork/iris_bd,jpg,pending,,,,album:cards; artwork; cards; colored-pencil; era-quarantine; holiday; medium:colored-pencil; period:quarantine; subj-flowers; subject:flowers
 nfs/iris_day1,artwork/iris_day1,jpg,pending,,,,album:cards; artwork; card-front; cards; era-quarantine; medium:watercolor; obscure-holiday; period:quarantine; subj-flowers; subject:flowers; watercolor
 nfs/iris_day2,artwork/iris_day2,jpg,pending,,,,album:cards; artwork; card-front; cards; era-quarantine; medium:watercolor; obscure-holiday; period:quarantine; subj-flowers; subject:flowers; watercolor
-nfs/irish-i_26566152020_o_hb1ikr,artwork/irish-i_26566152020_o_hb1ikr,jpg,alias-prepared,,,,album:archive; archive; artwork; early-work; nfs; period:early; stpatricks; subj-abstract
-nfs/irish-ii_26745184892_o_dy3iv7,artwork/irish-ii_26745184892_o_dy3iv7,jpg,alias-prepared,,,,album:archive; archive; artwork; early-work; holiday; nfs; period:early; stpatricks; subj-abstract
+nfs/irish-i_26566152020_o_hb1ikr,artwork/irish-i_26566152020_o_hb1ikr,jpg,renamed,,,,album:archive; archive; artwork; early-work; nfs; period:early; stpatricks; subj-abstract
+nfs/irish-ii_26745184892_o_dy3iv7,artwork/irish-ii_26745184892_o_dy3iv7,jpg,renamed,,,,album:archive; archive; artwork; early-work; holiday; nfs; period:early; stpatricks; subj-abstract
 nfs/ivy,artwork/ivy,jpg,pending,,,,aane; artwork; early-work; period:early
 nfs/ivy_31279175282_o_aay6wb,artwork/ivy_31279175282_o_aay6wb,jpg,pending,,,data/monogram.json:201,album:archive; archive; artwork; era-learning; image-intersect; monogram; monogram-ak; nfs; nominart; pencil; style:monogram; subj-text; subject:text
 nfs/jackolantern-back,artwork/jackolantern-back,jpg,pending,,,,album:cards; cant-imagine; card-back; cards; era-quarantine; holiday; medium:watercolor; period:quarantine; subj-flowers; subject:flowers; watercolor
@@ -410,7 +410,7 @@ nfs/kelly-genois_2011,artwork/kelly-genois_2011,jpg,pending,,,,album:illuminatio
 nfs/kelly-urban_2018,artwork/kelly-urban_2018,jpg,pending,,,,album:illuminations; artwork; cust-aane; illumination; nameplate; nominart; subj-hobby; subject:hobby
 nfs/kh2,artwork/kh2,jpg,pending,,,,era-quarantine; graphite; period:quarantine; portrait-new; subj-politic
 nfs/kim-wutkiewicz_2015,artwork/kim-wutkiewicz_2015,jpg,pending,,,,album:illuminations; artwork; cust-aane; illumination; medium:watercolor-pencil; nameplate; nominart; subj-hobby; subject:hobby; watercolor pencil
-nfs/knot-i_26745185302_o_dv4grc,artwork/knot-i_26745185302_o_dv4grc,jpg,alias-prepared,,,,album:archive; archive; artwork; era-learning; nfs; pencil; subj-abstract
+nfs/knot-i_26745185302_o_dv4grc,artwork/knot-i_26745185302_o_dv4grc,jpg,renamed,,,,album:archive; archive; artwork; era-learning; nfs; pencil; subj-abstract
 nfs/knot-ii_26566151920_o_ohhnvl,artwork/knot-ii_26566151920_o_ohhnvl,jpg,pending,,,,artwork; era-learning; knotwork; nfs; style:knotwork; subj-abstract; woven
 nfs/knot-iii_26745185232_o_d7fkfa,artwork/knot-iii_26745185232_o_d7fkfa,jpg,pending,,,,artwork; era-learning; knotwork; nfs; style:knotwork; subj-abstract; woven
 nfs/knots,artwork/knots,jpg,pending,,,,aane; artwork; early-work; period:early
@@ -451,7 +451,7 @@ nfs/lewis-wharf,artwork/lewis-wharf,jpg,reference-review,,src/utils/geoUtils.js:
 nfs/lf_graphite,artwork/lf_graphite,jpg,pending,,,data/monogram.json:149,artwork; monogram; nominart; style:monogram; subj-text; subject:text
 nfs/lil-jon,artwork/lil-jon,jpg,pending,,,,album:people; artwork; celebrity-portrait; early-work; pencil; period:early; portrait; portrait-old; subj-people; subject:people
 nfs/lilac,artwork/lilac,jpg,pending,,,,album:cards; artwork; card-front; cards; era-quarantine; medium:watercolor; obscure-holiday; period:quarantine; subj-flowers; subject:flowers; watercolor
-nfs/lillies,artwork/lillies,jpg,alias-prepared,,,,album:archive; archive; artwork; era-learning; medium:watercolor-pencil; subj-flowers; subject:flowers; watercolor pencil
+nfs/lillies,artwork/lillies,jpg,renamed,,,,album:archive; archive; artwork; era-learning; medium:watercolor-pencil; subj-flowers; subject:flowers; watercolor pencil
 nfs/llamas,artwork/llamas,jpg,pending,,,,artwork; colored-pencil; medium:colored-pencil; orient-panoramic; panorama; pencil; period:sabbatical; sabbatical; scenery-old; style:panorama; subj-animals; subj-place; subject:animals; subject:place
 nfs/longfellow-bridge,artwork/longfellow-bridge,jpg,reference-review,,src/utils/geoUtils.js:93,,artwork; en plein air; era-recent; medium:graphite; pencil; plein-air-graphite; sketch
 nfs/losers,artwork/losers,jpg,pending,,,,era-quarantine; period:quarantine; subj-politic
@@ -485,7 +485,7 @@ nfs/maxim3,artwork/maxim3,jpg,pending,,,,album:people; artwork; early-work; grap
 nfs/may4-2024_front,artwork/may4-2024_front,jpg,pending,,,,acrylic; album:cards; card-front; cards; stencil; style:stencil
 nfs/may_4th,artwork/may_4th,jpg,pending,,,,album:cards; artwork; card-front; cards; era-quarantine; medium:watercolor; obscure-holiday; period:quarantine; watercolor
 nfs/may_fourth_xwing,artwork/may_fourth_xwing,jpg,pending,,,,album:cards; card-front; cards; holiday; medium:watercolor; watercolor
-nfs/mbta,artwork/mbta,jpg,alias-prepared,,,,album:archive; archive; artwork; medium:watercolor-pencil; nfs; obscure-holiday; watercolor pencil
+nfs/mbta,artwork/mbta,jpg,renamed,,,,album:archive; archive; artwork; medium:watercolor-pencil; nfs; obscure-holiday; watercolor pencil
 nfs/mem_dr_nov,artwork/mem_dr_nov,jpg,pending,,,,album:cards; album:scenery; artwork; autumn; card-front; cards; medium:watercolor; obscure-holiday; scenery-loc; scenery-new; season:autumn; subj-place; subject:place; watercolor
 nfs/metallic,artwork/metallic,jpg,pending,,,,aane; artwork; early-work; period:early
 nfs/metro_state_hosp_frontview-front,artwork/metro_state_hosp_frontview-front,jpg,pending,,,,album:cards; album:scenery; autumn; card-front; cards; era-quarantine; holiday; landscape; medium:watercolor; period:quarantine; place:waltham; scenery-loc; scenery-new; season:autumn; subj-place; subject:place; waltham; watercolor
@@ -521,7 +521,7 @@ nfs/name_paul,artwork/name_paul,jpg,pending,,,,album:illuminations; illumination
 nfs/nancy-amstutz_34457093543_o_qc1smn,artwork/nancy-amstutz_34457093543_o_qc1smn,jpg,pending,,,,album:nametag; artwork; nametag; nametag-fpw; nominart; subj-religion
 nfs/nancy-lawrence_33407045062_o_dbr95t,artwork/nancy-lawrence_33407045062_o_dbr95t,jpg,pending,,,,album:nametag; artwork; nametag; nametag-fpw; nominart; subj-religion
 nfs/nataliya-poto_2011,artwork/nataliya-poto_2011,jpg,pending,,,,album:illuminations; artwork; cust-aane; illumination; nameplate; nominart; subj-flowers; subject:flowers
-nfs/nativity,artwork/nativity,jpg,alias-prepared,,,,album:archive; archive; artwork; era-learning; pencil; subj-religion
+nfs/nativity,artwork/nativity,jpg,renamed,,,,album:archive; archive; artwork; era-learning; pencil; subj-religion
 nfs/nick-gallop_2017,artwork/nick-gallop_2017,jpg,pending,,,,album:illuminations; artwork; cust-aane; illumination; nameplate; nominart; subj-hobby; subject:hobby
 nfs/nick-haslam_2018,artwork/nick-haslam_2018,jpg,pending,,,,album:illuminations; artwork; cust-aane; illumination; nameplate; nominart; subj-place; subject:place
 nfs/nicole_miller_nylon,artwork/nicole_miller_nylon,jpg,pending,,,,album:people; artwork; early-work; medium:watercolor; nfs; period:early; portrait; portrait-old; subj-people; subject:people; watercolor
@@ -540,9 +540,9 @@ nfs/olivia-munn,artwork/olivia-munn,jpg,pending,,,,album:people; artwork; celebr
 nfs/olivia-wilde,artwork/olivia-wilde,jpg,pending,,,,album:people; artwork; celebrity-portrait; early-work; pencil; period:early; portrait; portrait-old; subj-people; subject:people
 nfs/orangerie,artwork/orangerie,jpg,reference-review,,src/config/filters.js:250,,album:archive; archive; artwork; early-work; pencil; period:early; subj-flowers; subject:flowers
 nfs/orchids,artwork/orchids,jpg,pending,,,,album:cards; card-front; cards; holiday; medium:watercolor-pencil; subj-flowers; subject:flowers; watercolor pencil
-nfs/owl,artwork/owl,jpg,alias-prepared,,,,acrylic; album:archive; archive; era-melrose; period:melrose; subj-animals; subject:animals; winter
+nfs/owl,artwork/owl,jpg,renamed,,,,acrylic; album:archive; archive; era-melrose; period:melrose; subj-animals; subject:animals; winter
 nfs/pa_woods,artwork/pa_woods,jpg,pending,,,,album:cards; autumn; card-front; cards; medium:watercolor; scenery-new; scenery-noloc; season:autumn; watercolor
-nfs/paperclip_26745185322_o_sac8xg,artwork/paperclip_26745185322_o_sac8xg,jpg,alias-prepared,,,,album:archive; archive; artwork; era-learning; nfs; subj-abstract
+nfs/paperclip_26745185322_o_sac8xg,artwork/paperclip_26745185322_o_sac8xg,jpg,renamed,,,,album:archive; archive; artwork; era-learning; nfs; subj-abstract
 nfs/parker-point,artwork/parker-point,jpg,pending,,,,artwork; colored-pencil; medium:colored-pencil; pencil; period:sabbatical; sabbatical; scenery-old; style:triptych; subj-place; subject:place; summer; triptych
 nfs/pat-lash_37814612654_o_u7d5w4,artwork/pat-lash_37814612654_o_u7d5w4,jpg,pending,,,,album:nametag; artwork; nametag; nametag-fpw; nominart; subj-animals; subject:animals
 nfs/patty_23866131788_o_hatmpk,artwork/patty_23866131788_o_hatmpk,jpg,pending,,,,album:nametag; artwork; nametag; nametag-bh; nominart
@@ -619,13 +619,13 @@ nfs/silver_moon_c-2,artwork/silver_moon_c-2,jpg,pending,,,,monogram; style:monog
 nfs/sister_night,artwork/sister_night,jpg,pending,,,,album:people; artwork; era-quarantine; period:quarantine; portrait; portrait-new; subj-people; subject:people; watchmen
 nfs/skyline_48173073931_o_r57mc2,artwork/skyline_48173073931_o_r57mc2,jpg,pending,,,,artwork; nfs
 nfs/spk_2010,artwork/spk_2010,jpg,pending,,,,album:illuminations; artwork; cust-family; illumination; nameplate; nominart; subj-abstract
-nfs/square-i_26234317563_o_l4e2ig,artwork/square-i_26234317563_o_l4e2ig,jpg,alias-prepared,,,,album:archive; archive; artwork; era-learning; nfs; subj-abstract
+nfs/square-i_26234317563_o_l4e2ig,artwork/square-i_26234317563_o_l4e2ig,jpg,renamed,,,,album:archive; archive; artwork; era-learning; nfs; subj-abstract
 nfs/square_26745898872_o_jjvruq,artwork/square_26745898872_o_jjvruq,jpg,pending,,,data/monogram.json:104,album:archive; archive; artwork; colored-pencil; era-learning; medium:colored-pencil; monogram-ak; nfs; pencil
 nfs/stephanie-birkdale_2018,artwork/stephanie-birkdale_2018,jpg,pending,,,,album:illuminations; artwork; cust-aane; illumination; nameplate; nominart
 nfs/stephanie-loo_2011,artwork/stephanie-loo_2011,jpg,pending,,,,album:illuminations; artwork; cust-aane; illumination; nameplate; nominart; subj-hobby; subject:hobby
 nfs/stephanie_33936389055_o_mbiqsi,artwork/stephanie_33936389055_o_mbiqsi,jpg,pending,,,,album:nametag; artwork; nametag; nametag-bh; nominart; subj-hobby; subject:hobby
 nfs/stephen,artwork/stephen,jpg,pending,,,,medium:watercolor; memorial; nominart; scenery-noloc; watercolor
-nfs/strawberries,artwork/strawberries,jpg,alias-prepared,,,,album:archive; archive; artwork; early-work; medium:watercolor-pencil; period:early; subj-flowers; subject:flowers; watercolor pencil
+nfs/strawberries,artwork/strawberries,jpg,renamed,,,,album:archive; archive; artwork; early-work; medium:watercolor-pencil; period:early; subj-flowers; subject:flowers; watercolor pencil
 nfs/strawberries21,artwork/strawberries21,jpg,pending,,,,album:cards; card-front; cards; summer
 nfs/strawberry_r,artwork/strawberry_r,jpg,pending,,,,card-front; era-melrose; gild; monogram; period:melrose; style:gilt; style:monogram; subj-text; subject:text
 nfs/sublimation,artwork/sublimation,jpg,pending,,,,era-melrose; eros; monogram; period:melrose; style:monogram; subj-text; subject:text
@@ -650,11 +650,11 @@ nfs/teaparty_front,artwork/teaparty_front,jpg,pending,,,,album:cards; album:scen
 nfs/texas-ranch,artwork/texas-ranch,jpg,pending,,,,artwork; medium:watercolor; orient-panoramic; panorama; period:sabbatical; sabbatical; scenery-old; style:panorama; subj-place; subject:place; watercolor
 nfs/the_cliffs,artwork/the_cliffs,jpg,reference-review,,src/config/filters.js:24,,acrylic; album:cards; album:scenery; artwork; card-front; cards; elsewhere; medium:watercolor; obscure-holiday; place:elsewhere; scenery-loc; scenery-new; scenery-noloc; subj-place; subject:place; watercolor
 nfs/thistle_26745898832_o_ytlh1k,artwork/thistle_26745898832_o_ytlh1k,jpg,pending,,,data/monogram.json:86,album:archive; archive; artwork; image-intersect; monogram-ak; nfs; pencil; period:sabbatical; sabbatical
-nfs/tongues,artwork/tongues,jpg,alias-prepared,,,,album:archive; archive; artwork; early-work; pencil; period:early; subj-flowers; subject:flowers
+nfs/tongues,artwork/tongues,jpg,renamed,,,,album:archive; archive; artwork; early-work; pencil; period:early; subj-flowers; subject:flowers
 nfs/toot_fairy-back,artwork/toot_fairy-back,jpg,pending,,,,album:cards; card-back; cards; era-quarantine; obscure-holiday; period:quarantine
 nfs/tooth_fairy-front,artwork/tooth_fairy-front,jpg,pending,,,,album:cards; album:scenery; card-front; cards; era-quarantine; obscure-holiday; period:quarantine; scenery-loc; scenery-new; spring; subj-place; subject:place
 nfs/tower-hill_26771801981_o_gbfaty,artwork/tower-hill_26771801981_o_gbfaty,jpg,reference-review,,src/utils/geoUtils.js:73,,album:archive; archive; artwork; era-learning; medium:watercolor-pencil; nfs; summer; watercolor pencil
-nfs/towerhill,artwork/towerhill,jpg,alias-prepared,,,,album:archive; archive; artwork; early-work; pencil; period:early; subj-flowers; subject:flowers
+nfs/towerhill,artwork/towerhill,jpg,renamed,,,,album:archive; archive; artwork; early-work; pencil; period:early; subj-flowers; subject:flowers
 nfs/trachtenberg1,artwork/trachtenberg1,jpg,pending,,,,album:people; artwork; early-work; graphite; nfs; pencil; period:early; portrait; portrait-old; subj-people; subject:people
 nfs/trachtenberg2,artwork/trachtenberg2,jpg,pending,,,,album:people; artwork; early-work; graphite; nfs; pencil; period:early; portrait; portrait-old; subj-people; subject:people
 nfs/trio_26745898772_o_hnsemp,artwork/trio_26745898772_o_hnsemp,jpg,pending,,,data/monogram.json:77,album:archive; archive; artwork; era-learning; image-intersect; monogram-ak; nfs; pencil
@@ -668,9 +668,9 @@ nfs/usa-barn,artwork/usa-barn,jpg,pending,,,,artwork; medium:watercolor; orient-
 nfs/vax,artwork/vax,jpg,pending,,,,era-melrose; period:melrose; subj-politic
 nfs/vax2,artwork/vax2,jpg,pending,,,,era-melrose; period:melrose; subj-politic
 nfs/vermillion,artwork/vermillion,jpg,pending,,,,album:people; colored-pencil; era-romantic; medium:colored-pencil; portrait; portrait-new; subj-people; subject:people
-nfs/village-i,artwork/village-i,jpg,alias-prepared,,,,album:archive; archive; artwork; early-work; pencil; period:early
-nfs/village-ii,artwork/village-ii,jpg,pending,,,,album:archive; archive; artwork; early-work; pencil; period:early
-nfs/viola,artwork/viola,jpg,pending,,,,album:archive; archive; artwork; early-work; medium:watercolor-pencil; period:early; subj-flowers; subject:flowers; watercolor pencil
+nfs/village-i,artwork/village-i,jpg,renamed,,,,album:archive; archive; artwork; early-work; pencil; period:early
+nfs/village-ii,artwork/village-ii,jpg,alias-prepared,,,,album:archive; archive; artwork; early-work; pencil; period:early
+nfs/viola,artwork/viola,jpg,alias-prepared,,,,album:archive; archive; artwork; early-work; medium:watercolor-pencil; period:early; subj-flowers; subject:flowers; watercolor pencil
 nfs/vogue_stone3,artwork/vogue_stone3,jpg,pending,,,,album:people; artwork; early-work; graphite; nfs; pencil; period:early; portrait; portrait-old; subj-people; subject:people
 nfs/wall-sculpture-in-waltham-municipal-bldg,artwork/wall-sculpture-in-waltham-municipal-bldg,jpg,reference-review,,src/utils/geoUtils.js:100,,artwork; en plein air; era-recent; medium:graphite; pencil; plein-air-graphite; sketch
 nfs/waltham_footbridge,artwork/waltham_footbridge,jpg,pending,,,,album:cards; album:scenery; artwork; card-front; cards; charles-river; era-quarantine; medium:watercolor; obscure-holiday; orient-landscape; period:quarantine; place:charles-river; place:waltham; scenery-loc; scenery-new; subj-place; subject:place; waltham; watercolor

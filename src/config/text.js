@@ -71,6 +71,9 @@ export const albumExplanations = {
   other times I make a specialized one-off for a particular person, and then think, Hey, I could print more of these!
   Either way, these were all sent to someone.`,
 
+  "stencil": `I've created a variety of stencil designs, often for mass production. These designs are typically
+  bold and simple, allowing for easy reproduction and consistent results.`,
+
   "aane": `For most of the past decade, I've been affiliated with/employed by an organization called AANE. (What that
   stands for changed over time, but at least one of the A's is usually Aspergers.) Anyway, at one time, their logo
   was stunningly dull: just block letters, arranged in a square. I suggested there might be more interesting ways

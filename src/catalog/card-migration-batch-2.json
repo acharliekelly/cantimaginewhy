@@ -1,0 +1,230 @@
+[
+  {
+    "id": "honey-bee-day",
+    "title": "Honey Bee Day",
+    "images": [
+      {
+        "publicId": "artwork/honeybee_front",
+        "legacyPublicIds": [
+          "nfs/honeybee_front"
+        ],
+        "role": "primary",
+        "order": 1,
+        "label": "Front",
+        "watermark": false,
+        "title": "Tea Party Museum",
+        "purchase": {
+          "printReference": "tea-party-museum"
+        }
+      },
+      {
+        "publicId": "artwork/honeybee_back",
+        "legacyPublicIds": [
+          "nfs/honeybee_back"
+        ],
+        "role": "alternate",
+        "order": 2,
+        "label": "Back",
+        "watermark": false
+      }
+    ]
+  },
+  {
+    "id": "zucchini-day",
+    "title": "Zucchini Day",
+    "images": [
+      {
+        "publicId": "artwork/zucchini_front",
+        "legacyPublicIds": [
+          "nfs/zucchini_front"
+        ],
+        "role": "primary",
+        "order": 1,
+        "label": "Front",
+        "watermark": false,
+        "title": "Lowell Mill"
+      },
+      {
+        "publicId": "artwork/zucchini_back",
+        "legacyPublicIds": [
+          "nfs/zucchini_back"
+        ],
+        "role": "alternate",
+        "order": 2,
+        "label": "Back",
+        "watermark": false
+      }
+    ]
+  },
+  {
+    "id": "daffodil-day",
+    "title": "Daffodil Day",
+    "images": [
+      {
+        "publicId": "artwork/daffodil_front",
+        "legacyPublicIds": [
+          "nfs/daffodil_front"
+        ],
+        "role": "primary",
+        "order": 1,
+        "label": "Front",
+        "watermark": false,
+        "title": "Public Garden #4",
+        "purchase": {
+          "printReference": "public-gardens"
+        }
+      },
+      {
+        "publicId": "artwork/daffodil_back",
+        "legacyPublicIds": [
+          "nfs/daffodil_back"
+        ],
+        "role": "alternate",
+        "order": 2,
+        "label": "Back",
+        "watermark": false
+      }
+    ]
+  },
+  {
+    "id": "tea-party",
+    "title": "Tea Party",
+    "images": [
+      {
+        "publicId": "artwork/teaparty_front",
+        "legacyPublicIds": [
+          "nfs/teaparty_front"
+        ],
+        "role": "primary",
+        "order": 1,
+        "label": "Front",
+        "watermark": false,
+        "title": "Boston Tea Party Museum",
+        "purchase": {
+          "printReference": "tea-party-museum-2"
+        }
+      },
+      {
+        "publicId": "artwork/teaparty_back",
+        "legacyPublicIds": [
+          "nfs/teaparty_back"
+        ],
+        "role": "alternate",
+        "order": 2,
+        "label": "Back",
+        "watermark": false
+      }
+    ]
+  },
+  {
+    "id": "blueberries",
+    "title": "Blueberries",
+    "images": [
+      {
+        "publicId": "artwork/blueberries_front",
+        "legacyPublicIds": [
+          "nfs/blueberries_front"
+        ],
+        "role": "primary",
+        "order": 1,
+        "label": "Front",
+        "watermark": false,
+        "title": "Blueberry Dodecahedron"
+      },
+      {
+        "publicId": "artwork/blueberries_back",
+        "legacyPublicIds": [
+          "nfs/blueberries_back"
+        ],
+        "role": "alternate",
+        "order": 2,
+        "label": "Back",
+        "watermark": false,
+        "title": "Butterfly"
+      }
+    ]
+  },
+  {
+    "id": "cardinal",
+    "title": "Cardinal",
+    "images": [
+      {
+        "publicId": "artwork/cardinal_front",
+        "legacyPublicIds": [
+          "nfs/cardinal_front"
+        ],
+        "role": "primary",
+        "order": 1,
+        "label": "Front",
+        "watermark": false
+      },
+      {
+        "publicId": "artwork/cardinal_back",
+        "legacyPublicIds": [
+          "nfs/cardinal_back"
+        ],
+        "role": "alternate",
+        "order": 2,
+        "label": "Back",
+        "watermark": false,
+        "title": "Cardinal in Flight"
+      }
+    ]
+  },
+  {
+    "id": "tooth-fairy-day",
+    "title": "Tooth Fairy Day",
+    "images": [
+      {
+        "publicId": "artwork/tooth_fairy-front",
+        "legacyPublicIds": [
+          "nfs/tooth_fairy-front"
+        ],
+        "role": "primary",
+        "order": 1,
+        "label": "Front",
+        "watermark": false,
+        "title": "Watertown Community Pool, Spring",
+        "purchase": {
+          "printReference": "watertown-pool"
+        }
+      },
+      {
+        "publicId": "artwork/tooth_fairy-back",
+        "legacyPublicIds": [
+          "nfs/toot_fairy-back"
+        ],
+        "role": "alternate",
+        "order": 2,
+        "label": "Back",
+        "watermark": false
+      }
+    ]
+  },
+  {
+    "id": "celia-castle",
+    "title": "Celia",
+    "images": [
+      {
+        "publicId": "artwork/celia-castle",
+        "legacyPublicIds": [
+          "nfs/celia-castle"
+        ],
+        "role": "primary",
+        "order": 1,
+        "label": "Collapsed",
+        "watermark": false
+      },
+      {
+        "publicId": "artwork/celia-castle2",
+        "legacyPublicIds": [
+          "nfs/celia-castle2"
+        ],
+        "role": "alternate",
+        "order": 2,
+        "label": "Alternate view",
+        "watermark": false
+      }
+    ]
+  }
+]

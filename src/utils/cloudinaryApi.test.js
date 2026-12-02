@@ -1,4 +1,6 @@
 import { fetchGallery, getImageSrc, zoomImageSrc } from './cloudinaryApi';
+import albumCoverWatermarks from '../catalog/album-cover-watermarks.json';
+import { lookupGeo } from './geoUtils';
 
 const originalFetch = global.fetch;
 
@@ -34,4 +36,14 @@ it('uses the catalog watermark policy for Through a Willow and keeps the legacy 
   expect(zoomImageSrc({ public_id: publicId, width: 1000, height: 800 })).toContain('/l_text:');
   expect(getImageSrc('art/unmigrated')).toContain('/l_text:');
   expect(getImageSrc('nfs/unmigrated')).not.toContain('/l_text:');
+});
+
+it.each(Object.entries(albumCoverWatermarks))('applies the explicit cover watermark policy for %s', (publicId, watermark) => {
+  expect(zoomImageSrc({ public_id: publicId, width: 800, height: 600 }).includes('/l_text:')).toBe(watermark);
+});
+
+it.each(['a_friday_in_september', 'midwinter'])('keeps the location lookup working for both IDs of %s', name => {
+  const oldLocation = lookupGeo(`art/${name}`);
+  expect(oldLocation).toBeTruthy();
+  expect(lookupGeo(`artwork/${name}`)).toBe(oldLocation);
 });

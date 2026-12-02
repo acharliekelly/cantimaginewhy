@@ -1,4 +1,5 @@
-import { findCatalogImage } from '../catalog';
+import { canonicalImageId, findCatalogImage } from '../catalog';
+import albumCoverWatermarks from '../catalog/album-cover-watermarks.json';
 
 // PUBLIC CONSTANTS 
 export const cloudName = 'cantimaginewhy';
@@ -17,8 +18,12 @@ const addDefault = `d_${defaultCPI}.jpg/`;
 const addCopyright = `l_text:courier_80_bold:${copyrightText},y_50,o_30/`;
 const imgSrc = `https://res.cloudinary.com/${cloudName}/`;
 
+const coverWatermarkById = new Map(Object.entries(albumCoverWatermarks));
+
 const needsWatermark = publicId =>
-  findCatalogImage(publicId)?.image.watermark ?? publicId.startsWith('art/');
+  findCatalogImage(publicId)?.image.watermark ??
+  coverWatermarkById.get(canonicalImageId(publicId)) ??
+  publicId.startsWith('art/');
 
 export const cloudUrl = imgSrc;
 

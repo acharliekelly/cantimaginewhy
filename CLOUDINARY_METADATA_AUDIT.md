@@ -46,3 +46,25 @@ All three can be absent on older records. Keep them distinct from title, medium,
 3. **Distinguish a work from its images and process photos.** Test an explicit work identifier, asset roles, and process order against a genuine multi-view work and a full process series. Preserve the existing public IDs for image delivery and shared links.
 4. **Verify the delivery path before deciding where descriptions live.** Check whether a filter tag and `onsite` deliver structured metadata in the same shape as Plein Air, and whether ordered paragraphs fit a practical read path. Compare the resulting shape with a work-level companion record before choosing storage.
 5. **Use representative records as acceptance checks.** Cover a richly described work, a sparse older work, multiple images of one work, and a process series. Check sort order, panel relevance, text alternatives, and shared links before editing existing metadata.
+
+## Migration handoff — December 2, 2026
+
+Resume [issue #100](https://github.com/acharliekelly/cantimaginewhy/issues/100) using [the migration manifest](CLOUDINARY_MIGRATION_MANIFEST.csv) as the record of asset moves. The active album-cover batch was merged in [PR #114](https://github.com/acharliekelly/cantimaginewhy/pull/114) at `8731bbb`. The last verification confirmed all 11 moved covers in Cloudinary, all 12 active covers in both album views on a local production build, and 568 passing tests. Confirm the published album views after the Netlify deployment.
+
+### Status
+
+The manifest tracks 701 original image IDs. **532 are marked `renamed`**. The remaining 169 are:
+
+- **107 `reference-review`**. Historical references in the manifest include 37 assets referenced by filter covers, 88 location lookups, one Home banner, and one disabled Knotwork cover. These counts overlap. Re-scan the current code before selecting a batch.
+- **35 `pending`**. The last scan set aside 30 assets referenced in fixtures or tests and five identified composites. Composites are intentionally deferred. Decide how to handle fixture references before moving those assets.
+- **15 `alias-prepared`**. Cloudinary rejected these records as backup placeholders during the 204-image batch. They remain at their original IDs. Restoring them would be a separate operation.
+- **12 `collision`**. Six pairs propose the same destination. Inspect the pairs and pick distinct IDs or explicitly decide whether either asset is redundant before moving them.
+
+### Resume with filter covers
+
+1. Inventory the active `thumbnail` values in [filters.js](src/config/filters.js). Cross-check current Cloudinary IDs and all references to each asset. The manifest’s recorded line numbers are historical.
+2. Review the exact old-to-new pairs before renaming. Update the cover references and aliases together. Carry forward location lookups for overlapping assets. Use the verified Cloudinary protection value where a cover should retain an explicit watermark policy, following [the album-cover pilot](src/catalog/album-cover-watermarks.json).
+3. Rename with overwriting disabled. Compare tags and protection metadata, test the updated filter cards and galleries, and mark confirmed moves in the manifest. For gallery verification, use the tags the site actually queries. Cards and Stencils currently use `cards` and `stencil` for membership. Catalog records determine which faces or variants belong to one work.
+4. Tackle the remaining coordinate lookups and Home banner, then decide how to handle fixture references, collisions, and backup placeholders. Keep the React audit in [#102](https://github.com/acharliekelly/cantimaginewhy/issues/102) separate until the metadata migration work is ready for that handoff.
+
+Cloudinary serves the images, and the versioned catalog owns the new artwork records. Portfolio aliases preserve old `?work=` IDs once the corresponding code is deployed. Direct Cloudinary URLs use the asset’s current public ID. The accepted migration workflow allows temporary gaps in old portfolio links, assumes no bulk restoration of backups, and keeps direct pushes to `master` out of the workflow.

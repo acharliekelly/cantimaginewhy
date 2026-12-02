@@ -1,3 +1,5 @@
+import { canonicalImageId } from '../catalog';
+
 // temporary lookup
 // ultimately use .geotag field from Cloudinary
 const geotags = {
@@ -13,7 +15,7 @@ const geotags = {
 "art/portsmouth_terminal": "43.05961,-70.8037718",
 "art/boston_nightscape": "42.3599051,-71.0857115",
 "art/early_fall_mt_feake": "42.3748201,-71.245658",
-"art/a_friday_in_september": "42.3540753,-71.079559",
+"artwork/a_friday_in_september": "42.3540753,-71.079559",
 "art/memorial_drive": "42.3717499,-71.1243444",
 "art/hatch_shell_east": "42.3584157,-71.0733127",
 "art/seven_hills_park": "42.3969232,-71.1237041",
@@ -99,17 +101,12 @@ const entered = {
 "nfs/portsmouth-aerial-bridge": "43.0807916,-70.7598036",
 "nfs/wall-sculpture-in-waltham-municipal-bldg": "",
 "nfs/lotta-fountain": "42.3556658,-71.0765618",
-"art/midwinter": "42.3673738,-71.2165507",
+"artwork/midwinter": "42.3673738,-71.2165507",
 }
 
 export const lookupGeo = publicId => {
-  if (geotags[publicId]) {
-    return geotags[publicId];
-  } else if (entered[publicId]) {
-    return entered[publicId];
-  } else {
-    return false;
-  }
+  const id = canonicalImageId(publicId);
+  return geotags[id] || entered[id] || geotags[publicId] || entered[publicId] || false;
 }
 
 export const getMapLink = (latitude, longitude) => {

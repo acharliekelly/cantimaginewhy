@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom';
 import { act } from 'react-dom/test-utils';
 import { MemoryRouter, useHistory } from 'react-router-dom';
 import ArtworkPage from './index';
+import { albums } from '../../config/albums';
 import cardMigrationBatch from '../../catalog/card-migration-batch.json';
 import cardMigrationBatch2 from '../../catalog/card-migration-batch-2.json';
 import archiveAliases from '../../catalog/archive-image-aliases.json';
@@ -372,4 +373,17 @@ it.each([...cardMigrationBatch, ...cardMigrationBatch2])('resolves both IDs for 
       }
     }
   }
+});
+
+it('uses the configured artwork IDs for the overview and album picker covers', async () => {
+  const expected = albums.map(album => album.thumbnail);
+  expect(expected.every(id => id.startsWith('artwork/'))).toBe(true);
+
+  const covers = selector => Array.from(container.querySelectorAll(selector), image => image.dataset.publicId);
+  expect(covers('.album-overview .album-cover img')).toEqual(expected);
+
+  fetchGallery.mockResolvedValue([]);
+  renderAt('/artwork/album/plein-air-acrylic');
+  await act(async () => {});
+  expect(covers('.album-bar .album-btn img')).toEqual(expected);
 });

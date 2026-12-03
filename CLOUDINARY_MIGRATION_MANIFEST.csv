@@ -129,9 +129,9 @@ art/watch_factory,artwork/watch_factory,jpg,renamed,,,,acrylic; album:plein-air;
 art/watertown_dam,artwork/watertown_dam,jpg,renamed,,src/config/filters.js:106; src/utils/geoUtils.js:29,data/acrylic.json:618; data/plein-air-acrylic.json:614,acrylic; album:plein-air; artwork; blue; boston-area; canvas; charles-river; en plein air; era-current; favorite; flag:favorite; for-print; for-sale; green; landscape; miniature; orient-landscape; period:mid; place:charles-river; plein-air-acrylic; products; reality; reflections; style:miniature; subj-place; subject:place; summer; water
 art/willow,artwork/willow,jpg,pending,,,data/acrylic.json:808; data/scenery.json:70,acrylic; artwork2; blue; era-recent; for-print; landscape; paper; products; reflections; scenery; scenery-noloc; subj-place; subject:place; summer; water; willow
 art/winter-holidays-card-2015,artwork/winter-holidays-card-2015,jpg,renamed,,,,album:cards; artwork2; cards; era-recent; holiday; medium:watercolor; paper; products; red; watercolor
-art/winter-house,artwork/winter-house,unknown,collision,nfs/winter-house,,,
+art/winter-house,,unknown,placeholder-review,,,,
 art/winter-moon-2,artwork/winter-moon-2,jpg,renamed,,src/config/filters.js:159,data/scenery.json:109,artwork; blue; landscape; medium:watercolor; orient-panoramic; panorama; paper; period:sabbatical; products; sabbatical; scenery; scenery-noloc; scenery-old; style:panorama; subj-place; subject:place; watercolor; winter
-art/winter-village,artwork/winter-village,unknown,collision,nfs/winter-village,,,
+art/winter-village,,unknown,placeholder-review,,,,
 art/winter-walk,artwork/winter-walk,jpg,renamed,,src/config/filters.js:198,data/scenery.json:89,artwork2; blue; elsewhere; era-recent; for-print; landscape; medium:watercolor; paper; place:elsewhere; pointillist; products; scenery; scenery-noloc; style:pointillist; subj-place; subject:place; watercolor; winter; yellow
 art/winter-yosemite,,unknown,placeholder-review,,,,
 art/woodland_stream,artwork/woodland_stream,jpg,renamed,,,,acrylic; album:scenery; favorite; flag:favorite; maine; miniature; place:maine; scenery-loc; style:miniature; subj-place; subject:place
@@ -684,10 +684,10 @@ nfs/wildflowers,artwork/wildflowers,jpg,renamed,,,,artwork; colored-pencil; medi
 nfs/winter-barn,artwork/winter-barn,jpg,renamed,,,,artwork; colored-pencil; medium:colored-pencil; orient-panoramic; panorama; pencil; period:sabbatical; sabbatical; scenery-old; style:panorama; subj-place; subject:place; winter
 nfs/winter-bridge_26745657112_o_k740dx,artwork/winter-bridge_26745657112_o_k740dx,jpg,pending,,,data/scenery.json:126,artwork; era-recent; nfs; scenery; scenery-noloc
 nfs/winter-castle,artwork/winter-castle,jpg,renamed,,,,artwork; colored-pencil; medium:colored-pencil; pencil; period:sabbatical; sabbatical; scenery-old; style:triptych; subj-place; subject:place; triptych; winter
-nfs/winter-house,artwork/winter-house,jpg,collision,art/winter-house,,,artwork; pencil; period:sabbatical; sabbatical; scenery-old; style:triptych; subj-place; subject:place; triptych; winter
+nfs/winter-house,artwork/winter-house,jpg,renamed,,,,artwork; pencil; period:sabbatical; sabbatical; scenery-old; style:triptych; subj-place; subject:place; triptych; winter
 nfs/winter-moon,artwork/winter-moon,jpg,renamed,,,,artwork; colored-pencil; medium:colored-pencil; pencil; period:sabbatical; sabbatical; scenery-old; style:triptych; subj-place; subject:place; triptych; winter
 nfs/winter-moon_26805289026_o_ajyiyi,artwork/winter-moon_26805289026_o_ajyiyi,unknown,alias-prepared,,,,
-nfs/winter-village,artwork/winter-village,jpg,collision,art/winter-village,,,artwork; medium:watercolor; orient-panoramic; panorama; period:sabbatical; sabbatical; scenery-old; style:panorama; subj-place; subj-religion; subject:place; watercolor; winter
+nfs/winter-village,artwork/winter-village,jpg,renamed,,,,artwork; medium:watercolor; orient-panoramic; panorama; period:sabbatical; sabbatical; scenery-old; style:panorama; subj-place; subj-religion; subject:place; watercolor; winter
 nfs/winter-walk-2,artwork/winter-walk-2,jpg,renamed,,,,artwork; medium:watercolor; orient-panoramic; panorama; period:sabbatical; pointillist; sabbatical; scenery-old; style:panorama; style:pointillist; subj-place; subject:place; watercolor; winter
 nfs/winter-yosemite,artwork/winter-yosemite,jpg,renamed,,src/config/filters.js:141; src/config/filters.js:244; src/config/filters.js:276,,artwork; colored-pencil; medium:colored-pencil; pencil; period:sabbatical; sabbatical; scenery-old; style:triptych; subj-place; subject:place; triptych; winter
 nfs/winthrop-square,artwork/winthrop-square,jpg,renamed,,src/config/filters.js:238; src/utils/geoUtils.js:97,,artwork; en plein air; era-recent; medium:graphite; pencil; plein-air-graphite; sketch

@@ -545,5 +545,7 @@
   "nfs/winter-yosemite": "artwork/winter-yosemite",
   "art/amo_odi": "artwork/amo_odi_2010",
   "nfs/amo_odi": "artwork/amo_odi_2020",
-  "art/knotwork_square_2": "artwork/knotwork_square_2"
+  "art/knotwork_square_2": "artwork/knotwork_square_2",
+  "nfs/winter-house": "artwork/winter-house",
+  "nfs/winter-village": "artwork/winter-village"
 }

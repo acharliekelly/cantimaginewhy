@@ -1,6 +1,7 @@
 import { fetchGallery, getImageSrc, zoomImageSrc } from './cloudinaryApi';
 import albumCoverWatermarks from '../catalog/album-cover-watermarks.json';
 import { lookupGeo } from './geoUtils';
+import { canonicalImageId } from '../catalog';
 
 const originalFetch = global.fetch;
 
@@ -46,4 +47,16 @@ it.each(['a_friday_in_september', 'midwinter'])('keeps the location lookup worki
   const oldLocation = lookupGeo(`art/${name}`);
   expect(oldLocation).toBeTruthy();
   expect(lookupGeo(`artwork/${name}`)).toBe(oldLocation);
+});
+
+it.each([
+  ['art/esplanade-sunset_2018', 'artwork/esplanade-sunset_2018', true],
+  ['art/fun-with-dots_2017', 'artwork/fun-with-dots_2017', true],
+  ['nfs/the_cliffs', 'artwork/the_cliffs', false],
+  ['nfs/winthrop-square', 'artwork/winthrop-square', false],
+])('preserves cover behavior and legacy links for %s', (oldId, newId, watermark) => {
+  expect(canonicalImageId(oldId)).toBe(newId);
+  expect(getImageSrc(oldId).includes('/l_text:')).toBe(watermark);
+  expect(getImageSrc(newId).includes('/l_text:')).toBe(watermark);
+  expect(lookupGeo(newId)).toEqual(lookupGeo(oldId));
 });

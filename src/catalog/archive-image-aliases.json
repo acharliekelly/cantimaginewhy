@@ -542,5 +542,7 @@
   "nfs/candlemas-front": "artwork/candlemas-front",
   "nfs/cs-gild": "artwork/cs-gild",
   "nfs/lattice_eye": "artwork/lattice_eye",
-  "nfs/winter-yosemite": "artwork/winter-yosemite"
+  "nfs/winter-yosemite": "artwork/winter-yosemite",
+  "art/amo_odi": "artwork/amo_odi_2010",
+  "nfs/amo_odi": "artwork/amo_odi_2020"
 }

@@ -55,6 +55,8 @@ it.each([
   ['nfs/the_cliffs', 'artwork/the_cliffs', false],
   ['nfs/winthrop-square', 'artwork/winthrop-square', false],
   ['nfs/winter-yosemite', 'artwork/winter-yosemite', false],
+  ['art/amo_odi', 'artwork/amo_odi_2010', true],
+  ['nfs/amo_odi', 'artwork/amo_odi_2020', false],
 ])('preserves cover behavior and legacy links for %s', (oldId, newId, watermark) => {
   expect(canonicalImageId(oldId)).toBe(newId);
   expect(getImageSrc(oldId).includes('/l_text:')).toBe(watermark);

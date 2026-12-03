@@ -57,6 +57,7 @@ it.each([
   ['nfs/winter-yosemite', 'artwork/winter-yosemite', false],
   ['art/amo_odi', 'artwork/amo_odi_2010', true],
   ['nfs/amo_odi', 'artwork/amo_odi_2020', false],
+  ['art/knotwork_square_2', 'artwork/knotwork_square_2', true],
 ])('preserves cover behavior and legacy links for %s', (oldId, newId, watermark) => {
   expect(canonicalImageId(oldId)).toBe(newId);
   expect(getImageSrc(oldId).includes('/l_text:')).toBe(watermark);

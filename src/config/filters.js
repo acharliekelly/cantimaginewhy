@@ -138,7 +138,7 @@ export const filters = [
       {
         "name": "Triptych",
         "tag": "triptych",
-        "thumbnail": "nfs/winter-yosemite",
+        "thumbnail": "artwork/winter-yosemite",
         "description": "Picture divided into multiple panels"
       },
       {
@@ -241,7 +241,7 @@ export const filters = [
       {
         "name": "Sabbatical",
         "tag": "sabbatical",
-        "thumbnail": "nfs/winter-yosemite",
+        "thumbnail": "artwork/winter-yosemite",
         "description": "Limited access to materials: 2013-15"
       },
       {
@@ -273,7 +273,7 @@ export const filters = [
       {
         "name": "Clr Pencil",
         "tag": "colored-pencil",
-        "thumbnail": "nfs/winter-yosemite",
+        "thumbnail": "artwork/winter-yosemite",
         "description": "Clr Pencil",
         "sortField": ".year"
       },

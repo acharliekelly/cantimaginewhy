@@ -547,5 +547,10 @@
   "nfs/amo_odi": "artwork/amo_odi_2020",
   "art/knotwork_square_2": "artwork/knotwork_square_2",
   "nfs/winter-house": "artwork/winter-house",
-  "nfs/winter-village": "artwork/winter-village"
+  "nfs/winter-village": "artwork/winter-village",
+  "art/salisbury-pond_2011": "artwork/salisbury-pond_2011",
+  "art/salisbury_pond_2011": "artwork/salisbury-pond_2011",
+  "nfs/salisbury_pond_2011": "artwork/salisbury-pond_2011",
+  "art/salisbury-pond-2015": "artwork/salisbury-pond_2015",
+  "artwork/salisbury-pond-2015": "artwork/salisbury-pond_2015"
 }

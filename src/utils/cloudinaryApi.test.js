@@ -50,6 +50,18 @@ it.each(['a_friday_in_september', 'midwinter'])('keeps the location lookup worki
 });
 
 it.each([
+  ['art/salisbury-pond_2011', 'artwork/salisbury-pond_2011'],
+  ['art/salisbury_pond_2011', 'artwork/salisbury-pond_2011'],
+  ['nfs/salisbury_pond_2011', 'artwork/salisbury-pond_2011'],
+  ['art/salisbury-pond-2015', 'artwork/salisbury-pond_2015'],
+  ['artwork/salisbury-pond-2015', 'artwork/salisbury-pond_2015'],
+])('resolves the historical Salisbury Pond ID %s', (oldId, newId) => {
+  expect(canonicalImageId(oldId)).toBe(newId);
+  expect(lookupGeo(newId)).toBe('42.277519,-71.808320');
+  expect(lookupGeo(oldId)).toBe(lookupGeo(newId));
+});
+
+it.each([
   ['art/esplanade-sunset_2018', 'artwork/esplanade-sunset_2018', true],
   ['art/fun-with-dots_2017', 'artwork/fun-with-dots_2017', true],
   ['nfs/the_cliffs', 'artwork/the_cliffs', false],

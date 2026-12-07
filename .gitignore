@@ -25,3 +25,5 @@ yarn-error.log*
 .code-workspace
 ciw.code-workspace
 .faunarc
+
+/storybook-static

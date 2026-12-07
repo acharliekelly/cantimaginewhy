@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { storiesOf } from '@storybook/react';
 import { albums } from '../../../config/albums';
 import { filters } from '../../../config/filters';
 import MobileGalleryNav from '.';
@@ -24,4 +23,8 @@ const MobileGalleryPreview = () => {
   );
 };
 
-storiesOf('Mobile Gallery Navigation', module).add('Albums and Filters', () => <MobileGalleryPreview />);
+export default { title: 'Mobile Gallery Navigation', component: MobileGalleryNav };
+
+export const AlbumsAndFilters = {
+  render: () => <MobileGalleryPreview />,
+};

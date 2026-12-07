@@ -1,0 +1,53 @@
+.mobile-gallery-nav__toolbar,
+.mobile-gallery-nav__actions,
+.mobile-gallery-nav__panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.mobile-gallery-nav__toolbar {
+  flex-wrap: wrap;
+}
+
+.mobile-gallery-nav button {
+  min-height: 44px;
+  padding: 0.375rem 0.625rem;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #767676;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.mobile-gallery-nav button[aria-expanded="true"],
+.mobile-gallery-nav button[aria-pressed="true"] {
+  color: #fff;
+  background: #303030;
+}
+
+.mobile-gallery-nav__panel {
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background: #f9f8f6;
+  border: 1px solid #ccc;
+}
+
+.mobile-gallery-nav ul {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mobile-gallery-nav ul ul {
+  margin-left: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.mobile-gallery-nav li > button {
+  width: 100%;
+  text-align: left;
+}

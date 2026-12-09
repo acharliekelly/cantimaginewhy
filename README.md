@@ -24,6 +24,12 @@ For this project, I used the following tech stack:
   * Images: [Cloudinary](https://cloudinary.com/)
   * Products: [Fine Art America](https://fineartamerica.com/)
 
+## Storybook
+
+Run `npm run storybook` and open http://localhost:6006 to develop components in isolation. Use `npm run build-storybook` to generate a static preview.
+
+Storybook starts with **Mobile Gallery Navigation → Albums and Filters**. To add a story, export it using Component Story Format and add its path to the `stories` list in `.storybook/main.mjs`. Older stories are still in the repository for review.
+
 ## Requirements
 
 The main requirement of this project is that it not cost me a dime.

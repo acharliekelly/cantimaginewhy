@@ -8,8 +8,6 @@
     "@fortawesome/free-brands-svg-icons": "^5.12.0",
     "@fortawesome/free-solid-svg-icons": "^5.12.0",
     "@fortawesome/react-fontawesome": "^0.1.8",
-    "@storybook/addon-knobs": "^5.3.13",
-    "@storybook/addon-links": "^5.3.13",
     "bootstrap": "^4.3.1",
     "classnames": "^2.2.6",
     "cloudinary-react": "^1.1.4",
@@ -33,7 +31,8 @@
     "eject": "react-scripts eject",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build",
-    "storybook": "start-storybook"
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "eslintConfig": {
     "extends": "react-app"
@@ -53,11 +52,15 @@
   "devDependencies": {
     "@babel/core": "^7.8.4",
     "@babel/preset-env": "^7.8.4",
-    "@storybook/addon-actions": "^5.3.13",
-    "@storybook/preset-create-react-app": "^1.5.2",
-    "@storybook/react": "^5.2.1",
+    "@babel/preset-react": "7.27.1",
+    "@storybook/addon-webpack5-compiler-babel": "4.0.1",
+    "@storybook/react-webpack5": "10.6.10",
     "babel-loader": "^8.2.5",
+    "css-loader": "7.1.5",
     "gh-pages": "^2.1.1",
-    "sass": "^1.89.2"
+    "sass": "^1.89.2",
+    "sass-loader": "^16.0.0",
+    "storybook": "10.6.10",
+    "style-loader": "4.0.0"
   }
 }

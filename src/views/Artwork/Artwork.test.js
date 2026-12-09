@@ -202,6 +202,50 @@ const visibleWork = () => container.querySelector('.image-detail [data-public-id
 const thumbnail = id => Array.from(container.querySelectorAll('.gallery .thumbnail'))
   .find(element => element.dataset.publicId === id);
 
+it('uses mobile gallery choices to navigate and restores the linked work on Back', async () => {
+  const albumUrl = '/artwork/album/plein-air-acrylic?work=art%2Fsecond+%2B+study';
+  fetchGallery.mockResolvedValue(works);
+  renderAt(albumUrl);
+  await act(async () => {});
+
+  const mobileButton = label => Array.from(container.querySelectorAll('.mobile-gallery-nav button'))
+    .find(element => element.textContent === label);
+  const tap = label => act(() => { mobileButton(label).click(); });
+
+  tap('Filters');
+  tap('Subject');
+  tap('Done');
+  expect(history.length).toBe(1);
+  expect(visibleWork()).toBe(works[1].public_id);
+
+  tap('Albums');
+  tap('Plein Air');
+  expect(history.length).toBe(1);
+  expect(visibleWork()).toBe(works[1].public_id);
+
+  tap('Filters');
+  tap('Subject');
+  tap('Plants');
+  await act(async () => {});
+  expect(history.location.pathname).toBe('/artwork/filter/subject/subj-flowers');
+  expect(history.location.search).toBe('');
+  expect(fetchGallery).toHaveBeenLastCalledWith('subj-flowers');
+  expect(mobileButton('Filters').getAttribute('aria-expanded')).toBe('false');
+
+  tap('Filters');
+  expect(mobileButton('Plants').getAttribute('aria-pressed')).toBe('true');
+
+  tap('Albums');
+  tap('Scenery');
+  await act(async () => {});
+  expect(history.location.pathname).toBe('/artwork/album/scenery-loc');
+
+  await act(async () => { history.goBack(); });
+  expect(history.location.pathname).toBe('/artwork/filter/subject/subj-flowers');
+  await act(async () => { history.goBack(); });
+  expect(visibleWork()).toBe(works[1].public_id);
+});
+
 it.each(['/artwork/album/plein-air-acrylic', '/artwork/filter/subject/subj-politic'])(
   'restores a direct work link on %s',
   async path => {

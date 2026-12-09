@@ -15,6 +15,7 @@ import { filters } from '../../config/filters';
 import { lookupGeo } from '../../utils/geoUtils';
 import FilterNav from '../../components/Navs/FilterNav';
 import AlbumNav from '../../components/Navs/AlbumNav';
+import MobileGalleryNav from '../../components/Navs/MobileGalleryNav';
 import ImageDetail from '../../components/ImageDetail';
 import Stacker from '../../components/Stacker';
 import { sortGallery, getThumbnailSize } from '../../utils/imageApi';
@@ -91,6 +92,11 @@ const ArtworkPage = () => {
 
   const navSwitch = () => {
     history.push(useFilter ? OVERVIEW_PATH : FILTER_PATH);
+  };
+
+  const selectGallery = ({ album, category, option }) => {
+    const nextPath = album ? albumPath(album) : filterPath(category, option);
+    if (nextPath !== pathname) history.push(nextPath);
   };
 
   const workLocation = id => {
@@ -250,24 +256,34 @@ const ArtworkPage = () => {
 
   return (
     <div className="content artwork-gallery">
-      {useFilter ? (
-        <FilterNav
-          filter={filter}
-          categoryIcon={FILTER_ICONS[filter.slug]}
-          selectedOption={filterOption}
-          filterPath={filterPath}
-          overviewPath={FILTER_PATH}
-          updateNavSwitch={navSwitch}
+      <div className="d-lg-none px-3">
+        <MobileGalleryNav
+          albums={albums}
+          filters={filters}
+          selection={useFilter ? { category: filter, option: filterOption } : { album }}
+          onSelect={selectGallery}
         />
-      ) : (
-        <AlbumNav
-          albumPath={albumPath}
-          overviewPath={OVERVIEW_PATH}
-          selectedTag={album.tag}
-          updateNavSwitch={navSwitch}
-        />
-      )}
-      
+      </div>
+      <div className="d-none d-lg-block">
+        {useFilter ? (
+          <FilterNav
+            filter={filter}
+            categoryIcon={FILTER_ICONS[filter.slug]}
+            selectedOption={filterOption}
+            filterPath={filterPath}
+            overviewPath={FILTER_PATH}
+            updateNavSwitch={navSwitch}
+          />
+        ) : (
+          <AlbumNav
+            albumPath={albumPath}
+            overviewPath={OVERVIEW_PATH}
+            selectedTag={album.tag}
+            updateNavSwitch={navSwitch}
+          />
+        )}
+      </div>
+
       <Container className="my-2">
         {galleryFeedback}
       </Container>
@@ -278,7 +294,8 @@ const ArtworkPage = () => {
         </Container>
       ) : (
         <Container className="instructions">
-          <p className="mr-1" style={{fontSize: '2vh', marginTop: '1vh'}}>
+          <p className="d-lg-none">Open Filters and choose an option to view artwork.</p>
+          <p className="mr-1 d-none d-lg-block" style={{fontSize: '2vh', marginTop: '1vh'}}>
             Select a thumbnail from the gallery list to view the images.
           </p>
         </Container>

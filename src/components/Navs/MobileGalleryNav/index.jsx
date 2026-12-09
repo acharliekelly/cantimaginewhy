@@ -27,8 +27,8 @@ const MobileGalleryNav = ({ albums, filters, selection, onSelect }) => {
     closePanel();
   };
 
-  const context = selection?.option
-    ? [selection.category.name, selection.option.name]
+  const context = selection?.category
+    ? [selection.category.name, selection.option?.name]
     : ['Album', selection?.album?.name];
 
   return (
@@ -41,7 +41,7 @@ const MobileGalleryNav = ({ albums, filters, selection, onSelect }) => {
     >
       <div className="mobile-gallery-nav__toolbar">
         <span aria-live="polite">
-          {selection ? context.join(' · ') : 'Browse artwork'}
+          {selection ? context.filter(Boolean).join(' · ') : 'Browse artwork'}
         </span>
         <div className="mobile-gallery-nav__actions">
           <button type="button" aria-expanded={panel === 'albums'} onClick={event => togglePanel(event, 'albums')}>

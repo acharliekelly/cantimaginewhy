@@ -2,7 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { Image, Transformation } from 'cloudinary-react';
 import Container from 'react-bootstrap/Container';
-import { defaultImg, getContextProperty } from '../../utils/cloudinaryApi';
+import { defaultImg } from '../../utils/cloudinaryApi';
+import { getArtworkProperty } from '../../utils/imageContext';
 import classNames from 'classnames';
 // import { withContentRect } from 'react-measure';
 
@@ -17,7 +18,7 @@ const ThumbGallery = props => {
       {galleryImages.map((thumb, index) => (
         <Image key={thumb.public_id}
           className={classNames('responsive', 'thumbnail', { selected: index === imageIndex })}
-          title={getContextProperty(thumb, 'caption')}
+          title={getArtworkProperty(thumb, 'title')}
           publicId={thumb.public_id}
           width={props.thumbSize}
           height={props.thumbSize}

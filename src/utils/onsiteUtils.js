@@ -1,4 +1,5 @@
 import { fetchGallery } from './cloudinaryApi';
+import { getArtworkProperty } from './imageContext';
 
 
 
@@ -63,11 +64,7 @@ export const onsitePhotos = (refKey, useContext = false) => {
  */
 export const isSeriesExist = refKey => {
   return fetchGallery('onsite')
-    .then(resources => exists(resources, refKey))
-}
-
-const exists = (resources, key) => {
-  return resources.some(resource => resource.public_id.includes(key))
+    .then(resources => filterResources(resources, refKey, false).length > 0)
 }
 
 /**
@@ -84,19 +81,9 @@ const resCount = resources => {
   return resources.length
 }
 
-const filterResources = (resources, refKey, useContext) => {
-  if (useContext) {
-    return filterByContext(resources, refKey)
-  } else {
-    return filterByFilename(resources, refKey)
-  }
-}
-
-
-const filterByContext = (resources, refKey) => {
-  return resources.filter(resource => resource.context.custom.ref === refKey);
-}
-
-const filterByFilename = (resources, refKey) => {
-  return resources.filter(resource => resource.public_id.includes(refKey));
-}
+const filterResources = (resources, refKey, useContext) =>
+  resources.filter(resource => {
+    const reference = getArtworkProperty(resource, 'processReference');
+    if (reference) return reference === refKey;
+    return !useContext && resource.public_id.includes(refKey);
+  });

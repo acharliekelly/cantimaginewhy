@@ -2,7 +2,8 @@ import React, { useState, useEffect} from 'react';
 import PropTypes from 'prop-types';
 import Container from 'react-bootstrap/Container';
 import { Image } from 'cloudinary-react';
-import { fetchGallery, getContextProperty }from '../../utils/cloudinaryApi';
+import { fetchGallery }from '../../utils/cloudinaryApi';
+import { getArtworkProperty } from '../../utils/imageContext';
 import { shuffleArray } from '../../utils/miscUtils';
 import { withLightbox } from '../higherOrder/withLightbox';
 
@@ -22,7 +23,7 @@ const SliceGallery = props => {
       {images.map((image, index) => (
           <Image 
             key={index} 
-            title={getContextProperty(image, 'caption', 'Untitled')}
+            title={getArtworkProperty(image, 'title', 'Untitled')}
             responsive 
             height={imageHeight}
             crop="fit" 

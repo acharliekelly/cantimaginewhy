@@ -19,7 +19,8 @@ import MobileGalleryNav from '../../components/Navs/MobileGalleryNav';
 import ImageDetail from '../../components/ImageDetail';
 import Stacker from '../../components/Stacker';
 import { sortGallery, getThumbnailSize } from '../../utils/imageApi';
-import { defaultImg, fetchGallery, getContextProperty } from '../../utils/cloudinaryApi';
+import { defaultImg, fetchGallery } from '../../utils/cloudinaryApi';
+import { getArtworkProperty } from '../../utils/imageContext';
 
 import './artwork.scss';
 
@@ -69,9 +70,9 @@ const ArtworkPage = () => {
   const currentImage = artImages[currentIndex];
   const missingWork = Boolean(currentResult?.images && workId !== null && !currentImage);
   const thumbSize = getThumbnailSize(artImages.length);
-  const productLookup = getContextProperty(currentImage, 'key', null);
+  const productLookup = getArtworkProperty(currentImage, 'processKey', null);
   const geotag = currentImage
-    ? getContextProperty(currentImage, 'geotag', '') || lookupGeo(currentImage.public_id) || ''
+    ? getArtworkProperty(currentImage, 'geotag', '') || lookupGeo(currentImage.public_id) || ''
     : '';
 
   useEffect(() => {

@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import Lightbox from 'react-image-lightbox';
-import { zoomImageSrc, getImageSrc, getContextProperty }from '../../utils/cloudinaryApi';
+import { zoomImageSrc, getImageSrc }from '../../utils/cloudinaryApi';
+import { getArtworkProperty } from '../../utils/imageContext';
 
 import 'react-image-lightbox/style.css';
 
@@ -40,11 +41,11 @@ const ImageZoom = props => {
   }
 
   const getTitle = () => {
-    return getContextProperty(images[currentIndex], 'caption')
+    return getArtworkProperty(images[currentIndex], 'title')
   }
 
   const getCaption = () => {
-    return getContextProperty(images[currentIndex], 'alt');
+    return getArtworkProperty(images[currentIndex], 'caption');
   }
 
   if (images.length > 1) {

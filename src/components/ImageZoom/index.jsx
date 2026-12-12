@@ -2,7 +2,8 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import Lightbox from 'react-image-lightbox';
 import withSizes from 'react-sizes';
-import { zoomImageSrc, getImageSrc, getContextProperty }from '../../utils/cloudinaryApi';
+import { zoomImageSrc, getImageSrc }from '../../utils/cloudinaryApi';
+import { getArtworkProperty } from '../../utils/imageContext';
 
 import 'react-image-lightbox/style.css';
 
@@ -102,8 +103,8 @@ class ImageZoom extends Component {
     if (!this.props.allowLightbox) return '';
 
     const { images, currentIndex } = this.state;
-    const title = getContextProperty(images[currentIndex], 'caption', '');
-    const caption = getContextProperty(images[currentIndex], 'alt', '');
+    const title = getArtworkProperty(images[currentIndex], 'title', '');
+    const caption = getArtworkProperty(images[currentIndex], 'caption', '');
     if (images.length === 1) { // single image, no prev or next
       return (
         <Lightbox 

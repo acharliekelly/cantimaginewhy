@@ -1,75 +1,97 @@
 import { findCatalogImage } from '../catalog';
 
-/**
- * Returns object to use for image detail
- * @param {*} imageObj 
- * 
- * - id: publicId
- * - hasContext: any info
- * - moreInfo: any info beyond title
- * - title: .caption
- * - description: .alt
- * - location, medium, size, year, price: context props 
- * - materialInfo: has medium & size
- * - productLookup: .key (lookup for progress photos)
- * - productKey: .faa (lookup for Products)
- * - forSale: .original == 'available'
- * - forPrint: has .faa value
- * - completed: completion date (yyyy-mm-dd)
- * - hasProgress: has any onsite photos
- */
+// Each entry pairs a stable Cloudinary metadata field ID with its old context key.
+const artworkFields = {
+  title: ['metaTitle', 'caption'],
+  caption: ['metaCaption', 'alt'],
+  location: ['metaLocation', 'location'],
+  medium: ['metaMedium', 'medium'],
+  size: ['metaDimensionNotes', 'size'],
+  year: ['metaCompletionYear', 'year'],
+  completed: ['metaDateCompleted', 'completed'],
+  price: ['metaOrigPrice', 'price'],
+  printReference: ['metaPrintReference', 'faa'],
+  processKey: ['metaKey', 'key'],
+  geotag: ['metaGeotag', 'geotag'],
+  galleryOrder: ['metaGalleryOrder', 'alb-order'],
+  processReference: ['metaProcessReference', 'ref']
+};
+
+const hasValue = value => value !== undefined && value !== null
+  && (typeof value !== 'string' || value.trim() !== '');
+
+const structuredValue = (image, fieldId) =>
+  Array.isArray(image?.metadata)
+    ? image.metadata.find(field => field.external_id === fieldId)?.value
+    : undefined;
+
+export const getArtworkProperty = (image, property, defaultValue = '') => {
+  const catalog = findCatalogImage(image?.public_id);
+  const purchase = catalog?.image.purchase ?? catalog?.artwork.purchase;
+
+  // The catalog owns titles and purchase details for cataloged works.
+  if (property === 'title') {
+    const title = catalog?.image.title ?? catalog?.artwork.title;
+    if (hasValue(title)) return title;
+  }
+  if (catalog) {
+    if (property === 'originalAvailable') return purchase?.originalAvailable === true;
+    if (property === 'printReference') return purchase?.printReference ?? defaultValue;
+    if (property === 'price') return purchase?.originalPrice ?? defaultValue;
+  }
+
+  if (property === 'originalAvailable') {
+    const availability = structuredValue(image, 'metaAvailability');
+    // An explicit set without the original option is authoritative, even if empty.
+    if (Array.isArray(availability)) {
+      return availability.some(option => option?.external_id === '0001');
+    }
+    return image?.context?.custom?.original === 'available';
+  }
+
+  const [fieldId, contextKey] = artworkFields[property] || [];
+  if (!fieldId) return defaultValue;
+  const value = structuredValue(image, fieldId);
+  if (hasValue(value)) return value;
+
+  const legacy = image?.context?.custom?.[contextKey];
+  return hasValue(legacy) ? legacy : defaultValue;
+};
+
+/** Prepare the existing ImageInfo display model from the resolved artwork fields. */
 export const loadImageProps = imageObj => {
   const imgId = imageObj.public_id;
   const catalogEntry = findCatalogImage(imgId);
   const artwork = catalogEntry?.artwork;
   const image = catalogEntry?.image;
-  const purchase = image?.purchase ?? artwork?.purchase;
-    const infoObj = {
-      id: imgId,
-      moreInfo: true,
-      hasContext: Boolean(artwork || imageObj.hasOwnProperty('context')),
-      title: image?.title ?? artwork?.title ?? getPictureProperty(imageObj, 'caption', 'Untitled'),
-      description: getPictureProperty(imageObj, 'alt'),
-      visualDescription: artwork?.description,
-      viewLabel: [image?.label, image?.variantLabel].filter(Boolean).join(' · '),
-      location: getPictureProperty(imageObj, 'location'),
-      medium: getPictureProperty(imageObj, 'medium'),
-      size: getPictureProperty(imageObj, 'size'),
-      year: getPictureProperty(imageObj, 'year'),
-      completed: getPictureProperty(imageObj, 'completed'),
-      forSale: artwork ? purchase?.originalAvailable === true : getPictureProperty(imageObj, 'original') === 'available',
-      forPrint: artwork ? Boolean(purchase?.printReference) : hasProperty(imageObj, 'faa'),
-      productKey: artwork ? purchase?.printReference : getPictureProperty(imageObj, 'faa'),
-      productLookup: getPictureProperty(imageObj, 'key', '-'),
-      price: artwork ? purchase?.originalPrice : getPictureProperty(imageObj, 'price', 'NFS'),
-      materialInfo: hasProperty(imageObj, 'medium') && hasProperty(imageObj, 'size'),
-    }
-    // determine if image has any info beyond title
-    if (!infoObj.hasContext ||    // no context
-        (infoObj.title === 'Untitled' && !(infoObj.forSale || infoObj.forPrint)) || // no title & no sale
-        (!infoObj.year && !infoObj.description && !infoObj.location)) {   // no other info fields
-      infoObj.moreInfo = false;
-    }
-    if (infoObj.completed) {
-      infoObj.dateCompleted = new Date(infoObj.completed);
-    }
-    return infoObj;
-}
+  const get = (property, fallback) => getArtworkProperty(imageObj, property, fallback);
 
-const getPictureProperty = (pictureObj, property, errValue = '') => {
-  let val;
-  try {
-    val = pictureObj.context.custom[property];
-  } catch (err) {
-    val = errValue;
-  }
-  return val;
-}
+  const info = {
+    id: imgId,
+    title: get('title', 'Untitled'),
+    description: get('caption'),
+    visualDescription: artwork?.description,
+    viewLabel: [image?.label, image?.variantLabel].filter(Boolean).join(' · '),
+    location: get('location'),
+    medium: get('medium'),
+    size: get('size'),
+    year: get('year'),
+    completed: get('completed'),
+    forSale: get('originalAvailable'),
+    productKey: get('printReference'),
+    productLookup: get('processKey', '-'),
+    price: get('price', 'NFS')
+  };
 
-const hasProperty = (pictureObj, propertyName) => {
-  if (pictureObj.hasOwnProperty('context')) {
-    return pictureObj.context.custom.hasOwnProperty(propertyName);
-  } else {
-    return false;
-  }
-}
+  info.forPrint = Boolean(info.productKey);
+  info.materialInfo = Boolean(info.medium && info.size);
+  info.hasContext = Boolean(artwork || imageObj.context?.custom ||
+    info.title !== 'Untitled' || info.description || info.location ||
+    info.medium || info.size || info.year || info.completed || info.forSale || info.forPrint);
+  info.moreInfo = Boolean(info.hasContext &&
+    (info.title !== 'Untitled' || info.forSale || info.forPrint) &&
+    (info.year || info.description || info.location));
+  if (info.completed) info.dateCompleted = new Date(info.completed);
+
+  return info;
+};

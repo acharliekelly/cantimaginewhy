@@ -431,3 +431,26 @@ it('uses the configured artwork IDs for the overview and album picker covers', a
   await act(async () => {});
   expect(covers('.album-bar .album-btn img')).toEqual(expected);
 });
+
+it('shows structured metadata for a newly ingested work in the gallery and detail', async () => {
+  const work = {
+    public_id: 'artwork/coaster-silver-k-2026',
+    width: 2319, height: 2389,
+    metadata: [
+      { external_id: 'metaTitle', value: 'Silver K' },
+      { external_id: 'metaCaption', value: 'Silver-colored blackletter K' },
+      { external_id: 'metaMedium', value: 'Metallic leaf on slate' },
+      { external_id: 'metaDimensionNotes', value: '4" x 4"' },
+      { external_id: 'metaCompletionYear', value: 2026 }
+    ]
+  };
+  fetchGallery.mockResolvedValue([work]);
+  renderAt('/artwork/filter/subject/subj-text');
+  await act(async () => {});
+  const detail = container.querySelector('.image-info');
+  expect(detail.querySelector('.title').textContent).toBe('Silver K');
+  expect(detail.textContent).toContain('Silver-colored blackletter K');
+  expect(detail.querySelector('.material-field').textContent).toContain('Metallic leaf on slate, 4" x 4"');
+  expect(detail.querySelector('.year-field').textContent).toContain('2026');
+  expect(thumbnail(work.public_id).title).toBe('Silver K');
+});

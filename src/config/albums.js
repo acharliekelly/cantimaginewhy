@@ -30,7 +30,7 @@ export const albums = [
     "sortField": ".year"
   },
   {
-    "name": "Lettering & Decorative Art",
+    "name": "Decorative",
     "tag": "lettering-decorative",
     "thumbnail": "artwork/gilded-j",
     "description": "Monograms, decorative designs and embellished objects",
@@ -58,13 +58,12 @@ export const albums = [
     "description": "My first type of artwork; like knotwork, but with all right angles. Looks like placemats.",
     "sortField": ".completed"
   },
-  {
-    "name": "Archive",
-    "tag": "archive",
-    "thumbnail": "artwork/nutcracker",
-    "description": "All the other stuff"
-  }
+  // {
+  //   "name": "Archive",
+  //   "tag": "archive",
+  //   "thumbnail": "artwork/nutcracker",
+  //   "description": "All the other stuff"
+  // }
 ];
 
-export const navDescription = `Browse my artwork by album. Each work belongs to one album,
-but it may appear in several filters based on its subject, style, form, or medium.`;
+export const navDescription = `Browse my artwork by album.`;

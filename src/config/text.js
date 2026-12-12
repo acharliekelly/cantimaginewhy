@@ -6,6 +6,17 @@
  */
 export const albumExplanations = {
   // ALBUMS
+  "landscapes": `Some landscapes were painted on site, often with an easel I carried on my bike.
+  Others were painted from photographs I took myself. Either way, I experienced the scene before deciding to paint it.`,
+
+  "name-art": `I started making personalized name tags for groups I was part of, and illustrated name plates for
+  people at work. Both types combine lettering with colors, interests, and designs chosen for the recipient.`,
+
+  "lettering-decorative": `Standalone monograms and decorative designs, including pieces made with metallic leaf
+  and decorated objects.`,
+
+  "portrait": `Sketches and paintings of people, including friends and familiar faces.`,
+
   "plein-air-acrylic": `
   Early in the summer of 2019, I bought a portable easel that I could carry on my bike, along with my other
   art supplies, and started doing acrylic landscape paintings of local landmarks. I quickly discovered that 
@@ -94,6 +105,12 @@ export const albumExplanations = {
   "archive": `My 'Miscellaneous' album, with everything that doesn't fit into some other category`,
 
   // FILTERS
+  "gilt": `Got a set of gilding materials for Christmas 2021, started adding metallic leaf to repertoire.`,
+
+  "plein-air": `Landscapes painted on site, often using a portable easel that I carry on my bike.`,
+
+  "photo-reference": `Landscapes painted from photographs I took with the intention of painting them.`,
+
 
   "pointillist": `When I started learning to paint with watercolors, I lacked access to quality watercolor paper. The 
   trouble with putting watercolor on paper that isn't designed for it is that the paper will start to curl as it becomes

@@ -125,9 +125,9 @@ export const filters = [
     ]
   },
   {
-    "name": "Style",
+    "name": "Style & Form",
     "slug": "style",
-    "description": "Filter by artistic style",
+    "description": "Filter by artistic style, technique or object form",
     "options": [
       {
         "name": "Pointillist",
@@ -172,6 +172,57 @@ export const filters = [
         "thumbnail": "artwork/sunset_slate_rock",
         "description": "Painted rocks",
         "sortField": ".alb-order"
+      },
+      {
+        "name": "Gilded",
+        "tag": "gilt",
+        "thumbnail": "artwork/cs-gild",
+        "description": "Gold and silver leaf glued to a surface",
+        "sortField": ".completed"
+      },
+      {
+        "name": "Stencil",
+        "tag": "stencil",
+        "thumbnail": "artwork/candlemas-front",
+        "description": "Artwork created with stencils",
+        "sortField": ".completed"
+      },
+      {
+        "name": "Plein Air",
+        "tag": "plein-air",
+        "thumbnail": "artwork/a_friday_in_september",
+        "description": "Landscapes painted on site",
+        "sortField": ".completed",
+        "sortDir": "desc"
+      },
+      {
+        "name": "Photo Reference",
+        "tag": "photo-reference",
+        "thumbnail": "artwork/midwinter",
+        "description": "Landscapes painted from photographs",
+        "sortField": ".year",
+        "sortDir": "desc"
+      },
+      {
+        "name": "Coasters",
+        "tag": "form-coaster",
+        "thumbnail": "artwork/coaster-silver-j-2026",
+        "description": "Custom coasters",
+        "sortField": ".year"
+      },
+      {
+        "name": "Name Tags",
+        "tag": "form-name-tag",
+        "thumbnail": "artwork/charlie-7_37671079756_o_fvboho",
+        "description": "Personalized name tags",
+        "sortField": ".caption"
+      },
+      {
+        "name": "Name Plates",
+        "tag": "form-name-plate",
+        "thumbnail": "artwork/emrys_2011",
+        "description": "Illustrated name plates",
+        "sortField": ".caption"
       }
     ]
   },
@@ -297,20 +348,6 @@ export const filters = [
         "thumbnail": "artwork/riparian_balcony",
         "description": "Layered acrylic paints",
         "sortField": ".year"
-      },
-      {
-        "name": "Stencil",
-        "tag": "stencil",
-        "thumbnail": "artwork/candlemas-front",
-        "description": "From a series of Mylar cutouts",
-        "sortField": ".completed"
-      },
-      {
-        "name": "Gilded",
-        "tag": "gild",
-        "thumbnail": "artwork/cs-gild",
-        "description": "Gold and silver leaf glued to a surface",
-        "sortField": ".completed"
       }
     ]
   },

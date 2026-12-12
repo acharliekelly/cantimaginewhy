@@ -63,11 +63,11 @@ const button = name => Array.from(container.querySelectorAll('button'))
 
 it('shows album covers before fetching and returns to them from a gallery', async () => {
   expect(fetchGallery).not.toHaveBeenCalled();
-  expect(link('Plein Air').getAttribute('href')).toBe('/artwork/album/plein-air-acrylic');
+  expect(link('Landscapes').getAttribute('href')).toBe('/artwork/album/landscapes');
   fetchGallery.mockResolvedValue([]);
 
-  await act(async () => { link('Plein Air').click(); });
-  expect(fetchGallery).toHaveBeenCalledWith('plein-air-acrylic');
+  await act(async () => { link('Landscapes').click(); });
+  expect(fetchGallery).toHaveBeenCalledWith('landscapes');
   expect(container.querySelector('.album-overview')).toBeNull();
 
   const overviewLink = link('All albums');
@@ -82,29 +82,29 @@ it('shows album covers before fetching and returns to them from a gallery', asyn
 it('loads a direct album link and follows Back and Forward', async () => {
   fetchGallery.mockResolvedValue([]);
 
-  renderAt('/artwork/album/plein-air-acrylic');
+  renderAt('/artwork/album/landscapes');
   await act(async () => {});
-  expect(link('Plein Air').getAttribute('aria-current')).toBe('page');
+  expect(link('Landscapes').getAttribute('aria-current')).toBe('page');
 
-  await act(async () => { link('Scenery').click(); });
-  expect(fetchGallery).toHaveBeenLastCalledWith('scenery-loc');
+  await act(async () => { link('Name Art').click(); });
+  expect(fetchGallery).toHaveBeenLastCalledWith('name-art');
 
   await act(async () => { history.goBack(); });
-  expect(fetchGallery).toHaveBeenLastCalledWith('plein-air-acrylic');
+  expect(fetchGallery).toHaveBeenLastCalledWith('landscapes');
 
   await act(async () => { history.goForward(); });
-  expect(fetchGallery).toHaveBeenLastCalledWith('scenery-loc');
+  expect(fetchGallery).toHaveBeenLastCalledWith('name-art');
 });
 
 it('retries a failed album without leaving its URL', async () => {
   fetchGallery.mockRejectedValueOnce(new Error('Offline')).mockResolvedValueOnce([]);
 
-  await act(async () => { link('Plein Air').click(); });
-  expect(container.querySelector('[role="alert"]').textContent).toContain('Plein Air');
+  await act(async () => { link('Landscapes').click(); });
+  expect(container.querySelector('[role="alert"]').textContent).toContain('Landscapes');
   expect(container.querySelector('.image-detail')).toBeNull();
 
   await act(async () => { button('Retry').click(); });
-  expect(history.location.pathname).toBe('/artwork/album/plein-air-acrylic');
+  expect(history.location.pathname).toBe('/artwork/album/landscapes');
   expect(fetchGallery).toHaveBeenCalledTimes(2);
   expect(container.querySelector('[role="alert"]')).toBeNull();
 });
@@ -122,13 +122,13 @@ it('ignores an earlier album response after a newer selection', async () => {
     .mockImplementationOnce(() => new Promise(resolve => { finishFirstRequest = resolve; }))
     .mockResolvedValueOnce([]);
 
-  act(() => { link('Plein Air').click(); });
-  expect(container.querySelector('.image-detail [role="status"]').textContent).toContain('Loading Plein Air');
+  act(() => { link('Landscapes').click(); });
+  expect(container.querySelector('.image-detail [role="status"]').textContent).toContain('Loading Landscapes');
   expect(container.querySelector('.image-detail .placeholder')).not.toBeNull();
 
-  await act(async () => { link('Scenery').click(); });
+  await act(async () => { link('Name Art').click(); });
   await act(async () => { finishFirstRequest([]); });
-  expect(container.querySelector('[role="status"]').textContent).toContain('Scenery');
+  expect(container.querySelector('[role="status"]').textContent).toContain('Name Art');
   expect(container.querySelector('.image-detail')).toBeNull();
 });
 
@@ -195,15 +195,15 @@ it.each(['/artwork/filter/unknown', '/artwork/filter/medium/subj-politic'])(
 );
 
 const works = [
-  { public_id: 'art/first', context: { custom: { completed: '2025', caption: 'First' } } },
-  { public_id: 'art/second + study', context: { custom: { completed: '2024', caption: 'Second' } } }
+  { public_id: 'art/first', context: { custom: { completed: '2025', year: '2025', caption: 'First' } } },
+  { public_id: 'art/second + study', context: { custom: { completed: '2024', year: '2024', caption: 'Second' } } }
 ];
 const visibleWork = () => container.querySelector('.image-detail [data-public-id]')?.dataset.publicId;
 const thumbnail = id => Array.from(container.querySelectorAll('.gallery .thumbnail'))
   .find(element => element.dataset.publicId === id);
 
 it('uses mobile gallery choices to navigate and restores the linked work on Back', async () => {
-  const albumUrl = '/artwork/album/plein-air-acrylic?work=art%2Fsecond+%2B+study';
+  const albumUrl = '/artwork/album/landscapes?work=art%2Fsecond+%2B+study';
   fetchGallery.mockResolvedValue(works);
   renderAt(albumUrl);
   await act(async () => {});
@@ -219,7 +219,7 @@ it('uses mobile gallery choices to navigate and restores the linked work on Back
   expect(visibleWork()).toBe(works[1].public_id);
 
   tap('Albums');
-  tap('Plein Air');
+  tap('Landscapes');
   expect(history.length).toBe(1);
   expect(visibleWork()).toBe(works[1].public_id);
 
@@ -236,9 +236,9 @@ it('uses mobile gallery choices to navigate and restores the linked work on Back
   expect(mobileButton('Plants').getAttribute('aria-pressed')).toBe('true');
 
   tap('Albums');
-  tap('Scenery');
+  tap('Name Art');
   await act(async () => {});
-  expect(history.location.pathname).toBe('/artwork/album/scenery-loc');
+  expect(history.location.pathname).toBe('/artwork/album/name-art');
 
   await act(async () => { history.goBack(); });
   expect(history.location.pathname).toBe('/artwork/filter/subject/subj-flowers');
@@ -246,7 +246,7 @@ it('uses mobile gallery choices to navigate and restores the linked work on Back
   expect(visibleWork()).toBe(works[1].public_id);
 });
 
-it.each(['/artwork/album/plein-air-acrylic', '/artwork/filter/subject/subj-politic'])(
+it.each(['/artwork/album/landscapes', '/artwork/filter/subject/subj-politic'])(
   'restores a direct work link on %s',
   async path => {
     fetchGallery.mockResolvedValue(works);
@@ -260,7 +260,7 @@ it.each(['/artwork/album/plein-air-acrylic', '/artwork/filter/subject/subj-polit
 
 it('tracks thumbnail and arrow selections in history without reloading the gallery', async () => {
   fetchGallery.mockResolvedValue(works);
-  renderAt('/artwork/album/plein-air-acrylic');
+  renderAt('/artwork/album/landscapes');
   await act(async () => {});
   expect(visibleWork()).toBe(works[0].public_id);
 
@@ -278,7 +278,7 @@ it('tracks thumbnail and arrow selections in history without reloading the galle
 
 it('offers the gallery URL when the linked work is missing', async () => {
   fetchGallery.mockResolvedValue(works);
-  renderAt('/artwork/album/plein-air-acrylic?work=art%2Fremoved');
+  renderAt('/artwork/album/landscapes?work=art%2Fremoved');
   await act(async () => {});
 
   expect(container.textContent).toContain('Artwork not found in this gallery');
@@ -297,7 +297,7 @@ const pressArrow = (target, key, modifiers = {}) => {
 
 it('navigates with arrow keys before the toolbar receives focus and only advances once on the toolbar', async () => {
   fetchGallery.mockResolvedValue(works);
-  renderAt('/artwork/album/plein-air-acrylic');
+  renderAt('/artwork/album/landscapes');
   await act(async () => {});
 
   pressArrow(document.body, 'ArrowRight');
@@ -313,7 +313,7 @@ it('navigates with arrow keys before the toolbar receives focus and only advance
 
 it('leaves modified shortcuts, editable fields and dialogs alone', async () => {
   fetchGallery.mockResolvedValue(works);
-  renderAt('/artwork/album/plein-air-acrylic');
+  renderAt('/artwork/album/landscapes');
   await act(async () => {});
 
   pressArrow(document.body, 'ArrowRight', { altKey: true });
@@ -343,7 +343,7 @@ it.each(['art/through_a_willow', 'artwork/through_a_willow'])(
       public_id: 'artwork/through_a_willow',
       context: { custom: { caption: 'Through a Willow', original: 'sold', price: '999' } }
     }]);
-    renderAt(`/artwork/album/plein-air-acrylic?work=${encodeURIComponent(publicId)}`);
+    renderAt(`/artwork/album/landscapes?work=${encodeURIComponent(publicId)}`);
     await act(async () => {});
 
     expect(visibleWork()).toBe('artwork/through_a_willow');
@@ -427,7 +427,7 @@ it('uses the configured artwork IDs for the overview and album picker covers', a
   expect(covers('.album-overview .album-cover img')).toEqual(expected);
 
   fetchGallery.mockResolvedValue([]);
-  renderAt('/artwork/album/plein-air-acrylic');
+  renderAt('/artwork/album/landscapes');
   await act(async () => {});
   expect(covers('.album-bar .album-btn img')).toEqual(expected);
 });
@@ -454,3 +454,65 @@ it('shows structured metadata for a newly ingested work in the gallery and detai
   expect(detail.querySelector('.year-field').textContent).toContain('2026');
   expect(thumbnail(work.public_id).title).toBe('Silver K');
 });
+
+it('presents only the nine consolidated album destinations', () => {
+  expect(albums.map(album => album.tag)).toEqual([
+    'landscapes', 'cards', 'name-art', 'coaster', 'lettering-decorative', 'portrait', 'aane', 'plaitwork', 'archive'
+  ]);
+});
+
+it.each([
+  ['plein-air-acrylic', 'landscapes'],
+  ['scenery-loc', 'landscapes'],
+  ['nametag', 'name-art'],
+  ['illumination', 'name-art'],
+  ['gild', 'lettering-decorative'],
+  ['stencil', 'cards']
+])('redirects the old %s album to %s without fetching the old tag', async (oldTag, newTag) => {
+  fetchGallery.mockResolvedValue([]);
+  renderAt('/artwork/album/' + oldTag);
+  await act(async () => {});
+  expect(history.location.pathname).toBe('/artwork/album/' + newTag);
+  expect(fetchGallery).toHaveBeenCalledTimes(1);
+  expect(fetchGallery).toHaveBeenCalledWith(newTag);
+  expect(history.length).toBe(1);
+});
+
+it.each([
+  ['scenery-loc', 'artwork/ampersand-front', 'artwork/ampersand-front', 'cards'],
+  ['gild', 'artwork/pyramid-quest', 'artwork/pyramid-quest', 'cards'],
+  ['gild', 'artwork/edith', 'artwork/edith', 'name-art'],
+  ['illumination', 'nfs/celia-castle', 'artwork/celia-castle', 'cards']
+])('redirects an old %s link for %s to its assigned album', async (oldTag, requestedId, publicId, newTag) => {
+  fetchGallery.mockResolvedValue([{ public_id: publicId }]);
+  renderAt('/artwork/album/' + oldTag + '?work=' + encodeURIComponent(requestedId));
+  await act(async () => {});
+  expect(history.location.pathname).toBe('/artwork/album/' + newTag);
+  expect(new URLSearchParams(history.location.search).get('work')).toBe(requestedId);
+  expect(visibleWork()).toBe(publicId);
+  expect(fetchGallery).toHaveBeenCalledWith(newTag);
+});
+
+it.each([['gild', 'gilt'], ['stencil', 'stencil']])(
+  'preserves a bookmark to the old Medium filter %s',
+  async (oldTag, newTag) => {
+    fetchGallery.mockResolvedValue([{ public_id: 'artwork/example' }]);
+    renderAt('/artwork/filter/medium/' + oldTag + '?work=artwork%2Fexample');
+    await act(async () => {});
+    expect(history.location.pathname).toBe('/artwork/filter/style/' + newTag);
+    expect(new URLSearchParams(history.location.search).get('work')).toBe('artwork/example');
+    expect(fetchGallery).toHaveBeenCalledWith(newTag);
+    expect(visibleWork()).toBe('artwork/example');
+  }
+);
+
+it.each(['gilt','stencil','plein-air','photo-reference','form-coaster','form-name-tag','form-name-plate'])(
+  'loads the new style or form filter %s',
+  async tag => {
+    fetchGallery.mockResolvedValue([]);
+    renderAt('/artwork/filter/style/' + tag);
+    await act(async () => {});
+    expect(fetchGallery).toHaveBeenCalledWith(tag);
+    expect(container.textContent).not.toContain('Filter not found');
+  }
+);

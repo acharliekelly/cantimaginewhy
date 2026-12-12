@@ -3,7 +3,7 @@ import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Button from 'react-bootstrap/Button';
-import { Link, matchPath, useHistory, useLocation } from 'react-router-dom';
+import { Link, Redirect, matchPath, useHistory, useLocation } from 'react-router-dom';
 import { Image, Transformation } from 'cloudinary-react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
@@ -12,6 +12,7 @@ import {
 import { canonicalImageId } from '../../catalog';
 import { albums } from '../../config/albums';
 import { filters } from '../../config/filters';
+import { legacyAlbumRedirects, legacyFilterRedirects } from '../../config/galleryRedirects';
 import { lookupGeo } from '../../utils/geoUtils';
 import FilterNav from '../../components/Navs/FilterNav';
 import AlbumNav from '../../components/Navs/AlbumNav';
@@ -64,6 +65,13 @@ const ArtworkPage = () => {
   const artImages = currentResult?.images || EMPTY_IMAGES;
   const workId = new URLSearchParams(search).get('work');
   const requestedId = canonicalImageId(workId);
+  const oldAlbum = legacyAlbumRedirects[albumMatch?.params.tag];
+  const workAlbum = oldAlbum?.workOverrides?.[requestedId];
+  const newAlbumTag = typeof workAlbum === 'string' ? workAlbum : oldAlbum?.tag;
+  const newFilterPath = legacyFilterRedirects[`${filterSlug}/${optionTag}`];
+  const redirectPath = newAlbumTag
+    ? `${OVERVIEW_PATH}/album/${newAlbumTag}`
+    : newFilterPath ? `${FILTER_PATH}/${newFilterPath}` : null;
   const currentIndex = workId === null ? 0 : artImages.findIndex(image =>
     canonicalImageId(image.public_id) === requestedId
   );
@@ -172,6 +180,10 @@ const ArtworkPage = () => {
     movePrevious: movePrev
   }
 
+
+  if (redirectPath) {
+    return <Redirect to={{ pathname: redirectPath, search, hash }} />;
+  }
 
   if (invalidFilter || (!overview && !useFilter && !album)) {
     return (

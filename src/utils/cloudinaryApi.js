@@ -107,23 +107,6 @@ export const zoomImageSrc = imgObj => {
 }
 
 /**
- * Return a context field from CIO object
- * @param {object} cImage Cloudinary Image Object
- * @param {string} propertyName context field
- * @param {*} defaultValue value if field is missing
- */
-export const getContextProperty = (cImage, propertyName, defaultValue = '') => {
-  let val = defaultValue;
-  try {
-    val = cImage.context.custom[propertyName];
-  } catch (err) {
-    val = defaultValue;
-  }
-  return val;
-}
-
-
-/**
  * Get image for Parallax bkg (about page)
  * @param {string} publicId 
  */

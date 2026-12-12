@@ -1,4 +1,5 @@
-import { getContextProperty, getImageSrc, cloudUrl } from './cloudinaryApi';
+import { getImageSrc, cloudUrl } from './cloudinaryApi';
+import { getArtworkProperty } from './imageContext';
 
 /**
  * Get thumbnail size based on image count
@@ -45,10 +46,10 @@ const defaultTitle = 'Untitled';
  * @param {string} propertyName 
  * @param {*} defaultValue 
  */
-const getContextProps = (ab, propertyName, defaultValue) => {
+const getArtworkProps = (ab, propertyName, defaultValue) => {
   const [a, b] = ab;
-  const aVal = getContextProperty(a, propertyName, defaultValue);
-  const bVal = getContextProperty(b, propertyName, defaultValue);
+  const aVal = getArtworkProperty(a, propertyName, defaultValue);
+  const bVal = getArtworkProperty(b, propertyName, defaultValue);
   return [aVal, bVal];
 }
 
@@ -65,17 +66,17 @@ const compareUploadDate = (a, b) => {
 }
 
 const compareCompletedOn = (a, b) => {
-  const [aStr, bStr] = getContextProps([a,b], 'completed', '2009-01-01');
+  const [aStr, bStr] = getArtworkProps([a,b], 'completed', '2009-01-01');
   return Date.parse(aStr) - Date.parse(bStr);
 }
 
 const compareYear = (a, b) => {
-  const [aYear, bYear] = getContextProps([a,b], 'year', defaultYear);
+  const [aYear, bYear] = getArtworkProps([a,b], 'year', defaultYear);
   return aYear - bYear;
 }
 
 const compareTitle = (a, b) => {
-  const [aTitle,bTitle] = getContextProps([a,b], 'caption', defaultTitle);
+  const [aTitle,bTitle] = getArtworkProps([a,b], 'title', defaultTitle);
   if (aTitle && bTitle)
     return aTitle.toLowerCase().localeCompare(bTitle.toLowerCase());
   else
@@ -87,17 +88,17 @@ const compareFilename = (a, b) => {
 }
 
 const compareAlbumOrder = (a, b) => {
-  const [aOrder, bOrder] = getContextProps([a,b], 'alb-order', 0);
+  const [aOrder, bOrder] = getArtworkProps([a,b], 'galleryOrder', 0);
   return parseInt(aOrder) - parseInt(bOrder);
 }
 
 const comparePrice = (a, b) => {
-  const [aPrice, bPrice] = getContextProps([a,b], 'price', 0);
+  const [aPrice, bPrice] = getArtworkProps([a,b], 'price', 0);
   return parseInt(aPrice) - parseInt(bPrice);
 }
 
 const compareLocation = (a, b) => {
-  const [aLoc, bLoc] = getContextProps([a,b], 'location', 'z');
+  const [aLoc, bLoc] = getArtworkProps([a,b], 'location', 'z');
   if (aLoc && bLoc)
     return aLoc.localeCompare(bLoc);
   else 

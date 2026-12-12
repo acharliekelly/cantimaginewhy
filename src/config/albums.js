@@ -49,6 +49,13 @@ export const albums = [
     "description": "Like name tags, but bigger",
     "sortField": ".alb-order"
   },
+  {
+    "name": "Coasters",
+    "tag": "coaster",
+    "thumbnail": "artwork/coaster-silver-j-2026",
+    "description": "Custom coasters I've made",
+    "sortField": ".year"
+  },
   // {
   //   "name": "Knotwork",
   //   "tag": "woven",
@@ -71,14 +78,14 @@ export const albums = [
     "sortField": ".completed",
     "sortDir": "desc"
   },
-  {
-    "name": "Woke",
-    "tag": "subj-politic",
-    "thumbnail": "artwork/rbg_flag",
-    "description": "Inspired by current events",
-    "sortField": ".completed",
-    "sortDir": "desc"
-  },
+  // {
+  //   "name": "Woke",
+  //   "tag": "subj-politic",
+  //   "thumbnail": "artwork/rbg_flag",
+  //   "description": "Inspired by current events",
+  //   "sortField": ".completed",
+  //   "sortDir": "desc"
+  // },
   {
     "name": "AANE",
     "tag": "aane",

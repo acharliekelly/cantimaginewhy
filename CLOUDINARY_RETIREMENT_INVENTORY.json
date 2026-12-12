@@ -1,0 +1,1812 @@
+{
+  "recorded_at": "2026-12-12T03:49:31.979037+00:00",
+  "purpose": "Before retirement; authenticated delivery changes only",
+  "assets": [
+    {
+      "asset_id": "ed4a5abd9cb961c28170a57b782f294d",
+      "public_id": "artwork/emerald",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 2146814,
+      "width": 2532,
+      "height": 3508,
+      "version": 1609628074,
+      "tags": [
+        "era-romantic",
+        "retire"
+      ],
+      "metadata": {
+        "metaCompletionYear": 2021,
+        "metaDateCompleted": "2021-01-01",
+        "metaDimensionNotes": "9\" x 12\"",
+        "metaGalleryOrder": 5,
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaSizeLength": 9,
+        "metaSizeWidth": 12,
+        "metaTitle": "Emerald"
+      },
+      "context": {
+        "alb-order": "5",
+        "album": "Colorful Pieces",
+        "caption": "Emerald",
+        "completed": "2021-01-01",
+        "size": "9\" x 12\"",
+        "year": "2021"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "c974efbf10f888cba13967afb55024db",
+      "public_id": "artwork/yinyang",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 1682006,
+      "width": 2693,
+      "height": 2609,
+      "version": 1588614514,
+      "tags": [
+        "artwork",
+        "era-quarantine",
+        "graphite",
+        "period:quarantine",
+        "retire"
+      ],
+      "metadata": {
+        "metaCaption": "crochet pattern",
+        "metaCompletionYear": 2020,
+        "metaDateCompleted": "2020-04-15",
+        "metaDimensionNotes": "9\" x 12\"",
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaSizeLength": 9,
+        "metaSizeWidth": 12,
+        "metaTitle": "Stylized Yin-Yang"
+      },
+      "context": {
+        "alt": "crochet pattern",
+        "caption": "Stylized Yin-Yang",
+        "completed": "2020-04-15",
+        "size": "9\" x 12\"",
+        "year": "2020"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "c4c77872e77f52652036557c4bd3317a",
+      "public_id": "artwork/trachtenberg1",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 348961,
+      "width": 1268,
+      "height": 1693,
+      "version": 1586203921,
+      "tags": [
+        "album:people",
+        "artwork",
+        "early-work",
+        "graphite",
+        "nfs",
+        "pencil",
+        "period:early",
+        "portrait",
+        "portrait-old",
+        "retire",
+        "subj-people",
+        "subject:people"
+      ],
+      "metadata": {
+        "metaCompletionYear": 2010,
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Michelle Trachtenberg"
+      },
+      "context": {
+        "caption": "Michelle Trachtenberg",
+        "year": "2010"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "e25f7f4afc83a19dd888cd3d688d9cd5",
+      "public_id": "artwork/nylon1",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 351726,
+      "width": 1155,
+      "height": 1617,
+      "version": 1586203920,
+      "tags": [
+        "album:people",
+        "artwork",
+        "early-work",
+        "graphite",
+        "nfs",
+        "pencil",
+        "period:early",
+        "portrait",
+        "portrait-old",
+        "retire",
+        "subj-people",
+        "subject:people"
+      ],
+      "metadata": {
+        "metaCaption": "nylon",
+        "metaCompletionYear": 2010,
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Unknown"
+      },
+      "context": {
+        "alt": "nylon",
+        "caption": "Unknown",
+        "year": "2010"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "79cde5630e9625b342e6489c18dc28a8",
+      "public_id": "artwork/trachtenberg2",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 120202,
+      "width": 1262,
+      "height": 1680,
+      "version": 1586203920,
+      "tags": [
+        "album:people",
+        "artwork",
+        "early-work",
+        "graphite",
+        "nfs",
+        "pencil",
+        "period:early",
+        "portrait",
+        "portrait-old",
+        "retire",
+        "subj-people",
+        "subject:people"
+      ],
+      "metadata": {
+        "metaCompletionYear": 2010,
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Michelle Trachtenberg"
+      },
+      "context": {
+        "caption": "Michelle Trachtenberg",
+        "year": "2010"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "ef827d1f3d2b533063f3368d12b83dfb",
+      "public_id": "artwork/vogue_stone3",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 38742,
+      "width": 833,
+      "height": 1233,
+      "version": 1586203920,
+      "tags": [
+        "album:people",
+        "artwork",
+        "early-work",
+        "graphite",
+        "nfs",
+        "pencil",
+        "period:early",
+        "portrait",
+        "portrait-old",
+        "retire",
+        "subj-people",
+        "subject:people"
+      ],
+      "metadata": {
+        "metaCaption": "vogue",
+        "metaCompletionYear": 2010,
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Emma Stone"
+      },
+      "context": {
+        "alt": "vogue",
+        "caption": "Emma Stone",
+        "year": "2010"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "4b1201a664056f477960a648d0114d25",
+      "public_id": "artwork/nicole_miller_nylon",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 197681,
+      "width": 1275,
+      "height": 1750,
+      "version": 1586203919,
+      "tags": [
+        "album:people",
+        "artwork",
+        "early-work",
+        "medium:watercolor",
+        "nfs",
+        "period:early",
+        "portrait",
+        "portrait-old",
+        "retire",
+        "subj-people",
+        "subject:people",
+        "watercolor"
+      ],
+      "metadata": {
+        "metaCaption": "nylon",
+        "metaCompletionYear": 2010,
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Nicole Miller"
+      },
+      "context": {
+        "alt": "nylon",
+        "caption": "Nicole Miller",
+        "year": "2010"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "3f92159d053784e6f4dd90090e3fe17d",
+      "public_id": "artwork/sam_page",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 130516,
+      "width": 1243,
+      "height": 1649,
+      "version": 1586203919,
+      "tags": [
+        "album:people",
+        "artwork",
+        "early-work",
+        "graphite",
+        "nfs",
+        "pencil",
+        "period:early",
+        "portrait",
+        "portrait-old",
+        "retire",
+        "subj-people",
+        "subject:people"
+      ],
+      "metadata": {
+        "metaCompletionYear": 2011,
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Sam Page"
+      },
+      "context": {
+        "caption": "Sam Page",
+        "year": "2011"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "9349ea66a8575e39096ad7efd1ae5432",
+      "public_id": "artwork/Natalie_Portman_cosmo",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 152513,
+      "width": 1249,
+      "height": 1693,
+      "version": 1586203918,
+      "tags": [
+        "album:people",
+        "artwork",
+        "early-work",
+        "graphite",
+        "nfs",
+        "pencil",
+        "period:early",
+        "portrait",
+        "portrait-old",
+        "retire",
+        "subj-people",
+        "subject:people"
+      ],
+      "metadata": {
+        "metaCaption": "cosmo",
+        "metaCompletionYear": 2010,
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Natalie Portman"
+      },
+      "context": {
+        "alt": "cosmo",
+        "caption": "Natalie Portman",
+        "year": "2010"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "d53e5d5052ee26721dad86fd9d1a9f56",
+      "public_id": "artwork/mulligan",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 177606,
+      "width": 1224,
+      "height": 1586,
+      "version": 1586203917,
+      "tags": [
+        "album:people",
+        "artwork",
+        "early-work",
+        "graphite",
+        "nfs",
+        "pencil",
+        "period:early",
+        "portrait",
+        "portrait-old",
+        "retire",
+        "subj-people",
+        "subject:people"
+      ],
+      "metadata": {
+        "metaCompletionYear": 2010,
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Carey Mulligan"
+      },
+      "context": {
+        "caption": "Carey Mulligan",
+        "year": "2010"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "82e27f632b765e9c70da590f37a87d49",
+      "public_id": "artwork/maxim3",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 176135,
+      "width": 1073,
+      "height": 1548,
+      "version": 1586203917,
+      "tags": [
+        "album:people",
+        "artwork",
+        "early-work",
+        "graphite",
+        "nfs",
+        "pencil",
+        "period:early",
+        "portrait",
+        "portrait-old",
+        "retire",
+        "subj-people",
+        "subject:people"
+      ],
+      "metadata": {
+        "metaCaption": "maxim",
+        "metaCompletionYear": 2010,
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Unknown"
+      },
+      "context": {
+        "alt": "maxim",
+        "caption": "Unknown",
+        "year": "2010"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "7a00ba9c770aeaec87a8aa467feb8b21",
+      "public_id": "artwork/maxim1",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 255931,
+      "width": 1104,
+      "height": 1705,
+      "version": 1586203916,
+      "tags": [
+        "nfs",
+        "retire"
+      ],
+      "metadata": {
+        "metaCaption": "maxim",
+        "metaCompletionYear": 2010,
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Unknown"
+      },
+      "context": {
+        "alt": "maxim",
+        "caption": "Unknown",
+        "year": "2010"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "b8a7a84e6f9d83b559544999901dd215",
+      "public_id": "artwork/maxim2",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 148073,
+      "width": 883,
+      "height": 1699,
+      "version": 1586203916,
+      "tags": [
+        "nfs",
+        "retire"
+      ],
+      "metadata": {
+        "metaCaption": "maxim",
+        "metaCompletionYear": 2010,
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Unknown"
+      },
+      "context": {
+        "alt": "maxim",
+        "caption": "Unknown",
+        "year": "2010"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "bc8355e67ba5c4bcd187b1956d2216f5",
+      "public_id": "artwork/cosmo-katy",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 289766,
+      "width": 1275,
+      "height": 1705,
+      "version": 1586203914,
+      "tags": [
+        "album:people",
+        "artwork",
+        "early-work",
+        "graphite",
+        "nfs",
+        "pencil",
+        "period:early",
+        "portrait",
+        "portrait-old",
+        "retire",
+        "subj-people",
+        "subject:people"
+      ],
+      "metadata": {
+        "metaCaption": "cosmo",
+        "metaCompletionYear": 2010,
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Katy Perry"
+      },
+      "context": {
+        "alt": "cosmo",
+        "caption": "Katy Perry",
+        "year": "2010"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "4c61005f48c22733a68c30c90b5ae6bb",
+      "public_id": "artwork/drew_covergirl",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 133567,
+      "width": 1275,
+      "height": 1674,
+      "version": 1586203914,
+      "tags": [
+        "album:people",
+        "artwork",
+        "early-work",
+        "graphite",
+        "nfs",
+        "pencil",
+        "period:early",
+        "portrait",
+        "portrait-old",
+        "retire",
+        "subj-people",
+        "subject:people"
+      ],
+      "metadata": {
+        "metaCaption": "Cover Girl ad",
+        "metaCompletionYear": 2010,
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Drew Barrymore"
+      },
+      "context": {
+        "alt": "Cover Girl ad",
+        "caption": "Drew Barrymore",
+        "year": "2010"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "2796c614a4927f6d6326f51ecc21f4a5",
+      "public_id": "artwork/cosmo8",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 188616,
+      "width": 637,
+      "height": 869,
+      "version": 1586203913,
+      "tags": [
+        "album:people",
+        "artwork",
+        "colored-pencil",
+        "early-work",
+        "medium:colored-pencil",
+        "nfs",
+        "pencil",
+        "period:early",
+        "portrait",
+        "portrait-old",
+        "retire",
+        "subj-people",
+        "subject:people"
+      ],
+      "metadata": {
+        "metaCaption": "cosmo",
+        "metaCompletionYear": 2010,
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Unknown"
+      },
+      "context": {
+        "alt": "cosmo",
+        "caption": "Unknown",
+        "year": "2010"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "17067383bdecd84772537f92712b0787",
+      "public_id": "artwork/cosmo6",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 156805,
+      "width": 637,
+      "height": 872,
+      "version": 1586203912,
+      "tags": [
+        "album:people",
+        "artwork",
+        "early-work",
+        "graphite",
+        "nfs",
+        "pencil",
+        "period:early",
+        "portrait",
+        "portrait-old",
+        "retire",
+        "subj-people",
+        "subject:people"
+      ],
+      "metadata": {
+        "metaCaption": "cosmo",
+        "metaCompletionYear": 2010,
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Unknown"
+      },
+      "context": {
+        "alt": "cosmo",
+        "caption": "Unknown",
+        "year": "2010"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "a62906e0a9b53a6d4ca5ea1256bbe292",
+      "public_id": "artwork/carly_craig_maxim",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 417273,
+      "width": 1254,
+      "height": 1704,
+      "version": 1586203912,
+      "tags": [
+        "album:people",
+        "artwork",
+        "early-work",
+        "graphite",
+        "nfs",
+        "pencil",
+        "period:early",
+        "portrait",
+        "portrait-old",
+        "retire",
+        "subj-people",
+        "subject:people"
+      ],
+      "metadata": {
+        "metaCaption": "maxim",
+        "metaCompletionYear": 2010,
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Carly Craig"
+      },
+      "context": {
+        "alt": "maxim",
+        "caption": "Carly Craig",
+        "year": "2010"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "ba099a9c868a0fa4e7cb27c393b0a03d",
+      "public_id": "artwork/cosmo3",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 165415,
+      "width": 1237,
+      "height": 1636,
+      "version": 1586203912,
+      "tags": [
+        "album:people",
+        "artwork",
+        "early-work",
+        "graphite",
+        "nfs",
+        "pencil",
+        "period:early",
+        "portrait",
+        "portrait-old",
+        "retire",
+        "subj-people",
+        "subject:people"
+      ],
+      "metadata": {
+        "metaCaption": "cosmo",
+        "metaCompletionYear": 2010,
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Unknown"
+      },
+      "context": {
+        "alt": "cosmo",
+        "caption": "Unknown",
+        "year": "2010"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "dd5fdb1c1fcc49af142cd78e748e14d8",
+      "public_id": "artwork/cosmo1",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 240826,
+      "width": 1268,
+      "height": 1731,
+      "version": 1586203912,
+      "tags": [
+        "album:people",
+        "artwork",
+        "early-work",
+        "graphite",
+        "nfs",
+        "pencil",
+        "period:early",
+        "portrait",
+        "portrait-old",
+        "retire",
+        "subj-people",
+        "subject:people"
+      ],
+      "metadata": {
+        "metaCaption": "cosmo",
+        "metaCompletionYear": 2010,
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Unknown"
+      },
+      "context": {
+        "alt": "cosmo",
+        "caption": "Unknown",
+        "year": "2010"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "bc9fb6c5b75e138b84fdf2bad2d446b0",
+      "public_id": "artwork/cosmo5",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 77494,
+      "width": 637,
+      "height": 876,
+      "version": 1586203912,
+      "tags": [
+        "album:people",
+        "artwork",
+        "early-work",
+        "graphite",
+        "nfs",
+        "pencil",
+        "period:early",
+        "portrait",
+        "portrait-old",
+        "retire",
+        "subj-people",
+        "subject:people"
+      ],
+      "metadata": {
+        "metaCaption": "cosmo",
+        "metaCompletionYear": 2011,
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Michelle Trachtenberg"
+      },
+      "context": {
+        "alt": "cosmo",
+        "caption": "Michelle Trachtenberg",
+        "year": "2011"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "43d1e03f067cbca854a0f677b3558fa2",
+      "public_id": "artwork/17prom4",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 141859,
+      "width": 889,
+      "height": 1668,
+      "version": 1586203910,
+      "tags": [
+        "album:people",
+        "artwork",
+        "early-work",
+        "graphite",
+        "nfs",
+        "pencil",
+        "period:early",
+        "portrait",
+        "portrait-old",
+        "retire",
+        "subj-people",
+        "subject:people"
+      ],
+      "metadata": {
+        "metaCaption": "17 magazine",
+        "metaCompletionYear": 2010,
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Unknown"
+      },
+      "context": {
+        "alt": "17 magazine",
+        "caption": "Unknown",
+        "year": "2010"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "3aa22522a87a295875d40ee88b8e33c8",
+      "public_id": "artwork/17prom3",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 189936,
+      "width": 1275,
+      "height": 1687,
+      "version": 1586203910,
+      "tags": [
+        "album:people",
+        "artwork",
+        "early-work",
+        "graphite",
+        "nfs",
+        "pencil",
+        "period:early",
+        "portrait",
+        "portrait-old",
+        "retire",
+        "subj-people",
+        "subject:people"
+      ],
+      "metadata": {
+        "metaCaption": "17 magazine",
+        "metaCompletionYear": 2010,
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "possibly a necklace ad"
+      },
+      "context": {
+        "alt": "17 magazine",
+        "caption": "possibly a necklace ad",
+        "year": "2010"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "72b6f2db7a699c02e347a980b5b9bc2f",
+      "public_id": "artwork/amazon_boy",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 150306,
+      "width": 625,
+      "height": 832,
+      "version": 1586203910,
+      "tags": [
+        "album:people",
+        "artwork",
+        "early-work",
+        "graphite",
+        "nfs",
+        "pencil",
+        "period:early",
+        "portrait",
+        "portrait-old",
+        "retire",
+        "subj-people",
+        "subject:people"
+      ],
+      "metadata": {
+        "metaCaption": "National Geographic",
+        "metaCompletionYear": 2010,
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Amazon Boy"
+      },
+      "context": {
+        "alt": "National Geographic",
+        "caption": "Amazon Boy",
+        "year": "2010"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "9b5b3db287bf6077516303b813878742",
+      "public_id": "artwork/seventeen-prom2",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 228233,
+      "width": 1256,
+      "height": 1705,
+      "version": 1586203910,
+      "tags": [
+        "album:people",
+        "artwork",
+        "early-work",
+        "graphite",
+        "nfs",
+        "pencil",
+        "period:early",
+        "portrait",
+        "portrait-old",
+        "retire",
+        "subj-people",
+        "subject:people"
+      ],
+      "metadata": {
+        "metaCaption": "17 magazine",
+        "metaCompletionYear": 2010,
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Aimee Teegarden"
+      },
+      "context": {
+        "alt": "17 magazine",
+        "caption": "Aimee Teegarden",
+        "year": "2010"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "04b80f9cba4d1ed7069a8229f6384e92",
+      "public_id": "artwork/alicia-keys",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 209908,
+      "width": 1205,
+      "height": 1668,
+      "version": 1585467323,
+      "tags": [
+        "album:people",
+        "artwork",
+        "celebrity-portrait",
+        "era-learning",
+        "pencil",
+        "portrait",
+        "portrait-old",
+        "retire",
+        "subj-people",
+        "subject:people"
+      ],
+      "metadata": {
+        "metaCompletionYear": 2010,
+        "metaDimensionNotes": "9\" x 12\"",
+        "metaMedium": "graphite on paper",
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaSizeLength": 9,
+        "metaSizeWidth": 12,
+        "metaTitle": "Alicia Keys"
+      },
+      "context": {
+        "album": "Celebrities",
+        "caption": "Alicia Keys",
+        "medium": "graphite on paper",
+        "size": "9\" x 12\"",
+        "year": "2010"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "f2d3a0ae7bf8386caa3ff91bd2c70d5d",
+      "public_id": "artwork/emma-stone",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 99320,
+      "width": 858,
+      "height": 1177,
+      "version": 1585467321,
+      "tags": [
+        "album:people",
+        "artwork",
+        "celebrity-portrait",
+        "early-work",
+        "pencil",
+        "period:early",
+        "portrait",
+        "portrait-old",
+        "retire",
+        "subj-people",
+        "subject:people"
+      ],
+      "metadata": {
+        "metaCompletionYear": 2012,
+        "metaDimensionNotes": "9\" x 12\"",
+        "metaMedium": "graphite on paper",
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaSizeLength": 9,
+        "metaSizeWidth": 12,
+        "metaTitle": "Emma Stone"
+      },
+      "context": {
+        "album": "Celebrities",
+        "caption": "Emma Stone",
+        "medium": "graphite on paper",
+        "size": "9\" x 12\"",
+        "year": "2012"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "20de36882427e8d29efd43fafce35868",
+      "public_id": "artwork/lucy-hale",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 471397,
+      "width": 1268,
+      "height": 1750,
+      "version": 1585467320,
+      "tags": [
+        "album:people",
+        "artwork",
+        "celebrity-portrait",
+        "early-work",
+        "pencil",
+        "period:early",
+        "portrait",
+        "portrait-old",
+        "retire",
+        "subj-people",
+        "subject:people"
+      ],
+      "metadata": {
+        "metaCompletionYear": 2012,
+        "metaDimensionNotes": "9\" x 12\"",
+        "metaMedium": "graphite on paper",
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaSizeLength": 9,
+        "metaSizeWidth": 12,
+        "metaTitle": "Lucy Hale"
+      },
+      "context": {
+        "album": "Celebrities",
+        "caption": "Lucy Hale",
+        "medium": "graphite on paper",
+        "size": "9\" x 12\"",
+        "year": "2012"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "31da2abeae7d48a7b91640c3ee683906",
+      "public_id": "artwork/taylor-swift",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 161633,
+      "width": 1211,
+      "height": 1580,
+      "version": 1585467318,
+      "tags": [
+        "album:people",
+        "artwork",
+        "celebrity-portrait",
+        "era-learning",
+        "pencil",
+        "portrait",
+        "portrait-old",
+        "retire",
+        "subj-people",
+        "subject:people"
+      ],
+      "metadata": {
+        "metaCompletionYear": 2012,
+        "metaDimensionNotes": "9\" x 12\"",
+        "metaMedium": "graphite on paper",
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaSizeLength": 9,
+        "metaSizeWidth": 12,
+        "metaTitle": "Taylor Swift"
+      },
+      "context": {
+        "album": "Celebrities",
+        "caption": "Taylor Swift",
+        "medium": "graphite on paper",
+        "size": "9\" x 12\"",
+        "year": "2012"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "4101b34ba77fb660783348b7696e2f5f",
+      "public_id": "artwork/lillies",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 363204,
+      "width": 1743,
+      "height": 1268,
+      "version": 1585446002,
+      "tags": [
+        "album:archive",
+        "archive",
+        "artwork",
+        "era-learning",
+        "medium:watercolor-pencil",
+        "retire",
+        "subj-flowers",
+        "subject:flowers",
+        "watercolor pencil"
+      ],
+      "metadata": {
+        "metaCompletionYear": 2011,
+        "metaMedium": "watercolor pencil",
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Lilies"
+      },
+      "context": {
+        "caption": "Lilies",
+        "medium": "watercolor pencil",
+        "year": "2011"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "0f522fc1fe85c2f864d675740d614a12",
+      "public_id": "artwork/nativity",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 224126,
+      "width": 1737,
+      "height": 1013,
+      "version": 1585446001,
+      "tags": [
+        "album:archive",
+        "archive",
+        "artwork",
+        "era-learning",
+        "pencil",
+        "retire",
+        "subj-religion"
+      ],
+      "metadata": {
+        "metaCompletionYear": 2011,
+        "metaMedium": "pencil",
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Nativity"
+      },
+      "context": {
+        "caption": "Nativity",
+        "medium": "pencil",
+        "year": "2011"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "c167c0de69c4658b1e9b72658cd7561b",
+      "public_id": "artwork/village-i",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 299296,
+      "width": 1230,
+      "height": 1334,
+      "version": 1585445999,
+      "tags": [
+        "album:archive",
+        "archive",
+        "artwork",
+        "early-work",
+        "pencil",
+        "period:early",
+        "retire"
+      ],
+      "metadata": {
+        "metaCaption": "Miniature wooden village",
+        "metaCompletionYear": 2011,
+        "metaMedium": "pencil",
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Village 1"
+      },
+      "context": {
+        "alt": "Miniature wooden village",
+        "caption": "Village 1",
+        "medium": "pencil",
+        "year": "2011"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "b1a42f255cff9021ce905935223f2b39",
+      "public_id": "artwork/village-ii",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 166147,
+      "width": 1268,
+      "height": 1504,
+      "version": 1585445998,
+      "tags": [
+        "album:archive",
+        "archive",
+        "artwork",
+        "early-work",
+        "pencil",
+        "period:early",
+        "retire"
+      ],
+      "metadata": {
+        "metaCaption": "Miniature ceramic village",
+        "metaCompletionYear": 2011,
+        "metaMedium": "pencil",
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Village 2"
+      },
+      "context": {
+        "alt": "Miniature ceramic village",
+        "caption": "Village 2",
+        "medium": "pencil",
+        "year": "2011"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "739bb13da2c4d4c49da4e26ce420d7ce",
+      "public_id": "artwork/towerhill",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 129484,
+      "width": 1003,
+      "height": 1303,
+      "version": 1585445998,
+      "tags": [
+        "album:archive",
+        "archive",
+        "artwork",
+        "early-work",
+        "pencil",
+        "period:early",
+        "retire",
+        "subj-flowers",
+        "subject:flowers"
+      ],
+      "metadata": {
+        "metaCompletionYear": 2011,
+        "metaMedium": "pencil",
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Plant"
+      },
+      "context": {
+        "caption": "Plant",
+        "medium": "pencil",
+        "year": "2011"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "cd8f7cbaaee4fa38845c4b962daed0d7",
+      "public_id": "artwork/bd_card",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 2414813,
+      "width": 2708,
+      "height": 1610,
+      "version": 1583877288,
+      "tags": [
+        "artwork",
+        "retire",
+        "watchmen"
+      ],
+      "metadata": {
+        "metaCompletionYear": 2020,
+        "metaGalleryOrder": 1,
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Birthday Card"
+      },
+      "context": {
+        "alb-order": "1",
+        "album": "watchmen",
+        "caption": "Birthday Card",
+        "year": "2020"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "2058be11ee924f64d936064dac621030",
+      "public_id": "artwork/rev-marc-fredette-2_n32e09",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 278886,
+      "width": 3649,
+      "height": 2262,
+      "version": 1568851414,
+      "tags": [
+        "album:nametag",
+        "artwork",
+        "nametag",
+        "nametag-fpw",
+        "nominart",
+        "retire",
+        "subj-religion"
+      ],
+      "metadata": {
+        "metaCaption": "chalice",
+        "metaCompletionYear": 2019,
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Rev Marc Fredette"
+      },
+      "context": {
+        "album": "Name Tags",
+        "alt": "chalice",
+        "caption": "Rev Marc Fredette",
+        "year": "2019"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "cbea5c77de7c15291a24a41ffb8dcbe4",
+      "public_id": "artwork/daphne-blount_paaw8x",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 277928,
+      "width": 3604,
+      "height": 2211,
+      "version": 1568851414,
+      "tags": [
+        "album:nametag",
+        "artwork",
+        "nametag",
+        "nametag-fpw",
+        "nominart",
+        "retire"
+      ],
+      "metadata": {
+        "metaCaption": "hands",
+        "metaCompletionYear": 2019,
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Daphne Blount"
+      },
+      "context": {
+        "album": "Name Tags",
+        "alt": "hands",
+        "caption": "Daphne Blount",
+        "year": "2019"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "9e71d2c1bcb93ef99d09e38806d0d058",
+      "public_id": "artwork/paperclip_26745185322_o_sac8xg",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 294162,
+      "width": 637,
+      "height": 865,
+      "version": 1568841827,
+      "tags": [
+        "album:archive",
+        "archive",
+        "artwork",
+        "era-learning",
+        "nfs",
+        "subj-abstract",
+        "retire"
+      ],
+      "metadata": {
+        "metaPrimarySubject": "q3ycf3huaide6cmzm21t",
+        "metaProtected": "jusyhdyaww6fzc4o5it3"
+      },
+      "context": {
+        "album": "Illustrated Name Plates"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "bb9263ad818683cc34a72db76895be1e",
+      "public_id": "artwork/knot-iii_26745185232_o_d7fkfa",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 374578,
+      "width": 1712,
+      "height": 1275,
+      "version": 1568841826,
+      "tags": [
+        "artwork",
+        "era-learning",
+        "knotwork",
+        "nfs",
+        "retire",
+        "style:knotwork",
+        "subj-abstract",
+        "woven"
+      ],
+      "metadata": {
+        "metaPrimarySubject": "q3ycf3huaide6cmzm21t",
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Knots III"
+      },
+      "context": {
+        "album": "Knotwork",
+        "caption": "Knots III"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "49c5d11a07ba7af6bb81edd6c11be440",
+      "public_id": "artwork/knot-i_26745185302_o_dv4grc",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 185738,
+      "width": 637,
+      "height": 766,
+      "version": 1568841826,
+      "tags": [
+        "album:archive",
+        "archive",
+        "artwork",
+        "era-learning",
+        "nfs",
+        "pencil",
+        "subj-abstract",
+        "retire"
+      ],
+      "metadata": {
+        "metaPrimarySubject": "q3ycf3huaide6cmzm21t",
+        "metaProtected": "jusyhdyaww6fzc4o5it3"
+      },
+      "context": {
+        "album": "Illustrated Name Plates"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "5aa370a1d6529e483ee8dbc4051adee9",
+      "public_id": "artwork/christmas-ribbons_26804738186_o_zzvdjx",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 297161,
+      "width": 637,
+      "height": 876,
+      "version": 1568841825,
+      "tags": [
+        "album:archive",
+        "archive",
+        "artwork",
+        "era-learning",
+        "medium:watercolor-pencil",
+        "nfs",
+        "retire",
+        "subj-abstract",
+        "watercolor pencil"
+      ],
+      "metadata": {
+        "metaCompletionYear": 2010,
+        "metaPrimarySubject": "q3ycf3huaide6cmzm21t",
+        "metaProtected": "jusyhdyaww6fzc4o5it3"
+      },
+      "context": {
+        "album": "Knotwork",
+        "year": "2010"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "29e7a95bb32d94c2300f621e8fa677b8",
+      "public_id": "artwork/blue-dragon_26745185592_o_y5vkbu",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 497503,
+      "width": 1275,
+      "height": 1750,
+      "version": 1568841825,
+      "tags": [
+        "album:archive",
+        "archive",
+        "artwork",
+        "era-learning",
+        "nfs",
+        "subj-abstract",
+        "retire"
+      ],
+      "metadata": {
+        "metaPrimarySubject": "q3ycf3huaide6cmzm21t",
+        "metaProtected": "jusyhdyaww6fzc4o5it3"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "f2b6d6c192ee760d3087f1bfd8d46649",
+      "public_id": "artwork/irish-ii_26745184892_o_dy3iv7",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 114560,
+      "width": 1218,
+      "height": 1454,
+      "version": 1568841824,
+      "tags": [
+        "album:archive",
+        "archive",
+        "artwork",
+        "early-work",
+        "holiday",
+        "nfs",
+        "period:early",
+        "stpatricks",
+        "subj-abstract",
+        "retire"
+      ],
+      "metadata": {
+        "metaPrimarySubject": "q3ycf3huaide6cmzm21t",
+        "metaProtected": "jusyhdyaww6fzc4o5it3"
+      },
+      "context": {
+        "album": "Illustrated Name Plates"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "62b1baae984279b4756a92a0be36d9f0",
+      "public_id": "artwork/irish-i_26566152020_o_hb1ikr",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 116169,
+      "width": 1211,
+      "height": 1410,
+      "version": 1568841824,
+      "tags": [
+        "album:archive",
+        "archive",
+        "artwork",
+        "early-work",
+        "nfs",
+        "period:early",
+        "stpatricks",
+        "subj-abstract",
+        "retire"
+      ],
+      "metadata": {
+        "metaPrimarySubject": "q3ycf3huaide6cmzm21t",
+        "metaProtected": "jusyhdyaww6fzc4o5it3"
+      },
+      "context": {
+        "album": "Illustrated Name Plates"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "3a9a7ad4bfd7232f47dfcf76e68df247",
+      "public_id": "artwork/celtic-cross_26804738076_o_dzhbbd",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 133581,
+      "width": 1275,
+      "height": 1750,
+      "version": 1568841823,
+      "tags": [
+        "album:archive",
+        "archive",
+        "artwork",
+        "era-learning",
+        "medium:watercolor-pencil",
+        "nfs",
+        "retire",
+        "subj-abstract",
+        "watercolor pencil"
+      ],
+      "metadata": {
+        "metaCompletionYear": 2010,
+        "metaPrimarySubject": "q3ycf3huaide6cmzm21t",
+        "metaProtected": "jusyhdyaww6fzc4o5it3"
+      },
+      "context": {
+        "year": "2010"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "fcb55784606804d997f8deeea3cb3ac4",
+      "public_id": "artwork/circle_26745185452_o_aafxse",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 209448,
+      "width": 628,
+      "height": 832,
+      "version": 1568841823,
+      "tags": [
+        "album:archive",
+        "archive",
+        "artwork",
+        "era-learning",
+        "nfs",
+        "subj-abstract",
+        "retire"
+      ],
+      "metadata": {
+        "metaPrimarySubject": "q3ycf3huaide6cmzm21t",
+        "metaProtected": "jusyhdyaww6fzc4o5it3"
+      },
+      "context": {
+        "album": "Illustrated Name Plates"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "debd386ecb63f03c605be9306790a13a",
+      "public_id": "artwork/ruth-nabiddo-1_41454016784_o_utoyr4",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 145523,
+      "width": 871,
+      "height": 654,
+      "version": 1564114624,
+      "tags": [
+        "album:nametag",
+        "artwork",
+        "nametag",
+        "nametag-fpw",
+        "nominart",
+        "retire"
+      ],
+      "metadata": {
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Ruth Nabiddo"
+      },
+      "context": {
+        "album": "Name Tags",
+        "caption": "Ruth Nabiddo"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "fb2e76d6ab3a85a9262a05f1f1049932",
+      "public_id": "artwork/peter-babi-1_41344643411_o_boxto5",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 235394,
+      "width": 1071,
+      "height": 683,
+      "version": 1564114614,
+      "tags": [
+        "album:nametag",
+        "artwork",
+        "nametag",
+        "nametag-fpw",
+        "nominart",
+        "retire"
+      ],
+      "metadata": {
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Peter Babi"
+      },
+      "context": {
+        "album": "Name Tags",
+        "caption": "Peter Babi"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "96866a2c2db1cf9764348e8b94011a51",
+      "public_id": "artwork/easter_26804538926_o_plyhvk",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 125008,
+      "width": 1062,
+      "height": 598,
+      "version": 1564114253,
+      "tags": [
+        "album:archive",
+        "archive",
+        "artwork",
+        "nfs",
+        "period:sabbatical",
+        "sabbatical",
+        "subj-animals",
+        "subj-place",
+        "subject:animals",
+        "subject:place",
+        "retire"
+      ],
+      "metadata": {
+        "metaPrimarySubject": "q73vnkfr9npy2pbodyhq",
+        "metaProtected": "jusyhdyaww6fzc4o5it3"
+      },
+      "access_mode": "public",
+      "access_control": null
+    },
+    {
+      "asset_id": "026d8866a17a86e182fa6e9d627b275e",
+      "public_id": "artwork/sandcastles_9990",
+      "resource_type": "image",
+      "type": "upload",
+      "folder": "artwork",
+      "format": "jpg",
+      "bytes": 2591959,
+      "width": 4032,
+      "height": 3024,
+      "version": 1564114030,
+      "tags": [
+        "album:archive",
+        "archive",
+        "artwork",
+        "medium:watercolor",
+        "nfs",
+        "retire",
+        "watercolor"
+      ],
+      "metadata": {
+        "metaAvailability": [
+          "0001"
+        ],
+        "metaCompletionYear": 2018,
+        "metaMedium": "watercolor",
+        "metaOrigPrice": 40,
+        "metaProtected": "jusyhdyaww6fzc4o5it3",
+        "metaTitle": "Sandcastles"
+      },
+      "context": {
+        "caption": "Sandcastles",
+        "medium": "watercolor",
+        "original": "available",
+        "price": "40",
+        "year": "2018"
+      },
+      "access_mode": "public",
+      "access_control": null
+    }
+  ]
+}

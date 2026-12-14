@@ -26,21 +26,24 @@ export const initSocks = () => {
 const environments = {
   'development': {
     icon: 'cog',
-    favicon: 'ck.gif',
+    favicon: 'logo_100_dev.png',
     text: 'dev',
-    className: 'development'
+    className: 'development',
+    logo: 'icon/logo-dev.png'
   },
   'test': {
     icon: 'check',
     favicon: 'old.png',
     text: 'test',
-    className: 'test'
+    className: 'test',
+    logo: 'icon/logo-test.png'
   },
   'production': {
     icon: 'heart',
     favicon: 'logo.png',
     text: 'live',
-    className: 'production'
+    className: 'production',
+    logo: 'icon/logo.png'
   }
 }
 

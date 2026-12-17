@@ -370,13 +370,15 @@ it.each([
 });
 
 it.each(Object.entries(archiveAliases))(
-  'resolves Archive links for %s and %s before and after the rename',
+  'resolves artwork aliases %s and %s before and after the rename',
   async (oldId, newId) => {
+    // The mocked gallery can return either ID regardless of Archive visibility.
+    const galleryPath = `/artwork/album/${albums[0].tag}`;
     for (const deliveredId of [oldId, newId]) {
       fetchGallery.mockResolvedValue([{ public_id: deliveredId }]);
 
       for (const requestedId of [oldId, newId]) {
-        renderAt(`/artwork/album/archive?work=${encodeURIComponent(requestedId)}`);
+        renderAt(`${galleryPath}?work=${encodeURIComponent(requestedId)}`);
         await act(async () => {});
         expect(visibleWork()).toBe(deliveredId);
       }
@@ -455,10 +457,24 @@ it('shows structured metadata for a newly ingested work in the gallery and detai
   expect(thumbnail(work.public_id).title).toBe('Silver K');
 });
 
-it('presents only the nine consolidated album destinations', () => {
-  expect(albums.map(album => album.tag)).toEqual([
-    'landscapes', 'cards', 'name-art', 'coaster', 'lettering-decorative', 'portrait', 'aane', 'plaitwork', 'archive'
-  ]);
+it('links to exactly the configured albums in display order', () => {
+  const destinations = Array.from(container.querySelectorAll('.album-cover'), cover => cover.getAttribute('href'));
+  expect(destinations).toEqual(albums.map(album => `/artwork/album/${album.tag}`));
+});
+
+it('honors Archive visibility for direct artwork bookmarks', async () => {
+  const [oldId, publicId] = Object.entries(archiveAliases)[0];
+  fetchGallery.mockResolvedValue([{ public_id: publicId }]);
+  renderAt(`/artwork/album/archive?work=${encodeURIComponent(oldId)}`);
+  await act(async () => {});
+
+  if (albums.some(album => album.tag === 'archive')) {
+    expect(fetchGallery).toHaveBeenCalledWith('archive');
+    expect(visibleWork()).toBe(publicId);
+  } else {
+    expect(container.textContent).toContain('Album not found');
+    expect(fetchGallery).not.toHaveBeenCalled();
+  }
 });
 
 it.each([

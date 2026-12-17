@@ -19,22 +19,9 @@ const StackedGallery = withStacking(ThumbGallery);
  * Makes accordion of stacked components
  */
 const Stacker = props => {
-  // current album has About section
-  const [ albumAbout, setAlbumAbout ] = useState(null);
   const [series, setSeries] = useState(null);
- 
-  
   const { tagObject, productLookup, galleryImages, updateSelectNav, isFullWidth } = props;
-
-  // on change album
-  useEffect(() => {
-    if (tagObject) {
-      setAlbumAbout(getExplanation(tagObject, false));
-    } else {
-      setAlbumAbout(null);
-    }
-  }, [tagObject]);
-
+  const albumAbout = tagObject ? getExplanation(tagObject, false) : null;
   const progressImages = series?.key === productLookup ? series?.images : null;
 
   useEffect(() => {
@@ -198,7 +185,7 @@ export class StackBoundary extends React.Component {
   }
 
   render () {
-    if (this.props.hasError) {
+    if (this.state.hasError) {
       return <h1 className="error">Something is broken!</h1>
     }
     return this.props.children;

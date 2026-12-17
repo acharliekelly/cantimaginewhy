@@ -1,7 +1,6 @@
-import React,{ useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { Image, Transformation } from 'cloudinary-react';
-import { onsitePhotos } from '../../utils/onsiteUtils';
 import ThumbGallery from '../ThumbGallery';
 import ImageToolbar from '../ImageToolbar';
 import { withLightbox } from '../higherOrder/withLightbox';
@@ -10,13 +9,8 @@ import './progress.scss';
 
 
 const ProgressView = props => {
-  const { productLookup, thumbSize } = props;
-  const [ progressImages, setProgressImages ] = useState([]);
+  const { progressImages, thumbSize } = props;
   const [ progressIndex, setProgressIndex ] = useState(0);
-
-  useEffect(() => {
-    onsitePhotos(productLookup).then(resources => setProgressImages(resources));
-  }, [productLookup]);
 
   const moveNext = () => {
     const next = (progressIndex + 1) % progressImages.length;
@@ -73,12 +67,11 @@ const ProgressView = props => {
 
 ProgressView.propTypes = {
   selectLightbox: PropTypes.func.isRequired,
-  productLookup: PropTypes.string,
+  progressImages: PropTypes.array.isRequired,
   thumbSize: PropTypes.number,
 }
 
 ProgressView.defaultProps = {
-  productLookup: null,
   thumbSize: 80,
   variant: 'info'
 }

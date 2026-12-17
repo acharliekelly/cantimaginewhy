@@ -457,6 +457,67 @@ it('shows structured metadata for a newly ingested work in the gallery and detai
   expect(thumbnail(work.public_id).title).toBe('Silver K');
 });
 
+describe('Artistic Process', () => {
+  const works = ['first', 'second', 'third'].map(key => ({
+    public_id: 'artwork/' + key, context: { custom: { key } }
+  }));
+  const photos = [
+    { public_id: 'photos/onsite-first-1' },
+    { public_id: 'photos/onsite-first-2' },
+    { public_id: 'photos/onsite-second-1' }
+  ];
+  const currentPhoto = () => container.querySelector('.img-wrapper img')?.dataset.publicId;
+  const openFirst = async () => {
+    renderAt('/artwork/album/landscapes?work=artwork%2Ffirst');
+    await act(async () => {});
+  };
+
+  it('requests the series once and hides the panel when there are no matches', async () => {
+    fetchGallery.mockResolvedValueOnce(works).mockResolvedValue([]);
+    await openFirst();
+    expect(container.textContent).not.toContain('Artistic Process');
+    expect(fetchGallery.mock.calls).toEqual([['landscapes'], ['onsite']]);
+  });
+
+  it('keeps the main artwork available when the series request fails', async () => {
+    fetchGallery.mockResolvedValueOnce(works).mockRejectedValue(new Error('Offline'));
+    await openFirst();
+    expect(visibleWork()).toBe('artwork/first');
+    expect(container.textContent).not.toContain('Artistic Process');
+    await act(async () => { thumbnail('artwork/second').click(); });
+    expect(visibleWork()).toBe('artwork/second');
+  });
+
+  it('starts at the first photo when another work shares the same series', async () => {
+    const other = { ...works[0], public_id: 'artwork/other' };
+    fetchGallery.mockResolvedValueOnce([works[0], other]).mockResolvedValue(photos);
+    await openFirst();
+    act(() => { container.querySelector('.img-wrapper [title="Next Image"]').click(); });
+    expect(currentPhoto()).toBe('photos/onsite-first-2');
+    await act(async () => { thumbnail(other.public_id).click(); });
+    expect(currentPhoto()).toBe('photos/onsite-first-1');
+    expect(fetchGallery.mock.calls).toEqual([['landscapes'], ['onsite']]);
+  });
+
+  it('resets photo selection when switching works and ignores late results', async () => {
+    let finishThird;
+    fetchGallery.mockResolvedValueOnce(works).mockResolvedValue(photos);
+    await openFirst();
+    expect(currentPhoto()).toBe('photos/onsite-first-1');
+    act(() => { thumbnail('photos/onsite-first-2').click(); });
+    expect(currentPhoto()).toBe('photos/onsite-first-2');
+    await act(async () => { thumbnail('artwork/second').click(); });
+    expect(currentPhoto()).toBe('photos/onsite-second-1');
+
+    fetchGallery.mockImplementationOnce(() => new Promise(resolve => { finishThird = resolve; }));
+    await act(async () => { thumbnail('artwork/third').click(); });
+    expect(container.textContent).not.toContain('Artistic Process');
+    await act(async () => { thumbnail('artwork/first').click(); });
+    await act(async () => { finishThird([]); });
+    expect(currentPhoto()).toBe('photos/onsite-first-1');
+  });
+});
+
 it('links to exactly the configured albums in display order', () => {
   const destinations = Array.from(container.querySelectorAll('.album-cover'), cover => cover.getAttribute('href'));
   expect(destinations).toEqual(albums.map(album => `/artwork/album/${album.tag}`));

@@ -7,7 +7,7 @@ import ThumbGallery from '../ThumbGallery';
 import ProgressView from '../ProgressView/';
 import GeoView from '../GeoView/';
 import { getExplanation } from '../../utils/tagUtils';
-import { isSeriesExist } from '../../utils/onsiteUtils';
+import { onsitePhotos } from '../../utils/onsiteUtils';
 import { withStacking } from '../higherOrder/withStacking';
 // import { Breakpoint } from 'react-socks';
 
@@ -21,8 +21,7 @@ const StackedGallery = withStacking(ThumbGallery);
 const Stacker = props => {
   // current album has About section
   const [ albumAbout, setAlbumAbout ] = useState(null);
-  // current image has Progress section
-  const [ hasProgress, setHasProgress ] = useState(false);
+  const [series, setSeries] = useState(null);
  
   
   const { tagObject, productLookup, galleryImages, updateSelectNav, isFullWidth } = props;
@@ -36,13 +35,22 @@ const Stacker = props => {
     }
   }, [tagObject]);
 
-  // on change image
+  const progressImages = series?.key === productLookup ? series?.images : null;
+
   useEffect(() => {
-    if (productLookup) {
-      setHasProgress(isSeriesExist(productLookup))
-    } else {
-      setHasProgress(false);
-    }
+    setSeries(null);
+    if (!productLookup) return;
+
+    let active = true;
+    onsitePhotos(productLookup)
+      .then(images => {
+        if (active) setSeries({ key: productLookup, images });
+      })
+      .catch(() => {
+        if (active) setSeries(null);
+      });
+
+    return () => { active = false; };
   }, [productLookup]);
 
   const activeKey = isFullWidth ? 'albums' : 'gallery';
@@ -82,12 +90,14 @@ const Stacker = props => {
           )}
           
 
-          {hasProgress && (
-            <ProgressView 
+          {progressImages?.length > 0 && (
+            <ProgressView
+              key={galleryImages[props.imageIndex]?.public_id}
+              progressImages={progressImages}
               eventKeyName="progress"
               cardTitle="Artistic Process"
               variant="info"
-              enabled={hasProgress}
+              enabled
               {...props} />
           )}
 

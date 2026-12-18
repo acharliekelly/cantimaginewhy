@@ -6,7 +6,7 @@
  */
 export const albumExplanations = {
   // ALBUMS
-  "landscapes": `Some landscapes were painted on site, often with an easel I carried on my bike.
+  "landscapes": `Some landscapes were painted on site, with equipment and easel I carried on my bike.
   Others were painted from photographs I took myself. Either way, I experienced the scene before deciding to paint it.`,
 
   "name-art": `I started making personalized name tags for groups I was part of, and illustrated name plates for
@@ -34,6 +34,8 @@ export const albumExplanations = {
   they came from; just someplace that looked nice.`,
 
   "gild": `Got a set of gilding materials for Christmas 2021, started adding metallic leaf to repertoire.`,
+
+  "coasters": `Bespoke monograms and designs on coasters, made with acrylic paint and metal leaf on either slate or wood.`,
 
   "portrait-new": `After a long break from portraiture, I decided to give it another try this winter (2019),
   once it got too cold for my outdoor painting. Turns out not to be exactly like riding a bike, but I gradually
@@ -85,10 +87,10 @@ export const albumExplanations = {
   "stencil": `I've created a variety of stencil designs, often for mass production. These designs are typically
   bold and simple, allowing for easy reproduction and consistent results.`,
 
-  "aane": `For most of the past decade, I've been affiliated with/employed by an organization called AANE. (What that
-  stands for changed over time, but at least one of the A's is usually Aspergers.) Anyway, at one time, their logo
+  "aane": `For about a decade, I was been employed by an organization called AANE. (What that
+  stands for changed over time, but at least one of the A's was usually Autism.) Anyway, at one time, their logo
   was stunningly dull: just block letters, arranged in a square. I suggested there might be more interesting ways
-  of displaying four letters. And then I proceded to demonstrate.`,
+  of displaying four letters. And then I demonstrated.`,
 
   "portrait-old": `One of my early artistic phases was sketching people from magazines. Sometimes I know who it is; 
   a lot of them were from ads. It's fun to draw someone recognizable, and have them be recognized. But it's

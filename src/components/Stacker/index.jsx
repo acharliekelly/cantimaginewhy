@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import PropTypes from 'prop-types';
 import Accordion from 'react-bootstrap/Accordion';
 import MobileNav from '../Navs/MobileNav';
@@ -7,7 +7,7 @@ import ThumbGallery from '../ThumbGallery';
 import ProgressView from '../ProgressView/';
 import GeoView from '../GeoView/';
 import { getExplanation } from '../../utils/tagUtils';
-import { onsitePhotos } from '../../utils/onsiteUtils';
+import useProcessPhotos from '../ProgressView/useProcessPhotos';
 import { withStacking } from '../higherOrder/withStacking';
 // import { Breakpoint } from 'react-socks';
 
@@ -19,26 +19,9 @@ const StackedGallery = withStacking(ThumbGallery);
  * Makes accordion of stacked components
  */
 const Stacker = props => {
-  const [series, setSeries] = useState(null);
   const { tagObject, productLookup, galleryImages, updateSelectNav, isFullWidth } = props;
   const albumAbout = tagObject ? getExplanation(tagObject, false) : null;
-  const progressImages = series?.key === productLookup ? series?.images : null;
-
-  useEffect(() => {
-    setSeries(null);
-    if (!productLookup) return;
-
-    let active = true;
-    onsitePhotos(productLookup)
-      .then(images => {
-        if (active) setSeries({ key: productLookup, images });
-      })
-      .catch(() => {
-        if (active) setSeries(null);
-      });
-
-    return () => { active = false; };
-  }, [productLookup]);
+  const progressImages = useProcessPhotos(productLookup);
 
   const activeKey = isFullWidth ? 'albums' : 'gallery';
 

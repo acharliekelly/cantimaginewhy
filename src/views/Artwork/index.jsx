@@ -13,15 +13,9 @@ import { canonicalImageId } from '../../catalog';
 import { albums } from '../../config/albums';
 import { filters } from '../../config/filters';
 import { legacyAlbumRedirects, legacyFilterRedirects } from '../../config/galleryRedirects';
-import { lookupGeo } from '../../utils/geoUtils';
-import FilterNav from '../../components/Navs/FilterNav';
-import AlbumNav from '../../components/Navs/AlbumNav';
-import MobileGalleryNav from '../../components/Navs/MobileGalleryNav';
-import ImageDetail from '../../components/ImageDetail';
-import Stacker from '../../components/Stacker';
-import { sortGallery, getThumbnailSize } from '../../utils/imageApi';
+import ArtworkLayout from '../../components/ArtworkLayout';
+import { sortGallery } from '../../utils/imageApi';
 import { defaultImg, fetchGallery } from '../../utils/cloudinaryApi';
-import { getArtworkProperty } from '../../utils/imageContext';
 
 import './artwork.scss';
 
@@ -77,12 +71,6 @@ const ArtworkPage = () => {
   );
   const currentImage = artImages[currentIndex];
   const missingWork = Boolean(currentResult?.images && workId !== null && !currentImage);
-  const thumbSize = getThumbnailSize(artImages.length);
-  const productLookup = getArtworkProperty(currentImage, 'processKey', null);
-  const geotag = currentImage
-    ? getArtworkProperty(currentImage, 'geotag', '') || lookupGeo(currentImage.public_id) || ''
-    : '';
-
   useEffect(() => {
     setResult(null);
     if (!selectedAlbum) return;
@@ -98,10 +86,6 @@ const ArtworkPage = () => {
 
     return () => { active = false; };
   }, [selectedAlbum, attempt]);
-
-  const navSwitch = () => {
-    history.push(useFilter ? OVERVIEW_PATH : FILTER_PATH);
-  };
 
   const selectGallery = ({ album, category, option }) => {
     const nextPath = album ? albumPath(album) : filterPath(category, option);
@@ -162,7 +146,7 @@ const ArtworkPage = () => {
 
       const target = event.target;
       if (target instanceof HTMLElement && (
-        target.isContentEditable || target.closest('input, textarea, select, [role="textbox"]')
+        target.isContentEditable || target.closest('input, textarea, select, [role="textbox"], [role="tablist"], .process-viewer')
       )) return;
       if (document.querySelector('[role="dialog"]')) return;
 
@@ -174,12 +158,6 @@ const ArtworkPage = () => {
     window.addEventListener('keydown', handleArrowKey);
     return () => window.removeEventListener('keydown', handleArrowKey);
   });
-
-  const galleryMoves = {
-    moveNext: moveNext,
-    movePrevious: movePrev
-  }
-
 
   if (redirectPath) {
     return <Redirect to={{ pathname: redirectPath, search, hash }} />;
@@ -267,81 +245,34 @@ const ArtworkPage = () => {
     );
   }
 
+  const overviewLinks = (
+    <nav className="artwork-overview-links" aria-label="Artwork overviews">
+      <Link to={OVERVIEW_PATH}>All albums</Link>
+      <Link to={FILTER_PATH}>All filters</Link>
+    </nav>
+  );
+
   return (
-    <div className="content artwork-gallery">
-      <div className="d-lg-none px-3">
-        <MobileGalleryNav
-          albums={albums}
-          filters={filters}
-          selection={useFilter ? { category: filter, option: filterOption } : { album }}
-          onSelect={selectGallery}
-        />
-      </div>
-      <div className="d-none d-lg-block">
-        {useFilter ? (
-          <FilterNav
-            filter={filter}
-            categoryIcon={FILTER_ICONS[filter.slug]}
-            selectedOption={filterOption}
-            filterPath={filterPath}
-            overviewPath={FILTER_PATH}
-            updateNavSwitch={navSwitch}
-          />
-        ) : (
-          <AlbumNav
-            albumPath={albumPath}
-            overviewPath={OVERVIEW_PATH}
-            selectedTag={album.tag}
-            updateNavSwitch={navSwitch}
-          />
-        )}
-      </div>
-
-      <Container className="my-2">
-        {galleryFeedback}
-      </Container>
-
-      {selectedAlbum ? (
-        <Container className="current-album">
-          {!useFilter && selectedAlbum.description}
-        </Container>
-      ) : (
-        <Container className="instructions">
-          <p className="d-lg-none">Open Filters and choose an option to view artwork.</p>
-          <p className="mr-1 d-none d-lg-block" style={{fontSize: '2vh', marginTop: '1vh'}}>
-            Select a thumbnail from the gallery list to view the images.
+    <main className="artwork-gallery" aria-label="Artwork">
+      <ArtworkLayout
+        selection={useFilter ? { category: filter, option: filterOption } : { album }}
+        onSelect={selectGallery}
+        overviewLinks={overviewLinks}
+        galleryImages={artImages}
+        imageIndex={currentIndex}
+        selectThumbnail={selectWork}
+        onPrevious={movePrev}
+        onNext={moveNext}
+        loadingLabel={selectedAlbum && !currentResult ? `Loading ${selectedAlbum.name}…` : undefined}
+        feedback={selectedAlbum ? galleryFeedback : (
+          <p role="status">
+            <span className="d-lg-none">Open Filters and choose a value to view artwork.</span>
+            <span className="d-none d-lg-inline">Choose a filter value in the gallery to view artwork.</span>
           </p>
-        </Container>
-      )}
-
-
-      <Container fluid>
-        <Row>
-          <Col xs={12} lg={{ span: 8, order: 2 }}>
-            <ImageDetail
-              imageMovement={galleryMoves}
-              loadingLabel={selectedAlbum && !currentResult ? `Loading ${selectedAlbum.name}…` : undefined}
-              imageList={artImages}
-              imageIndex={currentIndex}
-              tagObject={selectedAlbum}
-            />
-          </Col>
-          <Col xs={12} lg={{ span: 4, order: 1 }}>
-            <Stacker
-              tagObject={selectedAlbum}
-              selectThumbnail={selectWork}
-              galleryImages={artImages}
-              imageIndex={currentIndex}
-              thumbSize={thumbSize}
-              productLookup={productLookup}
-              geoTag={geotag}
-              maxHeight={70}
-            />
-          </Col>
-        </Row>
-      </Container>
-    </div>
-  )
-}
+        )}
+      />
+    </main>
+  );
+};
 
 export default ArtworkPage;

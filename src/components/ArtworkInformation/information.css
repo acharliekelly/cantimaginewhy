@@ -1,0 +1,86 @@
+.artwork-information {
+  color: #272a2b;
+  background: white;
+  font: 14px/1.6 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  padding: 22px 16px;
+}
+
+.artwork-information h2 {
+  font: normal 26px/1.2 Georgia, serif;
+  margin: 0 0 5px;
+}
+
+.artwork-information h3 {
+  font: 600 15px/1.4 system-ui, sans-serif;
+}
+
+.artwork-information .artwork-materials {
+  color: #57615f;
+}
+
+.artwork-information .nav-tabs {
+  margin: 14px 0 18px;
+  gap: 0 13px;
+  border-color: #dcdcd5;
+}
+
+.artwork-information .nav-tabs .nav-link {
+  font-size: 13px;
+  padding: 10px 0;
+  color: inherit;
+  border: 0;
+  border-bottom: 3px solid transparent;
+}
+
+.artwork-information .nav-tabs .nav-link.active {
+  color: #174c51;
+  border-color: currentColor;
+  font-weight: 600;
+}
+
+.artwork-information .process-viewer button {
+  background: transparent;
+  border: 0;
+  color: #174c51;
+  padding: 0;
+}
+
+.artwork-information .process-photo {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+
+.artwork-information .process-photo img {
+  display: block;
+  width: 100%;
+  max-height: 44vh;
+  object-fit: contain;
+}
+
+.artwork-information .process-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.artwork-information .process-controls button {
+  width: 44px;
+  height: 44px;
+  font-size: 21px;
+}
+
+.artwork-information .process-controls button:hover {
+  background: #e7eae6;
+}
+
+.artwork-information .process-controls button:disabled {
+  opacity: 0.4;
+}
+
+.artwork-information :focus-visible {
+  outline: 3px solid #b56223;
+  outline-offset: 2px;
+}

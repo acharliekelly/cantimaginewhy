@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import './mobile-gallery-nav.css';
 
-const MobileGalleryNav = ({ albums, filters, selection, onSelect }) => {
+const MobileGalleryNav = ({ albums, filters, selection, onSelect, children }) => {
   const [panel, setPanel] = useState(null);
   const [expandedCategory, setExpandedCategory] = useState(null);
   const trigger = useRef(null);
@@ -59,6 +59,7 @@ const MobileGalleryNav = ({ albums, filters, selection, onSelect }) => {
             <strong>{panel === 'albums' ? 'Albums' : 'Filters'}</strong>
             <button type="button" onClick={closePanel}>Done</button>
           </div>
+          {children}
           {panel === 'albums' ? (
             <ul>
               {albums.map(album => (

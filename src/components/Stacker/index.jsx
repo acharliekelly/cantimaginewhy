@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import PropTypes from 'prop-types';
 import Accordion from 'react-bootstrap/Accordion';
 import MobileNav from '../Navs/MobileNav';
@@ -7,7 +7,7 @@ import ThumbGallery from '../ThumbGallery';
 import ProgressView from '../ProgressView/';
 import GeoView from '../GeoView/';
 import { getExplanation } from '../../utils/tagUtils';
-import { isSeriesExist } from '../../utils/onsiteUtils';
+import useProcessPhotos from '../ProgressView/useProcessPhotos';
 import { withStacking } from '../higherOrder/withStacking';
 // import { Breakpoint } from 'react-socks';
 
@@ -19,31 +19,9 @@ const StackedGallery = withStacking(ThumbGallery);
  * Makes accordion of stacked components
  */
 const Stacker = props => {
-  // current album has About section
-  const [ albumAbout, setAlbumAbout ] = useState(null);
-  // current image has Progress section
-  const [ hasProgress, setHasProgress ] = useState(false);
- 
-  
   const { tagObject, productLookup, galleryImages, updateSelectNav, isFullWidth } = props;
-
-  // on change album
-  useEffect(() => {
-    if (tagObject) {
-      setAlbumAbout(getExplanation(tagObject, false));
-    } else {
-      setAlbumAbout(null);
-    }
-  }, [tagObject]);
-
-  // on change image
-  useEffect(() => {
-    if (productLookup) {
-      setHasProgress(isSeriesExist(productLookup))
-    } else {
-      setHasProgress(false);
-    }
-  }, [productLookup]);
+  const albumAbout = tagObject ? getExplanation(tagObject, false) : null;
+  const progressImages = useProcessPhotos(productLookup);
 
   const activeKey = isFullWidth ? 'albums' : 'gallery';
 
@@ -82,12 +60,14 @@ const Stacker = props => {
           )}
           
 
-          {hasProgress && (
-            <ProgressView 
+          {progressImages?.length > 0 && (
+            <ProgressView
+              key={galleryImages[props.imageIndex]?.public_id}
+              progressImages={progressImages}
               eventKeyName="progress"
               cardTitle="Artistic Process"
               variant="info"
-              enabled={hasProgress}
+              enabled
               {...props} />
           )}
 
@@ -188,7 +168,7 @@ export class StackBoundary extends React.Component {
   }
 
   render () {
-    if (this.props.hasError) {
+    if (this.state.hasError) {
       return <h1 className="error">Something is broken!</h1>
     }
     return this.props.children;

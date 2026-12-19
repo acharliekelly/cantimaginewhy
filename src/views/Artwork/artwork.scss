@@ -110,3 +110,35 @@
     pointer-events: none;
   }
 }
+
+.artwork-gallery {
+  text-align: left;
+
+  .artwork-overview-links {
+    display: flex;
+    justify-content: space-around;
+    padding: 0.5rem 0;
+    border-top: 1px solid #dcdcd5;
+  }
+
+  .gallery-browser .gallery {
+    flex: 1;
+    padding-bottom: 6px;
+  }
+}
+
+@media (min-width: 992px) {
+  // Let the header take its natural height. The wrapper already reserves footer space.
+  .page-container > :has(> .content-wrapper > .artwork-gallery) {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100dvh;
+    min-height: 480px;
+
+    .content-wrapper,
+    .artwork-gallery {
+      height: 100%;
+      min-height: 0;
+    }
+  }
+}

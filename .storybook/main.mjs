@@ -1,7 +1,13 @@
 export default {
   framework: '@storybook/react-webpack5',
   // Add legacy stories here as they are reviewed and migrated to CSF.
-  stories: ['../src/components/Navs/MobileGalleryNav/MobileGalleryNav.stories.js'],
+  stories: [
+    '../src/components/Navs/MobileGalleryNav/MobileGalleryNav.stories.js',
+    '../src/components/ArtworkViewer/ArtworkViewer.stories.js',
+    '../src/components/GalleryBrowser/GalleryBrowser.stories.js',
+    '../src/components/ArtworkInformation/ArtworkInformation.stories.js',
+    '../src/components/ArtworkLayout/ArtworkLayout.stories.js',
+  ],
   addons: ['@storybook/addon-webpack5-compiler-babel'],
   typescript: { reactDocgen: false },
   babel: async options => ({

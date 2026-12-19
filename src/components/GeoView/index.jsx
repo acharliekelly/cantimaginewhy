@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import PropTypes from 'prop-types';
 // import { Map, Marker, GoogleApiWrapper, withGoogleMap, withScriptjs } from 'google-maps-react';
 import MapButton from '../Buttons/MapButton';
@@ -22,13 +22,8 @@ const extractGeo = geotag => {
 
 // const GeoView = withScriptjs(withGoogleMap((props) => {
 const GeoView = props => {
-  const [ position, setPosition ] = useState(null);
   const { geoTag } = props;
-
-  useEffect(() => {
-    const pos = extractGeo(geoTag);
-    setPosition(pos);
-  }, [geoTag])
+  const position = extractGeo(geoTag);
 
   if (position) {
     const mapStyle = {

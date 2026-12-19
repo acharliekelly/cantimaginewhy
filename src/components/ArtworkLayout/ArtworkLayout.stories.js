@@ -10,7 +10,7 @@ import ArtworkLayout from '.';
 initializeLibrary();
 
 // Stand in for ArtworkPage's URL selection and gallery loading during design review.
-const DesktopPreview = () => {
+const LayoutPreview = () => {
   const [selection, setSelection] = useState({ album: albums[0] });
   const [index, setIndex] = useState(0);
   const [result, setResult] = useState(null);
@@ -89,4 +89,4 @@ export default {
   parameters: { layout: 'fullscreen' }
 };
 
-export const Desktop = { render: () => <DesktopPreview /> };
+export const Desktop = { name: 'Responsive layout', render: () => <LayoutPreview /> };

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { albums } from '../../config/albums';
 import { filters } from '../../config/filters';
-import { getExplanation } from '../../utils/tagUtils';
+import GalleryAbout from './GalleryAbout';
 import ThumbGallery from '../ThumbGallery';
 import FilterOptions from './FilterOptions';
 import './browser.css';
@@ -19,8 +19,6 @@ const GalleryBrowser = ({ selection, onSelect, galleryImages, imageIndex, select
 
   const browsing = filters.find(item => item.slug === slug);
   const selected = category?.slug === slug ? option : null;
-  const about = filterMode ? selected : album;
-  const explanation = !filterMode && album && getExplanation(album);
 
   return (
     <aside className="gallery-browser" aria-label="Browse artwork">
@@ -43,13 +41,7 @@ const GalleryBrowser = ({ selection, onSelect, galleryImages, imageIndex, select
       {filterMode && browsing && (
         <FilterOptions key={slug} category={browsing} selected={selected} onSelect={onSelect} />
       )}
-      {(about?.description || explanation) && (
-        <details key={about.tag}>
-          <summary>{filterMode ? 'About filter' : 'About album'}</summary>
-          {about.description && <p>{about.description}</p>}
-          {explanation && <p>{explanation}</p>}
-        </details>
-      )}
+      <GalleryAbout album={filterMode ? null : album} option={filterMode ? selected : null} />
       <ThumbGallery asButtons galleryImages={galleryImages} imageIndex={imageIndex}
         selectThumbnail={selectThumbnail} thumbSize={180} />
     </aside>

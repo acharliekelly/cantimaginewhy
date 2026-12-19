@@ -62,3 +62,82 @@
   background: white;
   border-left: 1px solid #dcdcd5;
 }
+
+.artwork-layout [hidden] {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  .artwork-layout,
+  .artwork-layout-columns {
+    display: block;
+    height: auto;
+  }
+
+  .artwork-layout .mobile-gallery-nav {
+    padding: 10px 12px;
+    background: white;
+    border-bottom: 1px solid #dcdcd5;
+  }
+
+  .artwork-layout .mobile-gallery-nav__toolbar > span {
+    flex: 1 1 110px;
+  }
+
+  .artwork-layout-center {
+    padding: 12px 10px 0;
+  }
+
+  .artwork-layout .artwork-viewer {
+    height: min(128vw, 64dvh);
+  }
+
+  .artwork-layout-columns > #artwork-info {
+    width: 100%;
+    border-left: none;
+    overflow: visible;
+  }
+
+  .artwork-layout .artwork-information {
+    padding: 14px 16px;
+  }
+
+  .mobile-gallery {
+    --gallery-ink: #174c51;
+    margin-top: 14px;
+  }
+
+  .mobile-gallery details {
+    border-top: 1px solid #dcdcd5;
+  }
+
+  .mobile-gallery summary {
+    padding: 11px 0;
+    cursor: pointer;
+  }
+
+  .mobile-gallery p {
+    white-space: pre-line;
+  }
+
+  .mobile-gallery .gallery {
+    max-height: 54dvh;
+    margin-bottom: 10px;
+  }
+
+  .mobile-gallery .gallery button {
+    background: transparent;
+    border: 0;
+    padding: 0;
+  }
+
+  .mobile-gallery :focus-visible {
+    outline: 3px solid #b56223;
+    outline-offset: 1px;
+  }
+
+  .artwork-layout .process-viewer {
+    max-width: 420px;
+    margin: auto;
+  }
+}

@@ -90,3 +90,53 @@ test('reveals a changed selection on reopening without losing a manually scrolle
   click(gallery);
   expect(second.scrollIntoView).toHaveBeenCalledTimes(1);
 });
+
+describe('mobile layout', () => {
+  const originalMatchMedia = window.matchMedia;
+  let resize;
+
+  beforeEach(() => {
+    window.matchMedia = jest.fn(() => ({
+      matches: false,
+      addEventListener: (type, listener) => { resize = matches => act(() => { listener({ matches }); }); },
+      removeEventListener: jest.fn()
+    }));
+  });
+
+  afterEach(() => { window.matchMedia = originalMatchMedia; });
+
+  test('shows independent disclosures and returns focus to Gallery after selection', async () => {
+    await show(0);
+    resize(true);
+    const summary = find('.mobile-gallery summary');
+    const viewer = find('.artwork-layout-center');
+    viewer.scrollIntoView = jest.fn();
+    expect(summary.textContent).toContain('Gallery (2)');
+    expect(summary.parentElement.open).toBe(false);
+    click(find('.mobile-gallery details:last-child summary'));
+    click(summary);
+    expect(find('.mobile-gallery details:last-child').open).toBe(true);
+    click(find('.mobile-gallery .gallery button:last-child'));
+    expect(selectThumbnail).toHaveBeenCalledWith(1);
+    expect(summary.parentElement.open).toBe(false);
+    expect(document.activeElement).toBe(summary);
+    expect(viewer.scrollIntoView).toHaveBeenCalledWith({ block: 'nearest' });
+    expect(find('.mobile-gallery details:last-child').open).toBe(true);
+  });
+
+  test('keeps the viewer and Process mounted and restores desktop sidebar choices', async () => {
+    await show(0);
+    const viewer = find('.artwork-viewer');
+    click(Array.from(root.querySelectorAll('[role="tab"]')).find(tab => tab.textContent === 'Process'));
+    click(find('[aria-label="Next process photo"]'));
+    click(find('button[aria-controls="artwork-info"]'));
+    resize(true);
+    expect(find('#artwork-info').hidden).toBe(false);
+    expect(find('.mobile-gallery-nav')).not.toBeNull();
+    expect(find('.process-controls span').textContent).toBe('2 of 2');
+    resize(false);
+    expect(find('#artwork-info').hidden).toBe(true);
+    expect(find('.artwork-viewer')).toBe(viewer);
+    expect(onsitePhotos).toHaveBeenCalledTimes(1);
+  });
+});

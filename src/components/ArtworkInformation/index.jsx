@@ -23,7 +23,7 @@ const ArtworkDetails = ({ info }) => (
   </>
 );
 
-const ArtworkInformation = ({ image }) => {
+const ArtworkInformation = ({ image, children }) => {
   const [selected, setSelected] = useState('Details');
   const photoButton = useRef(null);
   const selectTab = (name, event) => {
@@ -83,6 +83,7 @@ const ArtworkInformation = ({ image }) => {
       <div className="artwork-materials">
         {[info.medium, info.size, info.year].filter(Boolean).join(' · ')}
       </div>
+      {children}
       {names.length > 0 && (
         <Tabs id="artwork-information" activeKey={active} onSelect={selectTab} transition={false}>
           {names.map(name => (

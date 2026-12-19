@@ -1,0 +1,64 @@
+.artwork-layout {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+  background: #faf9f6;
+  color: #272a2b;
+  font: 14px/1.5 system-ui, sans-serif;
+}
+
+.artwork-layout-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 18px;
+  background: white;
+  border-bottom: 1px solid #dcdcd5;
+}
+
+.artwork-layout-toolbar button {
+  background: white;
+  padding: 9px 12px;
+  color: inherit;
+  border: 1px solid #dcdcd5;
+  border-radius: 5px;
+}
+
+.artwork-layout-toolbar button:hover {
+  background: #e7eae6;
+}
+
+.artwork-layout-toolbar button:focus-visible {
+  outline: 3px solid #b56223;
+}
+
+.artwork-layout-columns {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.artwork-layout-columns > #artwork-gallery {
+  grid-column: 1;
+  width: clamp(228px, 24vw, 365px);
+  border-right: 1px solid #dcdcd5;
+}
+
+.artwork-layout .gallery button {
+  scroll-margin: 6px;
+}
+
+.artwork-layout-center {
+  grid-column: 2;
+  padding: 18px 1.6vw 10px;
+  min-height: 0;
+}
+
+.artwork-layout-columns > #artwork-info {
+  grid-column: 3;
+  width: clamp(210px, 22vw, 350px);
+  overflow: auto;
+  background: white;
+  border-left: 1px solid #dcdcd5;
+}

@@ -24,7 +24,6 @@ const SliceGallery = props => {
           <Image 
             key={index} 
             title={getArtworkProperty(image, 'title', 'Untitled')}
-            responsive 
             height={imageHeight}
             crop="fit" 
             cloudName="cantimaginewhy" 

@@ -12,7 +12,7 @@ const mobileQuery = '(max-width: 991.98px)';
 
 const ArtworkLayout = ({
   selection, onSelect, galleryImages, imageIndex, selectThumbnail,
-  onPrevious, onNext, loadingLabel, feedback
+  onPrevious, onNext, loadingLabel, feedback, overviewLinks
 }) => {
   const [galleryOpen, setGalleryOpen] = useState(true);
   const [infoOpen, setInfoOpen] = useState(true);
@@ -46,7 +46,9 @@ const ArtworkLayout = ({
   return (
     <div className="artwork-layout">
       {mobile && (
-        <MobileGalleryNav albums={albums} filters={filters} selection={selection} onSelect={onSelect} />
+        <MobileGalleryNav albums={albums} filters={filters} selection={selection} onSelect={onSelect}>
+          {overviewLinks}
+        </MobileGalleryNav>
       )}
       <div className="artwork-layout-toolbar" hidden={mobile}>
         <button type="button" aria-controls="artwork-gallery" aria-expanded={galleryOpen}
@@ -62,7 +64,9 @@ const ArtworkLayout = ({
       <div className="artwork-layout-columns">
         <div id="artwork-gallery" ref={gallery} hidden={mobile || !galleryOpen}>
           <GalleryBrowser selection={selection} onSelect={onSelect} galleryImages={galleryImages}
-            imageIndex={imageIndex} selectThumbnail={selectThumbnail} />
+            imageIndex={imageIndex} selectThumbnail={selectThumbnail}>
+            {!mobile && overviewLinks}
+          </GalleryBrowser>
         </div>
         <div className="artwork-layout-center" ref={viewer}>
           {feedback}

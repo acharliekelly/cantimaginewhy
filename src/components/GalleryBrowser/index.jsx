@@ -6,7 +6,7 @@ import ThumbGallery from '../ThumbGallery';
 import FilterOptions from './FilterOptions';
 import './browser.css';
 
-const GalleryBrowser = ({ selection, onSelect, galleryImages, imageIndex, selectThumbnail }) => {
+const GalleryBrowser = ({ selection, onSelect, galleryImages, imageIndex, selectThumbnail, children }) => {
   const { album, category, option } = selection;
   const [filterMode, setFilterMode] = useState(Boolean(category));
   const [slug, setSlug] = useState(category?.slug || '');
@@ -44,6 +44,7 @@ const GalleryBrowser = ({ selection, onSelect, galleryImages, imageIndex, select
       <GalleryAbout album={filterMode ? null : album} option={filterMode ? selected : null} />
       <ThumbGallery asButtons galleryImages={galleryImages} imageIndex={imageIndex}
         selectThumbnail={selectThumbnail} thumbSize={180} />
+      {children}
     </aside>
   );
 };

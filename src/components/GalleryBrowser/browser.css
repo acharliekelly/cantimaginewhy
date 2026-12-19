@@ -1,0 +1,128 @@
+.gallery-browser {
+  --gallery-ink: #174c51;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 18px 14px 0;
+  background: #fff;
+  color: #272a2b;
+  font: 14px/1.5 system-ui, sans-serif;
+  overflow: auto;
+}
+
+.gallery-browser button {
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+.gallery-browser :focus-visible {
+  outline: 3px solid #b56223;
+  outline-offset: 1px;
+}
+
+.gallery-browser .browse-mode {
+  display: flex;
+  padding: 3px;
+  border-radius: 7px;
+  background: #f0f1ee;
+}
+
+.gallery-browser .browse-mode button {
+  flex: 1;
+  padding: 10px;
+}
+
+.gallery-browser .browse-mode [aria-pressed="true"] {
+  background: var(--gallery-ink);
+  color: white;
+}
+
+.gallery-browser select {
+  padding: 10px;
+  border: 1px solid #dcdcd5;
+  border-radius: 5px;
+  background: white;
+}
+
+.gallery-browser details {
+  flex: none;
+  max-height: 25vh;
+  overflow: auto;
+}
+
+.gallery-browser summary {
+  cursor: pointer;
+  padding: 5px;
+}
+
+.gallery-browser p {
+  margin: 6px 5px;
+  white-space: pre-line;
+}
+
+.gallery-browser .filter-options {
+  max-height: 46vh;
+}
+
+.gallery-browser .filter-options div,
+.gallery-browser .gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+  gap: 8px;
+}
+
+.gallery-browser .filter-options div {
+  padding: 9px;
+  background: #293f42;
+  color: white;
+  border-radius: 6px;
+  gap: 5px;
+}
+
+.gallery-browser .filter-options button {
+  padding: 4px;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+
+.gallery-browser .filter-options button:hover {
+  background: #476368;
+}
+
+.gallery-browser .filter-options [aria-pressed="true"] {
+  background: #eff6f3;
+  color: var(--gallery-ink);
+}
+
+.gallery-browser .filter-options img,
+.gallery-browser .gallery .thumbnail {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  min-width: 0;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 2px;
+  opacity: 1;
+  margin: 0;
+}
+
+.gallery-browser .gallery {
+  padding: 6px 5px 18px;
+  overflow: auto;
+  min-height: 100px;
+}
+
+.gallery-browser .gallery [aria-current="true"] {
+  box-shadow: 0 0 0 2px white, 0 0 0 5px var(--gallery-ink);
+}
+
+.gallery-browser .gallery button:hover {
+  opacity: 0.8;
+}

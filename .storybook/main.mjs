@@ -4,6 +4,7 @@ export default {
   stories: [
     '../src/components/Navs/MobileGalleryNav/MobileGalleryNav.stories.js',
     '../src/components/ArtworkViewer/ArtworkViewer.stories.js',
+    '../src/components/GalleryBrowser/GalleryBrowser.stories.js',
   ],
   addons: ['@storybook/addon-webpack5-compiler-babel'],
   typescript: { reactDocgen: false },

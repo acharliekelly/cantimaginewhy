@@ -11,27 +11,42 @@ import classNames from 'classnames';
 import './gallery.scss';
 
 const ThumbGallery = props => {
-  const { galleryImages, selectThumbnail, imageIndex } = props;
+  const { galleryImages, selectThumbnail, imageIndex, asButtons } = props;
 
   return (
     <Container className="gallery">
-      {galleryImages.map((thumb, index) => (
-        <Image key={thumb.public_id}
-          className={classNames('responsive', 'thumbnail', { selected: index === imageIndex })}
-          title={getArtworkProperty(thumb, 'title')}
-          publicId={thumb.public_id}
-          width={props.thumbSize}
-          height={props.thumbSize}
-          onClick={() => selectThumbnail(index)} >
-          <Transformation height={props.thumbSize} width={props.thumbSize} crop="fill" />
-          <Transformation defaultImage={defaultImg} />
-        </Image>
-      ))}
+      {galleryImages.map((thumb, index) => {
+        const title = getArtworkProperty(thumb, 'title');
+        const image = (
+          <Image key={thumb.public_id}
+            className={classNames('responsive', 'thumbnail', { selected: index === imageIndex })}
+            title={title}
+            publicId={thumb.public_id}
+            width={props.thumbSize}
+            height={props.thumbSize}
+            alt={asButtons ? '' : undefined}
+            loading={asButtons ? 'lazy' : undefined}
+            onClick={asButtons ? undefined : () => selectThumbnail(index)} >
+            <Transformation height={props.thumbSize} width={props.thumbSize} crop="fill" />
+            <Transformation defaultImage={defaultImg} />
+          </Image>
+        );
+        if (!asButtons) return image;
+
+        return (
+          <button key={thumb.public_id} type="button" aria-label={`${index + 1}. ${title || 'Artwork'}`}
+            aria-current={index === imageIndex ? 'true' : undefined}
+            onClick={() => selectThumbnail(index)}>
+            {image}
+          </button>
+        );
+      })}
     </Container>
   )
 }
 
 ThumbGallery.propTypes = {
+  asButtons: PropTypes.bool,
   /**
    * the image array (results of fetchGallery)
    */

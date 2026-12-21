@@ -1,0 +1,48 @@
+{
+  "status": "illustrative draft; fictitious identifiers; not application data",
+  "examples": [
+    {
+      "case": "single coaster",
+      "work": {
+        "id": "example-coaster",
+        "images": [{ "publicId": "example/coaster", "legacyPublicIds": [], "role": "primary", "order": 1, "altText": "Example coaster image.", "watermark": false }],
+        "supportingImages": []
+      },
+      "expected": { "galleryEntries": ["example/coaster"], "finishedViews": ["example/coaster"], "locationReference": null, "process": [] }
+    },
+    {
+      "case": "front and inside card",
+      "work": {
+        "id": "example-card",
+        "images": [
+          { "publicId": "example/card-front", "legacyPublicIds": [], "role": "primary", "order": 1, "label": "Front", "altText": "Example card front.", "watermark": false },
+          { "publicId": "example/card-inside", "legacyPublicIds": [], "role": "alternate", "order": 2, "label": "Inside", "altText": "Example card inside.", "watermark": false }
+        ],
+        "supportingImages": []
+      },
+      "expected": { "galleryEntries": ["example/card-front", "example/card-inside"], "finishedViews": ["example/card-front", "example/card-inside"], "locationReference": null, "process": [] }
+    },
+    {
+      "case": "landscape with reference only",
+      "work": {
+        "id": "example-landscape-reference",
+        "images": [{ "publicId": "example/landscape-reference", "legacyPublicIds": [], "role": "primary", "order": 1, "altText": "Example landscape artwork.", "watermark": true }],
+        "supportingImages": [{ "publicId": "example/reference-only", "role": "reference", "locationReference": true, "altText": "Example reference photograph." }]
+      },
+      "expected": { "galleryEntries": ["example/landscape-reference"], "finishedViews": ["example/landscape-reference"], "locationReference": "example/reference-only", "process": [] }
+    },
+    {
+      "case": "landscape with shared initial view and process steps",
+      "work": {
+        "id": "example-landscape-process",
+        "images": [{ "publicId": "example/landscape-process", "legacyPublicIds": [], "role": "primary", "order": 1, "altText": "Example finished landscape.", "watermark": true }],
+        "supportingImages": [
+          { "publicId": "example/initial-view", "role": "reference", "locationReference": true, "processOrder": 1, "caption": "Initial view", "altText": "Example initial view." },
+          { "publicId": "example/process-one", "role": "process", "processOrder": 2, "altText": "Example first process step." },
+          { "publicId": "example/process-two", "role": "process", "processOrder": 3, "altText": "Example second process step." }
+        ]
+      },
+      "expected": { "galleryEntries": ["example/landscape-process"], "finishedViews": ["example/landscape-process"], "locationReference": "example/initial-view", "process": ["example/initial-view", "example/process-one", "example/process-two"] }
+    }
+  ]
+}

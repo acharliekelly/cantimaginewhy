@@ -368,7 +368,7 @@ it('leaves modified shortcuts, editable fields and dialogs alone', async () => {
 });
 
 it.each(['art/through_a_willow', 'artwork/through_a_willow'])(
-  'opens Through a Willow with catalog purchase details from %s',
+  'opens Through a Willow without displaying purchase details from %s',
   async publicId => {
     fetchGallery.mockResolvedValue([{
       public_id: 'artwork/through_a_willow',
@@ -378,7 +378,7 @@ it.each(['art/through_a_willow', 'artwork/through_a_willow'])(
     await act(async () => {});
 
     expect(visibleWork()).toBe('artwork/through_a_willow');
-    expect(container.querySelector('.artwork-information').textContent).toContain('$300');
+    expect(container.querySelector('.artwork-information').textContent).not.toContain('$300');
     expect(container.querySelector('.artwork-information').textContent).not.toContain('$999');
   }
 );
@@ -446,7 +446,7 @@ it.each([...cardMigrationBatch, ...cardMigrationBatch2])('resolves both IDs for 
         const details = container.querySelector('.artwork-information');
         expect(details.textContent).toContain(face.label);
         if (face.variantLabel) expect(details.textContent).toContain(face.variantLabel);
-        expect(Boolean(details.querySelector('.product-btn'))).toBe(Boolean(face.purchase?.printReference));
+        expect(details.querySelector('.product-btn')).toBeNull();
       }
     }
   }

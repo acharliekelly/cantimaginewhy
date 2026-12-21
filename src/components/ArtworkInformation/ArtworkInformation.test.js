@@ -27,17 +27,19 @@ afterEach(() => {
   onsitePhotos.mockReset();
 });
 
-test('keeps applicable tabs and drops unavailable purchase and location details', async () => {
+test('keeps applicable tabs while hiding purchase details', async () => {
   onsitePhotos.mockResolvedValue([]);
   await show(work);
   expect(active()).toBe('Details');
   expect(tab('Process')).toBeUndefined();
+  expect(tab('Purchase')).toBeUndefined();
+  expect(root.textContent).not.toContain('$100');
+  expect(root.textContent).not.toContain('Original available');
+  expect(root.querySelector('.product-btn')).toBeNull();
   click(tab('Location'));
   expect(root.querySelector('.active[role="tabpanel"] a').href).toContain('query=42,-71');
   await show({ ...work, public_id: 'artwork/another' });
   expect(active()).toBe('Location');
-  click(tab('Purchase'));
-  expect(root.textContent).toContain('$100');
   await show(card);
   expect(active()).toBe('Details');
   expect(root.textContent).toContain('Inside');

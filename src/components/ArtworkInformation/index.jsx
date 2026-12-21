@@ -3,7 +3,6 @@ import Tabs from 'react-bootstrap/Tabs';
 import Tab from 'react-bootstrap/Tab';
 import { getArtworkProperty, loadImageProps } from '../../utils/imageContext';
 import { getMapLink, lookupGeo } from '../../utils/geoUtils';
-import ProductButton from '../Buttons/ProductButton';
 import useProcessPhotos from '../ProgressView/useProcessPhotos';
 import ProcessViewer from './ProcessViewer';
 import './information.css';
@@ -55,14 +54,6 @@ const ArtworkInformation = ({ image, children }) => {
         <a href={getMapLink(...coordinates)} target="_blank" rel="noopener noreferrer">
           Open in Google Maps ↗
         </a>
-      </>
-    );
-  }
-  if (info?.forSale || info?.forPrint) {
-    panels.Purchase = (
-      <>
-        {info.forSale && <p>Original {info.price === 'NFS' ? 'available' : `· $${info.price}`}</p>}
-        {info.forPrint && <ProductButton productKey={info.productKey} buttonText="View prints" />}
       </>
     );
   }

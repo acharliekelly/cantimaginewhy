@@ -9,8 +9,7 @@ export const albumExplanations = {
   "landscapes": `Some landscapes were painted on site, with equipment and easel I carried on my bike.
   Others were painted from photographs I took myself. Either way, I experienced the scene before deciding to paint it.`,
 
-  "name-art": `I started making personalized name tags for groups I was part of, and illustrated name plates for
-  people at work. Both types combine lettering with colors, interests, and designs chosen for the recipient.`,
+  "name-art": `I started making personalized name tags for groups I was part of, and illustrated name plates for people at work. Both types combine lettering with colors, interests, and designs chosen for the recipient.`,
 
   "lettering-decorative": `Standalone monograms and decorative designs, including pieces made with metallic leaf
   and decorated objects.`,
@@ -189,13 +188,13 @@ export const aboutContent = {
   ],
   "art": [
     `I took up art essentially because I found out it was possible to take up art as an adult. 
-    Which was mind-blowing to me – I’d always assumed stuff like art, music, sports, etc were something you 
-    either got at birth or didn’t. But then I met a guy who started drawing in his 30’s, and he was pretty good! 
+    Which was mind-blowing to me - I'd always assumed stuff like art, music, sports, etc were something you 
+    either got at birth or didn't. But then I met a guy who started drawing in his 30's, and he was pretty good! 
     Also, I had a lot of free time, in an environment where too much free time can get you in trouble.`,
 
     `So, I started making art. At first, I stuck to designs that were more mathematical than artistic. 
-    I’ve always admired Celtic knotwork, but had always struggled with trying to create my own designs. 
-    However, I came up with a style of my own that resembles plaitwork – like traditional knotwork in that it appears woven, 
+    I've always admired Celtic knotwork, but had always struggled with trying to create my own designs. 
+    However, I came up with a style of my own that resembles plaitwork - like traditional knotwork in that it appears woven, 
     but sticking more rigidly to right angles, like a lattice. From there I branched out into more traditional knotwork, 
     and then into representational art. First plants and random objects, then people, and then landscapes and architecture. 
     I also evolved from graphite and colored pencil to watercolors to acrylics.`,

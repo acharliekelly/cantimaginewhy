@@ -1,48 +1,193 @@
 {
-  "status": "illustrative draft; fictitious identifiers; not application data",
+  "status": "Illustrative draft only. All identifiers and content are fictional. Context relationship strings are shown decoded. Asset keys stand in for immutable Cloudinary asset IDs. Lists show candidate membership after publication review. publishedInGallery represents independent gallery tags. primaryLabel represents the primary view label.",
   "examples": [
     {
       "case": "single coaster",
-      "work": {
-        "id": "example-coaster",
-        "images": [{ "publicId": "example/coaster", "legacyPublicIds": [], "role": "primary", "order": 1, "altText": "Example coaster image.", "watermark": false }],
-        "supportingImages": []
+      "assets": {
+        "img_coaster": {
+          "altText": "Example coaster image.",
+          "watermark": false,
+          "context": {"ciw_work_id": "example-coaster", "ciw_primary": "true", "ciw_relationship_mode": "curated"},
+          "publishedInGallery": true
+        }
       },
-      "expected": { "galleryEntries": ["example/coaster"], "finishedViews": ["example/coaster"], "locationReference": null, "process": [] }
+      "lists": {},
+      "expected": {
+        "example-coaster": {
+          "galleryEntries": ["img_coaster"],
+          "finishedViews": ["img_coaster"],
+          "locationReference": null,
+          "process": [],
+          "issues": []
+        }
+      }
     },
     {
       "case": "front and inside card",
-      "work": {
-        "id": "example-card",
-        "images": [
-          { "publicId": "example/card-front", "legacyPublicIds": [], "role": "primary", "order": 1, "label": "Front", "altText": "Example card front.", "watermark": false },
-          { "publicId": "example/card-inside", "legacyPublicIds": [], "role": "alternate", "order": 2, "label": "Inside", "altText": "Example card inside.", "watermark": false }
-        ],
-        "supportingImages": []
+      "assets": {
+        "img_card-front": {
+          "altText": "Example card front.",
+          "watermark": false,
+          "context": {
+            "ciw_work_id": "example-card",
+            "ciw_primary": "true",
+            "ciw_relationship_mode": "curated",
+            "ciw_rel_img_card-inside": {"role": "alternate", "order": 2, "label": "Inside"}
+          },
+          "primaryLabel": "Front",
+          "publishedInGallery": true
+        },
+        "img_card-inside": {"altText": "Example card inside.", "watermark": false, "publishedInGallery": true}
       },
-      "expected": { "galleryEntries": ["example/card-front", "example/card-inside"], "finishedViews": ["example/card-front", "example/card-inside"], "locationReference": null, "process": [] }
+      "lists": {
+        "ciw-work-example-card": ["img_card-front", "img_card-inside"]
+      },
+      "expected": {
+        "example-card": {
+          "galleryEntries": ["img_card-front", "img_card-inside"],
+          "finishedViews": ["img_card-front", "img_card-inside"],
+          "locationReference": null,
+          "process": [],
+          "issues": []
+        }
+      }
     },
     {
       "case": "landscape with reference only",
-      "work": {
-        "id": "example-landscape-reference",
-        "images": [{ "publicId": "example/landscape-reference", "legacyPublicIds": [], "role": "primary", "order": 1, "altText": "Example landscape artwork.", "watermark": true }],
-        "supportingImages": [{ "publicId": "example/reference-only", "role": "reference", "locationReference": true, "altText": "Example reference photograph." }]
+      "assets": {
+        "img_landscape-reference": {
+          "altText": "Example landscape artwork.",
+          "watermark": true,
+          "context": {
+            "ciw_work_id": "example-landscape-reference",
+            "ciw_primary": "true",
+            "ciw_relationship_mode": "curated",
+            "ciw_rel_img_reference-only": {"role": "reference", "location": true}
+          },
+          "publishedInGallery": true
+        },
+        "img_reference-only": {"altText": "Example reference photograph."}
       },
-      "expected": { "galleryEntries": ["example/landscape-reference"], "finishedViews": ["example/landscape-reference"], "locationReference": "example/reference-only", "process": [] }
+      "lists": {
+        "ciw-work-example-landscape-reference": ["img_landscape-reference", "img_reference-only"]
+      },
+      "expected": {
+        "example-landscape-reference": {
+          "galleryEntries": ["img_landscape-reference"],
+          "finishedViews": ["img_landscape-reference"],
+          "locationReference": "img_reference-only",
+          "process": [],
+          "issues": []
+        }
+      }
     },
     {
       "case": "landscape with shared initial view and process steps",
-      "work": {
-        "id": "example-landscape-process",
-        "images": [{ "publicId": "example/landscape-process", "legacyPublicIds": [], "role": "primary", "order": 1, "altText": "Example finished landscape.", "watermark": true }],
-        "supportingImages": [
-          { "publicId": "example/initial-view", "role": "reference", "locationReference": true, "processOrder": 1, "caption": "Initial view", "altText": "Example initial view." },
-          { "publicId": "example/process-one", "role": "process", "processOrder": 2, "altText": "Example first process step." },
-          { "publicId": "example/process-two", "role": "process", "processOrder": 3, "altText": "Example second process step." }
-        ]
+      "assets": {
+        "img_landscape-process": {
+          "altText": "Example finished landscape.",
+          "watermark": true,
+          "context": {
+            "ciw_work_id": "example-landscape-process",
+            "ciw_primary": "true",
+            "ciw_relationship_mode": "curated",
+            "ciw_rel_img_initial-view": {"role": "reference", "processOrder": 1, "caption": "Initial view", "location": true},
+            "ciw_rel_img_process-one": {"role": "process", "processOrder": 2},
+            "ciw_rel_img_process-two": {"role": "process", "processOrder": 3}
+          },
+          "publishedInGallery": true
+        },
+        "img_initial-view": {"altText": "Example initial view."},
+        "img_process-one": {"altText": "Example first process step."},
+        "img_process-two": {"altText": "Example second process step."}
       },
-      "expected": { "galleryEntries": ["example/landscape-process"], "finishedViews": ["example/landscape-process"], "locationReference": "example/initial-view", "process": ["example/initial-view", "example/process-one", "example/process-two"] }
+      "lists": {
+        "ciw-work-example-landscape-process": ["img_landscape-process", "img_initial-view", "img_process-one", "img_process-two"]
+      },
+      "expected": {
+        "example-landscape-process": {
+          "galleryEntries": ["img_landscape-process"],
+          "finishedViews": ["img_landscape-process"],
+          "locationReference": "img_initial-view",
+          "process": ["img_initial-view", "img_process-one", "img_process-two"],
+          "issues": []
+        }
+      }
+    },
+    {
+      "case": "two works sharing one photograph",
+      "assets": {
+        "painting": {
+          "altText": "Example painting.",
+          "context": {
+            "ciw_work_id": "painting",
+            "ciw_primary": "true",
+            "ciw_relationship_mode": "curated",
+            "ciw_rel_shared": {"role": "reference", "location": true, "processOrder": 1, "caption": "Painting reference"}
+          },
+          "publishedInGallery": true
+        },
+        "platter": {
+          "altText": "Example platter.",
+          "context": {
+            "ciw_work_id": "platter",
+            "ciw_primary": "true",
+            "ciw_relationship_mode": "curated",
+            "ciw_rel_shared": {"role": "reference", "processOrder": 3, "caption": "Platter reference"}
+          },
+          "publishedInGallery": true
+        },
+        "shared": {"altText": "Example shared photograph."}
+      },
+      "lists": {
+        "ciw-work-painting": ["painting", "shared"],
+        "ciw-work-platter": ["platter", "shared"]
+      },
+      "expected": {
+        "painting": {
+          "galleryEntries": ["painting"],
+          "finishedViews": ["painting"],
+          "locationReference": "shared",
+          "process": ["shared"],
+          "issues": []
+        },
+        "platter": {
+          "galleryEntries": ["platter"],
+          "finishedViews": ["platter"],
+          "locationReference": null,
+          "process": ["shared"],
+          "issues": []
+        }
+      }
+    },
+    {
+      "case": "missing Location reference with valid Process photo",
+      "assets": {
+        "landscape": {
+          "altText": "Example landscape.",
+          "context": {
+            "ciw_work_id": "landscape",
+            "ciw_primary": "true",
+            "ciw_relationship_mode": "curated",
+            "ciw_rel_missing": {"role": "reference", "location": true, "processOrder": 1},
+            "ciw_rel_step": {"role": "process", "processOrder": 2}
+          },
+          "publishedInGallery": true
+        },
+        "step": {"altText": "Example process photograph."}
+      },
+      "lists": {
+        "ciw-work-landscape": ["landscape", "step"]
+      },
+      "expected": {
+        "landscape": {
+          "galleryEntries": ["landscape"],
+          "finishedViews": ["landscape"],
+          "locationReference": null,
+          "process": ["step"],
+          "issues": ["missing target: missing"]
+        }
+      }
     }
   ]
 }

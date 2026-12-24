@@ -2,32 +2,38 @@
 
 **Status** — Proposed, December 2, 2026
 
-**Evidence updated** — December 3, 2026
+**Original audit** — December 3, 2026
 
-## Context
+**Ownership proposal revised** — December 24, 2026. See [ADR 0002](0002-artwork-image-relationships.md) for the relationship experiment and proposed publishing rules.
+
+## Original context (December 2026 audit)
 
 The gallery receives Cloudinary image records and still reads descriptive fields from `context.custom`. The versioned catalog already supplies titles and purchase details for some works. A catalog title can therefore appear in the artwork detail panel while thumbnail labels, zoom captions, and title sorting still use the legacy caption. The [metadata audit](../../CLOUDINARY_METADATA_AUDIT.md) records a public Plein Air response that includes structured metadata, alongside older assets with sparse values and examples where both sources need reconciliation.
 
 ## Proposed decision
 
-Move meaningful legacy context values into typed fields and give each fact one authoritative source. Keep the catalog as the authority for the titles and purchase details it already owns. Use structured Cloudinary fields for those facts on uncataloged works and for descriptive facts the catalog does not own. Resolve values by Cloudinary field ID, since that identifies the field in the delivery response independently of its display label. Once the replacement data reaches the gallery and the behavior below has been verified, remove site reads of legacy context.
+The December 2 proposal kept catalog titles and purchase information in Git and anticipated retiring all contextual reads. The revised proposal supersedes those two recommendations. Charlie and Studio need to manage artwork from any device without a repository edit or deployment.
 
-Cloudinary tags still determine gallery membership, and image public IDs and catalog aliases still resolve artwork links. Review retirement candidates manually across nametags, knotwork, people, and archive galleries. Retired works stay in Cloudinary and should be unreachable from public galleries. Add new visual descriptions after metadata migration and gallery pruning, then audit the React components before making layout changes.
+**Current behavior.** The [reader](../../src/utils/imageContext.js) gives catalog titles and purchase details precedence where applicable. It uses structured metadata with legacy fallback for other mapped values. Catalog image labels, descriptions, alt text, aliases and watermark rules still affect presentation. Preserve current ownership for each field until its replacement has been reconciled and verified.
+
+**Target.** Cloudinary owns artwork content, including titles, purchase details, image-specific exceptions and relationships. GitHub owns the schema, validation and interpretation rules. Prefer typed fields addressed by stable field ID. Use documented contextual values for relationships and other approved exceptions. Retire obsolete fallback keys individually after verification. Never clear all context to retire legacy fields.
+
+**Transition.** Reconcile conflicting sources with Charlie and Studio before switching readers. Preserve explicit unavailability and intentional blanks so stale fallback values cannot reappear. Verify public delivery and current and historical links before removing catalog dependencies. Album and filter tags continue to control gallery membership independently of relationship retrieval.
 
 ## Legacy field mapping
 
-- **`caption` → `metaTitle`.** Use the catalog image title or work title where defined. Use the same resolved title in details, thumbnail labels, zoom, and title sorting.
-- **`alt` → `metaCaption`.** Preserve the existing visible caption. Reserve a distinct field for image alt text. Work-level subject, composition, and visual style belong to the later description work.
+- **`caption` → `metaTitle`.** Preserve the approved catalog image or work title during migration. Use the same resolved title in details, thumbnail labels, zoom, and title sorting.
+- **`alt` → `metaCaption`.** Preserve the existing visible caption. Reserve a distinct field for image alt text. Distinguish artwork descriptions, image composition and style, and captions specific to a relationship.
 - **`completed`, `year` → `metaDateCompleted`, `metaCompletionYear`.** The public list returns a date string and an integer year. Preserve year-only records and review conflicting values before selecting the authoritative date or year.
 - **`location`, `geotag` → `metaLocation`, `metaGeotag`.** Reconcile coordinates with the local lookup, including records where the lookup is the only populated source.
 - **`medium`, `size` → `metaMedium`, `metaDimensionNotes`.** Dimension notes matched every populated legacy size in the four public lists. `metaSizeLength` and `metaSizeWidth` are integers. Confirm units before using them to generate display text.
-- **`original`, `price`, `faa` → `metaAvailability`, `metaOrigPrice`, `metaPrintReference`.** The `original` option controls original availability. The `products` option is separate, and a print link needs its own reference. Keep existing catalog purchase records authoritative where the app uses them.
+- **`original`, `price`, `faa` → `metaAvailability`, `metaOrigPrice`, `metaPrintReference`.** The `original` option controls original availability. The `products` option is separate, and a print link needs its own reference. Preserve catalog purchase decisions, including distinct print references for individual views, through verified cutover.
 - **`alb-order` → `metaGalleryOrder`.** Check assets appearing in more than one manually ordered gallery before assuming one order value fits them all.
-- **`key`, `ref` → `metaKey` on the artwork and `metaProcessReference` on the photo.** Use `metaProcessOrder` to sequence photos once ties are reviewed. The current panel matches artwork keys against photo filenames.
+- **`key`, `ref` → `metaKey` on the artwork and `metaProcessReference` on the photo.** These keys support legacy discovery. The current panel orders by filename. Review order ties before translating sequences to explicit relationships under ADR 0002.
 - **`album` → existing tag-based membership.** Inventory any meaningful album values and reconcile them with gallery tags. Active gallery membership already comes from tags.
 - **`framed`.** Three Places assets carried this legacy field. No corresponding field was registered, and the site has no reader for it. Decide whether to preserve the framing information before clearing legacy data.
 
-## Public delivery and catalog coverage
+## Public delivery and catalog coverage (December 3 snapshot)
 
 The Cloudinary Admin API returned the registered field definitions. Every asset in the public [Plein Air album](https://res.cloudinary.com/cantimaginewhy/image/list/plein-air-acrylic.json) (55), [Places filter](https://res.cloudinary.com/cantimaginewhy/image/list/subj-place.json) (160), [Artistic Process list](https://res.cloudinary.com/cantimaginewhy/image/list/onsite.json) (293), and [Cards album](https://res.cloudinary.com/cantimaginewhy/image/list/cards.json) (109) carried a `metadata` array keyed by each entry's `external_id`. Dates are strings, integers are numbers, enums return option objects, and sets return arrays of option objects.
 

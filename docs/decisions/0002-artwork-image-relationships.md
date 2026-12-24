@@ -1,50 +1,69 @@
 # 0002. Artwork image relationships
 
-**Status** — Draft for Charlie and Studio review, December 21, 2026
+**Status** — Draft for Charlie and Studio review, revised December 24, 2026. The experiment tested storage and retrieval. The gallery has not adopted this model.
 
-**Related work** — [#130](https://github.com/acharliekelly/cantimaginewhy/issues/130), [#87](https://github.com/acharliekelly/cantimaginewhy/issues/87), [#100](https://github.com/acharliekelly/cantimaginewhy/issues/100), [#118](https://github.com/acharliekelly/cantimaginewhy/issues/118), [#119](https://github.com/acharliekelly/cantimaginewhy/issues/119)
+**Related work** — [#130 relationships](https://github.com/acharliekelly/cantimaginewhy/issues/130), [#132 publishing](https://github.com/acharliekelly/cantimaginewhy/issues/132), [#134 descriptions](https://github.com/acharliekelly/cantimaginewhy/issues/134), [#136 validation](https://github.com/acharliekelly/cantimaginewhy/issues/136), [ADR 0001](0001-use-structured-artwork-metadata.md)
 
-## Context
+## Why change ownership?
 
-An artwork can have several finished faces or views, photographs of work in progress, and reference photographs. A reference image may also be deliberately selected as the first process image. These relationships must not require copying a Cloudinary asset, changing existing gallery membership, or replacing existing deep links.
+Studio must be able to publish and edit artwork from any device without changing the repository or deploying the site. The December 21 draft made Engineering responsible for editing curated relationships in Git. This revision replaces that proposal with Cloudinary ownership. Charlie retains curatorial approval. Studio manages the records and Engineering defines how the gallery reads and validates them.
 
-The [catalog](../../src/catalog/index.js) already groups some finished images under a work ID, with primary and alternate roles, ordering, and per-image alt text in some records. It maps current and legacy image IDs to catalog entries; archive aliases also participate in canonical image ID resolution. The Artwork page resolves a `work` query parameter as an **image** ID, not a work ID. Cloudinary tag lists currently determine gallery membership, so a card's published faces can each appear as entries.
+Today the [catalog](../../src/catalog/index.js) still groups finished views and supplies some titles, purchase details, descriptions, alt text, labels and watermark preferences. Keep those decisions authoritative until individually migrated and verified. Preserve archive aliases and current links. The Artwork page's `work` parameter identifies an **image by public ID**, even when the artwork has multiple views. Album and filter tags still determine which faces appear independently.
 
-Process photos follow a separate path. The artwork's structured `metaKey` or legacy `key` is matched against each photo's structured `metaProcessReference`, legacy `ref`, or, if neither is present, its public ID. The `onsite` list supplies the candidates. The current code sorts by public ID filename segments, not `metaProcessOrder`; its lookup can match a filename substring. A failed process-list request produces no Process tab. [Decision 0001](0001-use-structured-artwork-metadata.md) describes a possible metadata migration and remains **proposed**, not accepted.
+## Proposed ownership
 
-## Proposed decision
+| Record | What it owns |
+| --- | --- |
+| Artwork | A permanent ID assigned automatically at ingestion, title, artist, medium, support, physical dimensions, completion, classifications, artwork description, depicted location and shared purchase details |
+| Photograph | Immutable Cloudinary asset ID, current public ID, capture date and GPS, pixel dimensions, watermark choice, alt text, subject and composition, and visual style |
+| Relationship | What this photograph means to this work, including role, view or variant label, order, context-specific caption and selection for Location |
 
-For explicitly curated relationships, the versioned catalog would own a stable work ID, finished-view relationships and their order, and references to supporting assets. Cloudinary would remain the asset store and the source for fields not assigned to the catalog. Existing catalog titles and purchase fields keep their present ownership. This proposal does not assign authority for other artwork metadata or change the current reader.
+One primary photograph holds the artwork facts and outgoing relationships. A single-image work requires one upload and no separate catalog entry or work-list fetch. Renaming or replacing a photograph never changes the work ID. Keep existing process keys separate from identity.
 
-Use the existing `images` records for finished views. As an illustrative extension, a cataloged work could have a `supportingImages` list. Each entry identifies one Cloudinary asset, its role (`reference` or `process`), optional caption and image-specific alt text. An optional `processOrder` places that asset in the Process sequence: a reference with an order is intentionally shown in both Location and Process; a reference without one is not. A process-role entry requires a process order. An optional `locationReference` flag identifies which reference, if any, is offered in Location. Asset IDs are references to one existing asset, not copies. The names and shape are examples for review, not an implemented schema.
+Alternate finished views inherit shared facts. Preserve explicit view titles, print references and purchase overrides, including unavailable options. A supporting photo keeps its own photographic facts. Never infer an artwork's medium, location or publication permission for that photo. Depicted coordinates, a selected reference and a panorama viewpoint remain independent.
 
-The existing work location and coordinates remain independent of a selected reference or a curated panorama viewpoint. This proposal does not define panorama metadata. A Location tool may be available without a reference image and a reference may exist without a recorded location.
+## Proposed Cloudinary representation
 
-### Ownership and editing
+The [six examples](../examples/artwork-relationships.json) show decoded contextual values. The field names below are draft conventions. The experiment used short test work IDs and isolated tags.
 
-- Studio decides what each photograph represents, its intended order, whether a reference belongs in Process, and the caption and accurate image-specific alternative text. Studio proposes additions or corrections with the work ID and Cloudinary asset IDs; Engineering reviews and updates the versioned catalog. The precise handoff method remains to be agreed.
-- For cataloged supporting images, the proposal puts relationship, caption and alt-text values in the catalog. Existing structured and legacy Cloudinary process references remain the compatibility path for works without an explicit list; do not copy both sources into competing authoritative records. Confirm this division with Studio before adopting it.
-- An absent `supportingImages` list means use the existing process lookup. An explicitly present empty list means the reviewed work has no supporting images and suppresses the legacy lookup. A nonempty list is authoritative for that work; do not append legacy results. These are proposed semantics and need review before implementation.
-- Existing current and legacy public-ID aliases continue resolving image links. Asset renames require the relationship references and any relevant aliases to be reviewed together; direct Cloudinary URLs are a separate concern. A work ID must remain stable through asset renames.
+- On the primary, store `ciw_work_id` as a stable string and `ciw_primary` as the string `true`. Prefer [structured fields](0001-use-structured-artwork-metadata.md) for artwork facts. The experiment's contextual test title was a transfer check.
+- Store one `ciw_rel_<asset_id>` value on the primary per linked photograph. The suffix is the target's immutable Cloudinary asset ID. The value is a compact JSON string. The same asset can have different roles, captions and orders on different works. All links target specific photographs. Defer artwork-to-artwork links.
+- An `alternate` has a unique integer `order` starting at 2 after the primary. A `process` photo requires an integer `processOrder` of zero or greater. A `reference` can have `location: true` and can independently have a `processOrder`. One entry can therefore serve both tools. Allow gaps, reject duplicate process positions and select at most one Location reference per work. Optional `caption` belongs to the link. Keep alt text separate.
+- Proposed, untested `ciw_relationship_mode` of `curated` makes the explicit supporting set authoritative, including an empty set. Absence means unreviewed and retains legacy discovery. Alternate views alone do not imply review. Flag unknown modes or supporting links without a mode for reconciliation. Never silently mix explicit and inferred sequences.
 
-### Publication, errors and conflicts
+## Retrieval and publication
 
-- A relationship alone does not publish an asset. Supporting photos should be absent from standalone gallery results unless deliberately published as works, but the existing gallery implementation uses Cloudinary tags; this goal requires a separate tag or delivery validation procedure and is not currently enforced by the catalog.
-- Before offering any supporting image, verify that it is intended for public delivery and is not private or retired. Do not infer public permission from a catalog entry. The source of publication status and the treatment of links to retired assets remain open decisions.
-- A missing, inaccessible or broken supporting image must not remove the finished artwork or other valid tools. Omit the unavailable image and provide an appropriate nonblocking indication or diagnostic; the exact user-facing behavior and delivery check require design and testing. A Cloudinary default image response alone is not proof that the requested asset exists.
-- Within one work, duplicate supporting IDs, duplicate process positions, more than one selected Location reference, missing required alt text, and unresolved alias collisions should be reported for review rather than silently resolved. Reusing one reference in both tools is intentional and is represented by one entry. Existing filename-order ties and historical duplicate process orders require review before conversion.
-- A process-list fetch failure currently results in an empty list; preserving the main artwork in that case is existing behavior. Per-asset failure handling for explicit relationships is proposed and has not been implemented or demonstrated.
+For multi-image works, assign a dedicated work tag (illustratively `ciw-work-<work-id>`) to the primary and approved targets. Check **public eligibility before tagging**. Public lists expose photographs and metadata even outside albums. Keep private or retired material and sensitive metadata out. Removing a tag alone cannot revoke direct delivery.
 
-## Examples and verification
+Fetch the public list for that work, match the primary by work ID and primary flag, then resolve only its outgoing links by asset ID. Ignore another work's outgoing links even when its primary is a candidate. The tag retrieves candidates and the relationship determines presentation. Removing a shared target from one work must preserve its other memberships. Keep discovery tags independent.
 
-The [illustrative fixtures](../examples/artwork-relationships.json) use fictitious identifiers and do not describe real assets. They cover a single coaster, a front/inside card, a landscape with a reference only, and a landscape with ordered process images including one shared reference. Expected gallery entries refer to the explicitly published finished-image IDs in each example; actual current membership remains tag-driven. The examples do not create assets or change the catalog.
+The experiment supplied the work tag to the verifier. Before implementation, settle how an alternate deep link identifies its parent and how a primary signals the need to fetch a list. The current public feeds do not expose the complete tag collection. Do not assume an image belongs to only one work. [Public lists](https://cloudinary.com/documentation/list_assets) have a 1,000-resource ceiling and may lag writes. Recheck after refresh before treating drift as persistent.
 
-Existing automated tests exercise process reference precedence and legacy filename fallback in [onsiteUtils.test.js](../../src/utils/onsiteUtils.test.js), and image aliases, legacy deep links and process navigation in [Artwork.test.js](../../src/views/Artwork/Artwork.test.js). They use fixtures and mocks; they do not prove current Cloudinary delivery or the proposed contract. On December 21, 2026, those two suites passed with 624 tests. A future implementation must separately test the four examples, sequence ordering, deliberate reuse, missing and inaccessible references, duplicate conflicts, tag-based publication boundaries, and unchanged deep links and legacy process sequences.
+## Compatibility and failure handling
 
-## Alternatives and consequences
+Unreviewed works retain the [existing lookup](../../src/utils/onsiteUtils.js) against the `onsite` list. It matches `metaKey` or legacy `key` against `metaProcessReference`, legacy `ref` or a filename fallback. Current ordering uses filename segments. Review ambiguous matches and tied orders before opting in. No collection-wide cutover is required.
 
-Keeping all relationships in Cloudinary would fit the existing process workflow but requires a practical way to represent work-level ordered, shared relationships and reconcile current catalog-owned finished views. Keeping all existing process records in the catalog immediately would require a forced migration and review. The proposed per-work opt-in preserves the existing lookup while giving explicitly curated relationships one authority; it also requires a clear Studio-to-Engineering editing workflow and a later implementation of validation and viewer behavior.
+- Report missing targets and ignore tagged candidates without a link. Check authenticated records to distinguish a missing tag from a nonexistent asset. Flag duplicate primaries, alias collisions, missing required alt text and invalid ordering for manual review.
+- Keep the finished image and valid tools usable. Skip malformed, unavailable or ineligible links and report them. A curated failure must never trigger legacy discovery. Suppress ambiguous tools until resolved. A failed legacy list must also leave the artwork visible.
+- Validate actual delivery separately. A default-image response cannot establish eligibility or successful delivery. A missing Location photo need not suppress a valid map.
 
-## Review before acceptance
+## Studio editing and recovery
 
-Charlie and Studio should review the examples, catalog ownership, absence versus empty-list behavior, process ordering and shared reference semantics. Agree on supporting-image text ownership, publication and retirement checks, broken-image feedback, alias handling and the Studio editing handoff. Confirm how a curated panorama relates to, but remains distinct from, recorded location and the Location reference. No new fields or tags, bulk migration, asset edits, viewer changes or storage service are authorized by this draft. Record the accepted decision only after review.
+1. Read the affected assets by immutable ID and capture their current context, tags and relevant structured fields. Check intended public exposure and preserve a recovery copy.
+2. Edit the complete affected collection. Sending one context key replaced unrelated keys in the experiment. Preserve unrelated tags when changing memberships. Omit untouched collections. Recheck for intervening edits and stop on conflict. This is not an atomic update.
+3. Serialize each relationship as compact JSON. Studio successfully escaped pipes, equals signs and non-ASCII characters as JSON Unicode escapes in addition to standard JSON escaping. Check the serialized value against the [documented limits](https://cloudinary.com/documentation/image_upload_api_reference) of 1,024 characters per value and 1,000 context pairs per asset. Reject oversized values without truncating them.
+4. Read back and compare the complete records, then verify public lists after refresh. If interrupted, compare saved, intended and current states. Resume only missing changes when the differences are understood. Preserve other edits and escalate ambiguous conflicts to Charlie.
+
+For primary replacement, stage a separate upload, preserve its image-specific data and transfer the work ID, shared facts and links. Verify the replacement before removing the former primary claim and obsolete membership. Expect a possible temporary duplicate. Confirm one primary, preserve links targeting the original photograph and verify historical navigation before considering retirement. Never automatically delete the original.
+
+## December 24 experiment
+
+Studio used four disposable uploads. Engineering independently checked saved records and public lists. Two works shared a reference with different positions. Removing one link preserved the other work. Quotation marks, newlines, pipes, equals signs and Unicode round-tripped after escaping. ASCII values of 1,023, 1,024 and 1,025 characters survived connector readback. The public feed also delivered 1,025 intact. Retain the documented limit.
+
+A temporary verifier detected orphan membership, missing membership, a nonexistent ID, malformed JSON and duplicate primaries. Studio repaired the records, replaced the primary and repeated the final update successfully. A list briefly returned stale data. All three lists eventually matched the saved context and membership. All four IDs and three lists were absent after cleanup.
+
+A single combined list for the 13 Through a Willow process photos measured 1,058 characters in the earlier simulation. Separate keys avoid that limit for the tested records. Native related-asset links alone lack the per-work presentation fields. A separate database would add operations and potential cost without a demonstrated need.
+
+## Before acceptance and rollout
+
+Charlie and Studio should review the proposed conventions and examples. Confirm mobile operation, alternate entry points, conflict handling, publication checks and preservation of shared structured fields during replacement. The experiment used synthetic data and a temporary verifier. It did not exercise the React viewer, simultaneous editors, production migration or historical redirects. Test those paths and compare existing gallery entries, purchase behavior, aliases and process sequences before switching readers. This draft authorizes no schema, asset or application changes.

@@ -111,6 +111,8 @@ describe('mobile layout', () => {
     const summary = find('.mobile-gallery summary');
     const viewer = find('.artwork-layout-center');
     viewer.scrollIntoView = jest.fn();
+    expect(find('.mobile-gallery').compareDocumentPosition(viewer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(viewer.compareDocumentPosition(find('#artwork-info')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(summary.textContent).toContain('Gallery (2)');
     expect(summary.parentElement.open).toBe(false);
     click(find('.mobile-gallery details:last-child summary'));

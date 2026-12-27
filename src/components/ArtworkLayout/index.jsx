@@ -62,6 +62,10 @@ const ArtworkLayout = ({
         </button>
       </div>
       <div className="artwork-layout-columns">
+        {mobile && (
+          <MobileGallery selection={selection} galleryImages={galleryImages}
+            imageIndex={imageIndex} selectThumbnail={selectMobileThumbnail} />
+        )}
         <div id="artwork-gallery" ref={gallery} hidden={mobile || !galleryOpen}>
           <GalleryBrowser selection={selection} onSelect={onSelect} galleryImages={galleryImages}
             imageIndex={imageIndex} selectThumbnail={selectThumbnail}>
@@ -74,12 +78,7 @@ const ArtworkLayout = ({
             onPrevious={onPrevious} onNext={onNext} loadingLabel={loadingLabel} />
         </div>
         <div id="artwork-info" hidden={!mobile && !infoOpen}>
-          <ArtworkInformation image={image}>
-            {mobile && (
-              <MobileGallery selection={selection} galleryImages={galleryImages}
-                imageIndex={imageIndex} selectThumbnail={selectMobileThumbnail} />
-            )}
-          </ArtworkInformation>
+          <ArtworkInformation image={image} />
         </div>
       </div>
     </div>

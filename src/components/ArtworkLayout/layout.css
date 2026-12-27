@@ -104,7 +104,7 @@
 
   .mobile-gallery {
     --gallery-ink: #174c51;
-    margin-top: 14px;
+    padding: 14px 16px 0;
   }
 
   .mobile-gallery details {

@@ -25,7 +25,7 @@ export const albums = [
   {
     "name": "Coasters",
     "tag": "coaster",
-    "thumbnail": "artwork/coaster-silver-j-2026",
+    "thumbnail": "artwork/coaster-silver-jessica-2026",
     "description": "Custom coasters I've made",
     "sortField": ".year"
   },

@@ -1,16 +1,16 @@
 # 0001. Use structured artwork metadata
 
-**Status** — Proposed, December 2, 2026
+**Status** — Accepted by Charlie, December 28, 2026. The target ownership is not yet fully implemented or migrated.
 
 **Original audit** — December 3, 2026
 
-**Ownership proposal revised** — December 24, 2026. See [ADR 0002](0002-artwork-image-relationships.md) for the relationship experiment and proposed publishing rules.
+**Ownership proposal revised** — December 24, 2026. See [ADR 0002](0002-artwork-image-relationships.md) for the relationship decision and experiment.
 
 ## Original context (December 2026 audit)
 
 The gallery receives Cloudinary image records and still reads descriptive fields from `context.custom`. The versioned catalog already supplies titles and purchase details for some works. A catalog title can therefore appear in the artwork detail panel while thumbnail labels, zoom captions, and title sorting still use the legacy caption. The [metadata audit](../../CLOUDINARY_METADATA_AUDIT.md) records a public Plein Air response that includes structured metadata, alongside older assets with sparse values and examples where both sources need reconciliation.
 
-## Proposed decision
+## Decision
 
 The December 2 proposal kept catalog titles and purchase information in Git and anticipated retiring all contextual reads. The revised proposal supersedes those two recommendations. Charlie and Studio need to manage artwork from any device without a repository edit or deployment.
 
@@ -46,7 +46,7 @@ Comparing populated legacy values with blank structured destinations, then check
 
 This comparison covers gaps with a populated legacy value and the observed process exception. Check other galleries, local coordinate fallbacks, and discrepancies between populated values before cutover.
 
-## Verification before removing legacy reads
+## Outstanding implementation and verification before removing legacy reads
 
 1. Extend the public-response comparison to the remaining gallery entry points. Record missing values, discrepancies, and intentional blanks.
 2. Review First Parish for coordinates, Midwinter for overlapping date and coordinate values, a sparse older work for missing fields, a cataloged multi-view card for titles and links, and a complete process series for photo relevance and order.

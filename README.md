@@ -30,6 +30,12 @@ Run `npm run storybook` and open http://localhost:6006 to develop components in 
 
 Storybook starts with **Mobile Gallery Navigation → Albums and Filters**. To add a story, export it using Component Story Format and add its path to the `stories` list in `.storybook/main.mjs`. Older stories are still in the repository for review.
 
+## MDX authoring example
+
+`src/editorial/examples/AuthoringExample.mdx` is an unpublished example of Markdown with a React component between paragraphs. Preview it in Storybook under **Editorial → MDX authoring example**. The story passes `ExampleNote` to the generated component through its `components` property; the MDX can then use `<ExampleNote>` in the prose.
+
+`npm start` and `npm run storybook` compile the example on startup and watch it for edits. Tests, production builds, and Storybook builds compile it first. The generated JavaScript in `src/editorial/generated/` is ignored by Git; edit the MDX source instead. If compilation fails, fix the reported MDX error and save again. `npm run compile-mdx` runs the compiler once. This initial workflow only compiles the example; adding other essays requires extending it.
+
 ## Requirements
 
 The main requirement of this project is that it not cost me a dime.

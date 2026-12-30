@@ -1,0 +1,77 @@
+## Engineering
+
+There are any number of perfectly good commercial platforms available for displaying artwork online, some of which are even free. So why go to all the trouble of building my own?
+
+Well, this website has two primary purposes.
+
+1. Showing off my artwork.
+
+2. Showing off my software engineering skills.
+
+I have yet to find a commercial platform that would satisfactorily accomplish the second of those objectives.
+
+There&apos;s also the question of flexibility. I want to be able to show you how a painting progressed from a blank canvas to a finished work. I want you to be able to explore the location where I painted it. If I&apos;ve made a Christmas card, I&apos;d like you to be able to open it. If I&apos;ve made something that looks particularly interesting under a blacklight, I&apos;d like you to be able to turn off the lights.
+
+Admittedly, I haven&apos;t done all of those things yet.
+
+And even if I found a platform that supported every feature I could possibly want, I&apos;d still want the freedom to make changes whenever the mood struck me. Which happens approximately once every eleven seconds.
+
+Ultimately, I know I&apos;m going to keep thinking of cool things I&apos;d like this website to do. And figuring out how to make it do those things is a large part of why I continue to work on it.
+
+### The Don&apos;t-Spend-a-Dime Principle
+
+I&apos;ve had the experience of signing up for a very inexpensive cloud service, forgetting all about it, and subsequently discovering how much two years&apos; worth of very inexpensive cloud service can cost.
+
+I&apos;ve also always been intrigued by the possibility of running a production website entirely on the free tiers of commercial services. With sufficient patience and ingenuity, quite a lot is possible.
+
+The code for this site lives on GitHub. Netlify builds and hosts it. Cloudinary stores the images and much of the information about them. All three are on free plans. The React application running in your browser does the work of putting the gallery together.
+
+I do make an exception for services that take a cut of a financial transaction. If, for instance, I offer prints for sale, I&apos;m perfectly happy to pay somebody to produce and ship one, provided that expense comes out of the proceeds of the sale.
+
+What I want to avoid is operating an online store that loses money every month I fail to sell something.
+
+### For the Love of the Game
+
+When I started working on this website in 2019, being able to write code in React was an important professional skill. One of my objectives in building the site was to develop that skill.
+
+These days, I consider the ability to work productively with an AI coding assistant a considerably more important professional skill.
+
+I still occasionally write code myself, but that&apos;s largely for the Love of the Game.
+
+When it comes to actually getting things done, I try to follow a development workflow that I&apos;d be comfortable using in a professional environment. That includes defining requirements, considering alternative approaches, documenting architectural decisions, reviewing proposed changes, writing automated tests and manually verifying that the resulting software does what I intended it to do.
+
+It also occasionally involves explaining to my coding assistant that, while I appreciate its enthusiasm, I hadn&apos;t actually asked it to do that.
+
+### On being replaceable
+
+One of the requirements I&apos;ve imposed on my AI coding assistant is that, before we implement a proposed change, I have to understand what we&apos;re doing and why. I think of this as the “I get it” requirement.
+
+But there&apos;s another standard I hold myself to, which is arguably more important from a software engineering perspective.
+
+Suppose I were to lose interest in this project tomorrow. (Unlikely, but bear with me.) Could another reasonably competent React developer, familiar with working with coding agents, pick up where I left off?
+
+They&apos;d have access to [the source code](https://github.com/acharliekelly/cantimaginewhy), of course. They&apos;d also have the Git history, architectural decision records explaining significant technical choices, instructions for collaborating with coding agents, and a backlog of planned improvements with varying degrees of specificity.
+
+What they wouldn&apos;t have is access to my conversations with my AI assistants. Nor should they need it.
+
+Given sufficient interest in maintaining a website devoted to somebody else&apos;s artwork, they should be able to get the application running, understand what I was trying to accomplish, and continue developing it.
+
+Finding someone with that particular motivation is left as an exercise for the reader.
+
+### Whatever happened to Greg&apos;s coaster?
+
+You may remember Greg&apos;s coaster from the Art section of this page. Once I&apos;d finished making it, I took a photograph of it with my phone.
+
+Here&apos;s how a photo like that gets onto this website.
+
+Every morning at 9:00, I get a report identifying recent photographs in my Dropbox that my AI assistant suspects might be artwork, along with suggested descriptions and other information about each piece.
+
+I supply the titles, make any necessary corrections, answer any outstanding questions and approve the upload to Cloudinary. Shortly thereafter, the artwork appears on this website.
+
+If I&apos;m particularly excited about something I&apos;ve just made, I can dispense with the formality of waiting until 9:00 the following morning and simply tell my assistant to go have a look at it. I do generally have to give Dropbox a few seconds to catch up.
+
+All of this happens through a conversation in fairly ordinary English.
+
+I haven&apos;t had to build an administrative interface for my website. I haven&apos;t had to develop a mobile application for uploading artwork. I haven&apos;t even had to explain to my assistant what a Gothic G looks like.
+
+I did have to tell it that Greg&apos;s name was Greg.

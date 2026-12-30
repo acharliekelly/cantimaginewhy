@@ -224,10 +224,18 @@ export const aboutContent = {
 }
 
 export const contactText = {
-  "art": `If you're interested in my artwork, you can connect with me on these platforms
-  to ask me questions, make comments, or subscribe to updates.`,
-  "design": `These are my design consultants. If you like how the site looks, you should
-  go hire them.`,
-  "tech": `If you're interested in how this site is built, or want to build something with me,
-  you can connect with me on one of these platforms.`
-}
+  art: {
+    introduction: 'If you have a question about a particular piece,',
+    emailLink: 'send me an email',
+    followup: 'Including a link to the artwork will give me a sporting chance of knowing which G you mean. You can also find me on',
+    instagramLink: 'Instagram'
+  },
+  engineering: {
+    introduction: 'If you’re curious about how I built this gallery,',
+    githubLink: 'the source code is on GitHub',
+    portfolioIntroduction: 'For more of my work, visit',
+    portfolioLink: 'acharliekelly.me',
+    linkedinIntroduction: 'If you’d like to talk about building something together, you can find me on',
+    linkedinLink: 'LinkedIn'
+  }
+};

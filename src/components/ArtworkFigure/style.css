@@ -1,0 +1,19 @@
+.artwork-figure {
+  width: min(100%, 22rem);
+  margin: 1.5rem auto;
+}
+
+.artwork-figure__image {
+  display: block;
+}
+
+.artwork-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 768px) {
+  .artwork-figure--left { float: left; margin: 0.25rem 1.5rem 1rem 0; }
+  .artwork-figure--right { float: right; margin: 0.25rem 0 1rem 1.5rem; }
+}

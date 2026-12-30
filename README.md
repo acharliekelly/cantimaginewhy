@@ -36,6 +36,8 @@ Storybook starts with **Mobile Gallery Navigation → Albums and Filters**. To a
 
 `npm start` and `npm run storybook` compile the example on startup and watch it for edits. Tests, production builds, and Storybook builds compile it first. The generated JavaScript in `src/editorial/generated/` is ignored by Git; edit the MDX source instead. If compilation fails, fix the reported MDX error and save again. `npm run compile-mdx` runs the compiler once. This initial workflow only compiles the example; adding other essays requires extending it.
 
+The **Editorial → Artwork figure** story demonstrates `ArtworkFigure`. Supply the image's `publicId`, an active `album` tag, its pixel `width` and `height`, and a `title` describing the photograph for its alt text. `caption` is optional; `align` can be `left`, `right`, or `center` (the default). The component checks the album feed before displaying and linking the image; it hides the figure if the image or feed is unavailable. Float layouts should be contained by the essay's layout (for example, with `display: flow-root`).
+
 ## Requirements
 
 The main requirement of this project is that it not cost me a dime.

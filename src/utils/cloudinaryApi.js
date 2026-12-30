@@ -15,12 +15,13 @@ const copyrightText = 'Cant Imagine Why';
 
 const addDefault = `d_${defaultCPI}.jpg/`;
 
-const addCopyright = `l_text:courier_80_bold:${copyrightText},y_50,o_30/`;
+export const watermarkTransformation = `l_text:courier_80_bold:${copyrightText},y_50,o_30`;
+const addCopyright = `${watermarkTransformation}/`;
 const imgSrc = `https://res.cloudinary.com/${cloudName}/`;
 
 const coverWatermarkById = new Map(Object.entries(albumCoverWatermarks));
 
-const needsWatermark = publicId =>
+export const needsWatermark = publicId =>
   findCatalogImage(publicId)?.image.watermark ??
   coverWatermarkById.get(canonicalImageId(publicId)) ??
   publicId.startsWith('art/');

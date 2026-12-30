@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 
 const sources = [
   ['editorial/examples/AuthoringExample.mdx', 'AuthoringExample'],
+  ['views/About/Introduction.mdx', 'AboutIntroduction'],
   ['views/About/Art.mdx', 'Art'],
   ['views/About/Design.mdx', 'Design'],
   ['views/About/Engineering.mdx', 'Engineering'],

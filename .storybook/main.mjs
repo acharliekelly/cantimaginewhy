@@ -9,6 +9,7 @@ export default {
     '../src/components/ArtworkLayout/ArtworkLayout.stories.js',
     '../src/editorial/examples/AuthoringExample.stories.js',
     '../src/components/ArtworkFigure/ArtworkFigure.stories.js',
+    '../src/views/About/AboutPage.stories.js',
   ],
   addons: ['@storybook/addon-webpack5-compiler-babel'],
   typescript: { reactDocgen: false },

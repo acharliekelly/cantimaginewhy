@@ -48,3 +48,16 @@ it('returns to the album overview from a nested album using the main menu', asyn
   expect(window.location.hash).toBe('#/artwork');
   expect(root.querySelector('.album-overview')).not.toBeNull();
 });
+
+it('opens Connect directly and from the main menu', async () => {
+  window.history.replaceState(null, '', '#/connect');
+  await act(async () => { ReactDOM.render(<App />, root); });
+  expect(root.querySelector('.connect-page h1').textContent).toBe('Connect');
+
+  const homeLink = Array.from(root.querySelectorAll('.menu-nav a')).find(link => link.textContent === 'Home');
+  const connectLink = Array.from(root.querySelectorAll('.menu-nav a')).find(link => link.textContent === 'Connect');
+  await act(async () => { homeLink.click(); });
+  await act(async () => { connectLink.click(); });
+  expect(window.location.hash).toBe('#/connect');
+  expect(root.querySelector('.connect-page h2').textContent).toBe('Art and inquiries');
+});

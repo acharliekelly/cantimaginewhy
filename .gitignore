@@ -27,3 +27,4 @@ ciw.code-workspace
 .faunarc
 
 /storybook-static
+/src/editorial/generated/

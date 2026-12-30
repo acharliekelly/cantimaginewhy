@@ -1,52 +1,37 @@
 import React from 'react';
-import Tab from 'react-bootstrap/Tab';
 import Container from 'react-bootstrap/Container';
-import TabNavs from '../../components/Buttons/TabNavs';
-import ContactLinks from '../../components/ContactLinks';
+import { contactDestinations } from '../../config/links';
 import { contactText } from '../../config/text';
-import withSizes from 'react-sizes';
 import './contact.scss';
 
 
+const ContactLink = ({ href, children }) => (
+  <a href={href} rel="noopener noreferrer" target="_blank">{children}</a>
+);
 
-const ContactPage = props => {
-  const displayStyle = props.showDescription ? 3 : 2;
+const ContactPage = () => (
+  <Container className="content connect-page">
+    <section aria-labelledby="connect-art">
+      <h2 id="connect-art">Art and inquiries</h2>
+      <p>
+        {contactText.art.introduction}{' '}
+        <ContactLink href={contactDestinations.email}>{contactText.art.emailLink}</ContactLink>.{' '}
+        {contactText.art.followup}{' '}
+        <ContactLink href={contactDestinations.instagram}>{contactText.art.instagramLink}</ContactLink>.
+      </p>
+    </section>
+    <section aria-labelledby="connect-engineering">
+      <h2 id="connect-engineering">Engineering and professional connections</h2>
+      <p>
+        {contactText.engineering.introduction}{' '}
+        <ContactLink href={contactDestinations.github}>{contactText.engineering.githubLink}</ContactLink>.{' '}
+        {contactText.engineering.portfolioIntroduction}{' '}
+        <ContactLink href={contactDestinations.portfolio}>{contactText.engineering.portfolioLink}</ContactLink>.{' '}
+        {contactText.engineering.linkedinIntroduction}{' '}
+        <ContactLink href={contactDestinations.linkedin}>{contactText.engineering.linkedinLink}</ContactLink>.
+      </p>
+    </section>
+  </Container>
+);
 
-  return (
-    <div className="content">
-      <header className="page-title">
-        <strong>Ways to Connect</strong>
-      </header>
-      
-      <Container className="contact">
-        <Tab.Container defaultActiveKey="art">
-          <TabNavs art design tech />
-          <Tab.Content className="contact-links">
-            <Tab.Pane eventKey="art">
-              <p className="connect-text">{contactText.art}</p>
-              <ContactLinks group="art" display={displayStyle} />
-            </Tab.Pane>
-            <Tab.Pane eventKey="design">
-              <p className="connect-text">{contactText.design}</p>
-              <ContactLinks group="design" display={displayStyle} />
-            </Tab.Pane>
-            <Tab.Pane eventKey="tech">
-              <p className="connect-text">{contactText.tech}</p>
-              <ContactLinks group="tech" display={displayStyle} />
-            </Tab.Pane>
-          </Tab.Content>
-
-        </Tab.Container>
-      </Container>
-      
-        
-    </div>
-  )
-  
-}
-
-const mapSizesToProps = sizes => ({
-  showDescription: sizes.width >= 1000
-});
-
-export default withSizes(mapSizesToProps)(ContactPage);
+export default ContactPage;

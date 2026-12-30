@@ -1,5 +1,4 @@
 
-
 section {
   text-align: left;
   p {
@@ -14,8 +13,58 @@ section {
 
 .about-content {
   
-  margin: 2em 1em;
+  max-width: 1026px;
+  margin: 2em auto;
   padding-top: 1em;
+
+  .about-introduction {
+    max-width: 910px;
+    margin: 0;
+    text-align: left;
+
+    p { text-align: inherit; }
+  }
+
+  .about-art-group {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 31%);
+    gap: 5%;
+    align-items: center;
+    margin: 2rem 0;
+  }
+
+  .about-art-group--2,
+  .about-art-group--4 {
+    grid-template-columns: minmax(0, 31%) minmax(0, 1fr);
+
+    .about-art-copy { grid-column: 2; grid-row: 1; }
+    .artwork-figure { grid-column: 1; grid-row: 1; }
+  }
+
+  .about-art-copy { min-width: 0; }
+
+  .about-art-group .artwork-figure {
+    float: none;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .about-art-group--1 .artwork-figure { max-width: 302px; }
+  .about-art-group--2 .artwork-figure { max-width: 275px; }
+  .about-art-group--3 .artwork-figure { max-width: 240px; }
+  .about-art-group--4 .artwork-figure { max-width: 270px; }
+
+  @media (max-width: 760px) {
+    .about-art-group,
+    .about-art-group--2,
+    .about-art-group--4 {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .about-art-group .artwork-figure { width: 80%; }
+  }
 
   .tab-navs {
     margin-top: 1em;
@@ -37,6 +86,7 @@ section {
 
   .me-text {
     text-align: left;
+    display: flow-root;
     padding: 1em;
     // opacity: 1;
     // background-color: white;

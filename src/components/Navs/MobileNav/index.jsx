@@ -54,5 +54,4 @@ MobileNav.defaultProps = {
 
 
 
-// export default withSizes(mapSizesToProps)(AlbumNav);
 export default withStacking(MobileNav);

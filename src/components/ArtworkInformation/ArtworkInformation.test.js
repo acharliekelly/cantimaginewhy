@@ -38,8 +38,14 @@ test('keeps applicable tabs while hiding purchase details', async () => {
   expect(root.querySelector('.product-btn')).toBeNull();
   click(tab('Location'));
   expect(root.querySelector('.active[role="tabpanel"] a').href).toContain('query=42,-71');
-  await show({ ...work, public_id: 'artwork/another' });
+  await show({ public_id: 'artwork/another', context: { custom: {
+    location: 'New location', geotag: '43,-72'
+  } } });
   expect(active()).toBe('Location');
+  const panel = root.querySelector('.active[role="tabpanel"]');
+  expect(panel.textContent).toContain('New location');
+  expect(panel.querySelector('a').href).toContain('query=43,-72');
+  expect(root.textContent).not.toContain('Melrose');
   await show(card);
   expect(active()).toBe('Details');
   expect(root.textContent).toContain('Inside');

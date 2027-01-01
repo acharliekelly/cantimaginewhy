@@ -78,3 +78,30 @@ test('thumbnail buttons report the index and follow the parent selection', () =>
   show({ album }, 1);
   expect(find('.gallery [aria-current="true"]')).toBe(buttons[1]);
 });
+
+test('switches between inline text and About filter as the available width changes', () => {
+  let resize;
+  const original = window.ResizeObserver;
+  window.ResizeObserver = class {
+    constructor(callback) { resize = callback; }
+    observe() {}
+    disconnect() {}
+  };
+  try {
+    show({ category, option });
+    const line = find('.gallery-description');
+    expect(line.textContent).toBe(`${option.name}: ${option.description}`);
+    let width = 200;
+    line.getBoundingClientRect = () => ({ width });
+    line.firstChild.getBoundingClientRect = () => ({ width: 200 });
+    act(() => { resize(); });
+    expect(line.hasAttribute('aria-hidden')).toBe(false);
+    expect(root.textContent).not.toContain('About filter');
+    width = 199;
+    act(() => { resize(); });
+    expect(line.getAttribute('aria-hidden')).toBe('true');
+    expect(find('details:not(.filter-options) p').textContent).toBe(option.description);
+  } finally {
+    window.ResizeObserver = original;
+  }
+});

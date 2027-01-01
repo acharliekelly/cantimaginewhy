@@ -126,3 +126,23 @@
 :is(.gallery-browser, .mobile-gallery) .gallery button:hover {
   opacity: 0.8;
 }
+
+.gallery-about {
+  flex: none;
+  min-width: 0;
+}
+
+.gallery-description {
+  overflow: hidden;
+}
+
+.gallery-description span {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* Keep the full line measurable while the accordion is visible. */
+.gallery-description[aria-hidden] {
+  height: 0;
+  visibility: hidden;
+}

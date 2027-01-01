@@ -11,6 +11,7 @@ const ContactLink = ({ href, children }) => (
 
 const ContactPage = () => (
   <Container className="content connect-page">
+    <h1 className="sr-only">Connect</h1>
     <section aria-labelledby="connect-art">
       <h2 id="connect-art">Art and inquiries</h2>
       <p>

@@ -42,6 +42,10 @@ The **Editorial → Artwork figure** story demonstrates `ArtworkFigure`. Supply 
 
 The main requirement of this project is that it not cost me a dime.
 
+## Documentation
+
+- [Artwork Publishing Contract](./docs/artwork-publishing.md)
+
 ## Progress
 
 To read about how development of this project is going, you can follow my blog, [CantImagineHow](https://cantimaginehow.blogspot.com)

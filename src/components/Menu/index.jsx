@@ -1,8 +1,6 @@
-import React, { useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
 import Nav from 'react-bootstrap/Nav';
-import Dropdown from 'react-bootstrap/Dropdown';
-import DropdownButton from 'react-bootstrap/DropdownButton';
 import ExternalLink from '../Buttons/ExternalLink';
 
 
@@ -10,7 +8,7 @@ import './menu.scss';
 
 
 
-const menuNavs = [
+export const menuNavs = [
   {
     name: "Home",
     location: "/home",
@@ -63,30 +61,45 @@ const NavMenu = () => (
   </Nav>
 );
 
-const DropdownMenu = () => {
-  const [ activeKey, setActiveKey ] = useState('Home')
+export function MobileMenu() {
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  const toggle = useRef(null);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  function close() {
+    setOpen(false);
+    toggle.current.focus();
+  }
+
   return (
-    <DropdownButton 
-      size="lg"
-      variant="secondary" 
-      className="menu-drop" 
-      title={activeKey}
-      onSelect={setActiveKey}
-      >
-      {menuNavs.map((nav, index) => (
-        <Dropdown.Item 
-          key={index}
-          eventKey={nav.name}
-          active={nav.name === activeKey} 
-          href={nav.external ? nav.location : `#${nav.location}`}>
-            {nav.name}
-        </Dropdown.Item>
-      ))}
-    </DropdownButton>
-  )
+    <nav className="mobile-header" aria-label="Main"
+      onKeyDown={event => {
+        if (open && event.key === 'Escape') close();
+      }}>
+      <button ref={toggle} type="button" aria-label={open ? 'Close menu' : 'Open menu'}
+        aria-expanded={open} aria-controls="mobile-links" onClick={() => setOpen(!open)}>
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path d={open ? 'M5 5L19 19M5 19L19 5' : 'M2 5H22M2 12H22M2 19H22'}
+            stroke="currentColor" strokeWidth="2" />
+        </svg>
+      </button>
+      <div id="mobile-links" hidden={!open}>
+        {menuNavs.map(({ name, location, external }) => external ? (
+          <a key={name} href={location} target="_blank" rel="noopener noreferrer" onClick={close}>
+            {name} <span aria-hidden="true">↗</span>
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        ) : (
+          <NavLink key={name} to={location} onClick={close}
+            isActive={match => Boolean(match) || (pathname === '/' && location === '/home')}>{name}</NavLink>
+        ))}
+      </div>
+    </nav>
+  );
 }
 
-
-const Menu = props => props.type === 'drop' ? <DropdownMenu /> : <NavMenu />
-
-export default Menu;
+export default NavMenu;

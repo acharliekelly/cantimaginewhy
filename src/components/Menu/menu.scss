@@ -71,5 +71,38 @@ $menu-ext-link: #006;
 
 }
 
+.mobile-header {
+  text-align: left;
+  background: $menu-bkg;
+  padding: 6px 12px;
 
+  button {
+    display: block;
+    margin-left: auto;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    color: black;
+  }
 
+  a {
+    display: block;
+    padding: 10px 16px;
+    border-radius: 3px;
+    font-size: 18px;
+    font-weight: bold;
+    font-variant: small-caps;
+    color: black;
+
+    &.active {
+      background: black;
+      color: white;
+    }
+  }
+
+  :focus-visible {
+    outline: 3px solid #0064b0;
+    outline-offset: 1px;
+  }
+}

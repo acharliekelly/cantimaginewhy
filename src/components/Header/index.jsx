@@ -3,10 +3,10 @@ import Navbar from 'react-bootstrap/Navbar';
 import Container from 'react-bootstrap/Container';
 import ContactLinks from '../ContactLinks';
 import Logo from '../Logo/';
-import Menu from '../Menu';
+import Menu, { MobileMenu } from '../Menu';
 import { Breakpoint } from 'react-socks';
 
-const Header = props => (
+const DesktopHeader = props => (
   <div className="menu-wrapper">
     <Navbar bg="light" className="justify-content-between">
       {/* Only show logo on desktop */}
@@ -20,25 +20,23 @@ const Header = props => (
           <Logo {...props} />
         </Navbar.Brand>
       </Breakpoint>
-      
 
       <Container className="justify-content-end">
-        {/* Menu - dropdown on xs */}
-        <Breakpoint xs only>
-          <Menu type="drop" {...props} />
-        </Breakpoint>
-        <Breakpoint sm up>
-          <Menu type="nav" {...props} />
-        </Breakpoint>
+        <Menu />
       </Container>
-        
+
       <Container className="justify-content-end">
-        <Breakpoint sm up>
-          <ContactLinks group="head" />
-        </Breakpoint>
+        <ContactLinks group="head" />
       </Container>
     </Navbar>
   </div>
+);
+
+const Header = props => (
+  <>
+    <Breakpoint xs only><MobileMenu /></Breakpoint>
+    <Breakpoint sm up><DesktopHeader {...props} /></Breakpoint>
+  </>
 );
 
 export default Header;

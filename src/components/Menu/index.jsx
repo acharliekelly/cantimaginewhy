@@ -10,7 +10,7 @@ import './menu.scss';
 
 
 
-const menuNavs = [
+export const menuNavs = [
   {
     name: "Home",
     location: "/home",

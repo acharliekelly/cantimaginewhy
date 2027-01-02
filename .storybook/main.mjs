@@ -2,6 +2,7 @@ export default {
   framework: '@storybook/react-webpack5',
   // Add legacy stories here as they are reviewed and migrated to CSF.
   stories: [
+    '../src/components/Header/Header.stories.js',
     '../src/components/Navs/MobileGalleryNav/MobileGalleryNav.stories.js',
     '../src/components/ArtworkViewer/ArtworkViewer.stories.js',
     '../src/components/GalleryBrowser/GalleryBrowser.stories.js',
